@@ -1,0 +1,51 @@
+# 💎 Rubípticos - Grupo 1
+
+Aplicación web desarrollada en Ruby on Rails para jugar a crípticos en español.
+
+---
+
+## 👥 Integrantes
+
+* **Ian Kieferling** — Legajo: `25647/2`
+* **Luciano De Marco** — Legajo: `21194/5`
+* **Salvador Ferrea** — Legajo: `14986/0`
+* **Marcos Gerez** — Legajo: `21248/1`
+* **Camila Landucci** — Legajo: `18784/8`
+
+---
+
+## 🛠️ Requisitos técnicos
+
+* **Ruby:** 3.3 o superior
+* **Ruby on Rails:** 8.1+
+* **Base de datos:** SQLite3
+* **Git**
+
+---
+
+## 🚀 Instalación y ejecución local
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/marcosmateogerez/rubipticos-grupo-1.git
+   cd rubipticos-grupo-1
+   ```
+
+2. **Instalar dependencias:**
+   ```bash
+   bundle install
+   ```
+
+3. **Preparar la base de datos y cargar los datos iniciales:**
+   ```bash
+   bin/rails db:setup
+   ```
+
+4. **Levantar el servidor de desarrollo:**
+   ```bash
+   bin/rails server
+   ```
+
+5. **Acceder desde el navegador:**
+   * **Sitio público:** `http://localhost:3000`
+   * **Panel de administración:** `http://localhost:3000/admin`
