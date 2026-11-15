@@ -1,0 +1,22 @@
+<% content_for(:title, "#{@node.titulo} - Asistente de Reglas | Rubípticos") %>
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="custom-card shadow-sm overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center" style="background-color: var(--rb-tag-bg);">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-chat-left-text" style="color: var(--rb-ruby);"></i>
+            <span class="fw-semibold">Asistente de Reglas</span>
+          </div>
+          <%= link_to root_path, class: "btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" do %>
+            <i class="bi bi-arrow-left"></i>
+            <span>Volver a la app</span>
+          <% end %>
+        </div>
+
+        <%= render "chatbot/panel" %>
+      </div>
+    </div>
+  </div>
+</div>

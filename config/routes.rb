@@ -5,6 +5,12 @@ Rails.application.routes.draw do
   # Sitio público
   root "home#index"
 
+  # Asistente de reglas (Chatbot guiado)
+  resource :chatbot, only: [:show], controller: "chatbot" do
+    post :restart
+  end
+  get "chatbot/:node_id", to: "chatbot#show", as: :chatbot_node
+
   # Páginas de error personalizadas
   match "/404", to: "errors#not_found", via: :all
   match "/422", to: "errors#unprocessable", via: :all

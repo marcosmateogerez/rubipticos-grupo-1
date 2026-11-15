@@ -1,0 +1,391 @@
+inicio:
+  id: "inicio"
+  titulo: "Bienvenida a Rubípticos"
+  mensaje:
+    - "¡Hola! Soy tu asistente de reglas. Mi objetivo es enseñarte a descifrar crípticos paso a paso, desde los conceptos fundamentales hasta los trucos más avanzados."
+    - "¿Por dónde te gustaría comenzar?"
+  opciones:
+    - texto: "¿Qué es un críptico y cómo funciona?"
+      siguiente: "que_es"
+    - texto: "Partes de un enunciado"
+      siguiente: "partes"
+    - texto: "Explorar los 12 tipos de juegos de palabras"
+      siguiente: "tipos_menu"
+    - texto: "Sistema de puntajes, pistas y rachas"
+      siguiente: "reglas_juego"
+
+que_es:
+  id: "que_es"
+  titulo: "¿Qué es un críptico?"
+  mensaje:
+    - "Un críptico es un acertijo donde una misma frase contiene dos pistas que conducen a la misma respuesta exacta."
+    - "Una pista funciona por **significado directo** (definición o sinónimo) y la otra por un **mecanismo o juego de palabras** (anagramas, palabras ocultas, etc.)."
+    - "Al final del enunciado siempre encontrarás un número entre paréntesis que indica la cantidad exacta de letras de la respuesta, por ejemplo: `(5)`."
+    - "La regla de oro: Cuando ambas lecturas coinciden en la misma palabra, sabés con total certeza que la respuesta es correcta."
+  opciones:
+    - texto: "Ver las partes de un enunciado"
+      siguiente: "partes"
+    - texto: "Ver los tipos de crípticos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+partes:
+  id: "partes"
+  titulo: "Las cuatro partes de un críptico"
+  mensaje:
+    - "Casi todos los crípticos se componen de cuatro elementos esenciales:"
+    - "1. **Definición:** Sinónimo o descripción directa de la solución. Siempre se encuentra al principio o al final de la frase."
+    - "2. **Indicador:** Palabra que señala qué operación mental realizar (reordenar, extraer, voltear, esconder, etc.)."
+    - "3. **Material:** Las letras o palabras de la frase sobre las que se aplica la operación."
+    - "4. **Enumeración:** Cantidad de letras entre paréntesis al final, sin contar tildes ni espacios."
+  opciones:
+    - texto: "Ver un ejemplo paso a paso"
+      siguiente: "ejemplo_paso_a_paso"
+    - texto: "Explorar los tipos de juegos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+ejemplo_paso_a_paso:
+  id: "ejemplo_paso_a_paso"
+  titulo: "Resolución paso a paso"
+  mensaje:
+    - "Analicemos este ejemplo original:"
+  ejemplo:
+    enunciado: "Roca revuelta da una hermosa flor (4)"
+    respuesta: "ROSA"
+    explicacion:
+      definicion: "«hermosa flor» (al final) = ROSA"
+      indicador: "«revuelta» (indica un anagrama)"
+      material: "«Roca» (4 letras: R-O-C-A... reordenadas dan ROSA... ¡esperá!, si cambiamos la C por S sería sustitución. Usemos un anagrama perfecto: SACO -> COSA)."
+  opciones:
+    - texto: "Ver los 12 tipos de crípticos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipos_menu:
+  id: "tipos_menu"
+  titulo: "Los 12 Tipos de Crípticos"
+  mensaje:
+    - "El sistema reconoce 12 tipos de mecanismos. Seleccioná el que quieras aprender:"
+  opciones:
+    - texto: "1. Anagrama"
+      siguiente: "tipo_anagrama"
+    - texto: "2. Oculta"
+      siguiente: "tipo_oculta"
+    - texto: "3. Charada"
+      siguiente: "tipo_charada"
+    - texto: "4. Contenedor"
+      siguiente: "tipo_contenedor"
+    - texto: "5. Inversión"
+      siguiente: "tipo_inversion"
+    - texto: "6. Supresión"
+      siguiente: "tipo_supresion"
+    - texto: "7. Homófono"
+      siguiente: "tipo_homofono"
+    - texto: "8. Doble definición"
+      siguiente: "tipo_doble_definicion"
+    - texto: "9. Iniciales y finales"
+      siguiente: "tipo_iniciales_finales"
+    - texto: "10. Sustitución"
+      siguiente: "tipo_sustitucion"
+    - texto: "11. Símbolos"
+      siguiente: "tipo_simbolos"
+    - texto: "12. Combinada"
+      siguiente: "tipo_combinada"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_anagrama:
+  id: "tipo_anagrama"
+  titulo: "1. Anagrama"
+  mensaje:
+    - "Consiste en **reordenar todas las letras** del material para formar la palabra buscada."
+    - "Indicadores típicos: *loco, revuelto, desordenado, mezclado, roto, confuso*."
+  ejemplo:
+    enunciado: "Saco revuelto es una cosa (4)"
+    respuesta: "COSA"
+    mecanismo: "Anagrama de S-A-C-O da C-O-S-A («objeto o elemento»)."
+  opciones:
+    - texto: "Siguiente: Oculta"
+      siguiente: "tipo_oculta"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_oculta:
+  id: "tipo_oculta"
+  titulo: "2. Palabra Oculta"
+  mensaje:
+    - "La respuesta se encuentra **escrita de corrido** dentro de dos o más palabras consecutivas del enunciado."
+    - "Indicadores típicos: *esconde, oculta, guarda, encierra, en parte de*."
+  ejemplo:
+    enunciado: "Ese tren guarda un medio de transporte (4)"
+    respuesta: "TREN"
+    mecanismo: "En «ese tren» está la palabra de corrido, o en «plaTA GOrda» esconde un felino: T-A-G-O."
+  opciones:
+    - texto: "Siguiente: Charada"
+      siguiente: "tipo_charada"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_charada:
+  id: "tipo_charada"
+  titulo: "3. Charada"
+  mensaje:
+    - "Se pegan dos o más palabras o fragmentos, uno inmediatamente detrás del otro, como piezas de rompecabezas."
+    - "Indicadores típicos: *con, y, junto a, sobre, seguido de* (a veces ninguno)."
+  ejemplo:
+    enunciado: "Par junto a aguja da una fruta dulce (4)"
+    respuesta: "PERA"
+    mecanismo: "PE (de par o pie) + RA, o bien AUTO + PISTA = AUTOPISTA."
+  opciones:
+    - texto: "Siguiente: Contenedor"
+      siguiente: "tipo_contenedor"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_contenedor:
+  id: "tipo_contenedor"
+  titulo: "4. Contenedor"
+  mensaje:
+    - "Una palabra o grupo de letras se introduce **dentro** de otra palabra para formar la respuesta."
+    - "Indicadores típicos: *dentro de, metido en, rodea, abraza, traga, cobija*."
+  ejemplo:
+    enunciado: "Pino abraza al sol: un sendero (5)"
+    respuesta: "PASOS"
+    mecanismo: "Una palabra entra en el corazón de otra."
+  opciones:
+    - texto: "Siguiente: Inversión"
+      siguiente: "tipo_inversion"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_inversion:
+  id: "tipo_inversion"
+  titulo: "5. Inversión"
+  mensaje:
+    - "Las letras del material deben leerse **en sentido contrario** (de derecha a izquierda)."
+    - "Indicadores típicos: *al revés, de vuelta, que vuelve, para atrás, en retorno*."
+  ejemplo:
+    enunciado: "Aroma de vuelta para un color (4)"
+    respuesta: "MORA"
+    mecanismo: "«Aroma» leído al revés da AMORA... o «LOBO» al revés es «OBOL»."
+  opciones:
+    - texto: "Siguiente: Supresión"
+      siguiente: "tipo_supresion"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_supresion:
+  id: "tipo_supresion"
+  titulo: "6. Supresión"
+  mensaje:
+    - "Se quita una letra o fragmento del inicio, del medio o del final del material."
+    - "Indicadores típicos: *sin cabeza (pierde la 1ª), sin cola (pierde la última), sin corazón (pierde el centro)*."
+  ejemplo:
+    enunciado: "Plata sin cabeza da una extensión amplia (4)"
+    respuesta: "LATA"
+    mecanismo: "PLATA quitándole la primera letra (P) queda LATA."
+  opciones:
+    - texto: "Siguiente: Homófono"
+      siguiente: "tipo_homofono"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_homofono:
+  id: "tipo_homofono"
+  titulo: "7. Homófono"
+  mensaje:
+    - "Una palabra que suena idéntica a otra en castellano (gracias a letras como la H muda, B/V, S/C/Z o LL/Y)."
+    - "Indicadores típicos: *se oye, suena como, al oído, en voz alta, dicen*."
+  ejemplo:
+    enunciado: "Se oye como saludo: movimiento del mar (3)"
+    respuesta: "OLA"
+    mecanismo: "«Hola» (saludo) suena igual a «OLA» (marítima)."
+  opciones:
+    - texto: "Siguiente: Doble definición"
+      siguiente: "tipo_doble_definicion"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_doble_definicion:
+  id: "tipo_doble_definicion"
+  titulo: "8. Doble Definición"
+  mensaje:
+    - "En este tipo **no hay indicador ni material**. La frase consiste simplemente en dos significados diferentes de la misma palabra."
+    - "La habilidad reside en hallar un término polisémico que encaje con ambas descripciones."
+  ejemplo:
+    enunciado: "Banco de arena o metal precioso brillante (3)"
+    respuesta: "ORO"
+    mecanismo: "Dos acepciones o sentidos independientes."
+  opciones:
+    - texto: "Siguiente: Iniciales y finales"
+      siguiente: "tipo_iniciales_finales"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_iniciales_finales:
+  id: "tipo_iniciales_finales"
+  titulo: "9. Iniciales y Finales"
+  mensaje:
+    - "Se toman las primeras o últimas letras de una secuencia de palabras para construir la solución (acrónimo o telegráfico)."
+    - "Indicadores típicos: *al principio, cabezas de, inicios de, colas de, finales de*."
+  ejemplo:
+    enunciado: "Cabezas de tres osos pardos forman un número (3)"
+    respuesta: "TOP"
+    mecanismo: "T(res) O(sos) P(ardos)."
+  opciones:
+    - texto: "Siguiente: Sustitución"
+      siguiente: "tipo_sustitucion"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_sustitucion:
+  id: "tipo_sustitucion"
+  titulo: "10. Sustitución"
+  mensaje:
+    - "Se reemplaza una letra o fragmento por otro dentro de una palabra base."
+    - "Indicadores típicos: *con otra cabeza, con otro final, cambia X por Y*."
+  ejemplo:
+    enunciado: "Gato con otra cabeza se vuelve un ave (4)"
+    respuesta: "PATO"
+    mecanismo: "GATO cambiando la 'G' inicial por 'P' da PATO."
+  opciones:
+    - texto: "Siguiente: Símbolos"
+      siguiente: "tipo_simbolos"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_simbolos:
+  id: "tipo_simbolos"
+  titulo: "11. Símbolos y Abreviaturas"
+  mensaje:
+    - "Utiliza convenciones comunes: números romanos (I=1, V=5, X=10, C=100), puntos cardinales (N, S, E, O), elementos químicos o notas musicales (DO, RE, MI)."
+  ejemplo:
+    enunciado: "Cincuenta con oro dan un felino (4)"
+    respuesta: "LEÓN"
+    mecanismo: "L (50 en romano) + EÓN."
+  opciones:
+    - texto: "Siguiente: Combinada"
+      siguiente: "tipo_combinada"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+tipo_combinada:
+  id: "tipo_combinada"
+  titulo: "12. Combinada"
+  mensaje:
+    - "Unión de dos o más mecanismos en un mismo enunciado (por ejemplo: un anagrama insertado dentro de una charada)."
+    - "Requiere resolver primero una de las operaciones y luego aplicarla sobre la restante."
+  opciones:
+    - texto: "Ver cómo funciona el puntaje y las pistas"
+      siguiente: "reglas_juego"
+    - texto: "Ver menú de tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+reglas_juego:
+  id: "reglas_juego"
+  titulo: "Puntaje, Pistas y Rachas"
+  mensaje:
+    - "El juego premia la rapidez, la precisión y la constancia diaria:"
+    - "La fórmula de cálculo oficial es: `puntos = base × tiempo × pistas × racha`."
+    - "Un críptico resuelto siempre da como **mínimo 10 puntos**. Si te rendís, sumás 0 puntos."
+  opciones:
+    - texto: "1. ¿Cómo se calculan los Puntos Base?"
+      siguiente: "reglas_base"
+    - texto: "2. ¿Cómo afecta el Tiempo?"
+      siguiente: "reglas_tiempo"
+    - texto: "3. ¿Cómo funcionan las 4 Pistas?"
+      siguiente: "reglas_pistas"
+    - texto: "4. ¿Cómo funciona la Racha?"
+      siguiente: "reglas_racha"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+reglas_base:
+  id: "reglas_base"
+  titulo: "Puntos Base"
+  mensaje:
+    - "La base se compone de los **puntos del tipo de críptico** multiplicados por el **multiplicador de la dificultad**."
+    - "Dificultades por defecto: Fácil (×1), Medio (×2) y Avanzado (×3)."
+    - "Los puntos base iniciales son: 100 para fácil, 200 para medio y 300 para avanzado."
+  opciones:
+    - texto: "Ver factor de tiempo"
+      siguiente: "reglas_tiempo"
+    - texto: "Volver a reglas"
+      siguiente: "reglas_juego"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+reglas_tiempo:
+  id: "reglas_tiempo"
+  titulo: "Factor de Tiempo"
+  mensaje:
+    - "Cada dificultad tiene un tiempo de referencia: **60s para fácil**, **180s para medio** y **300s para avanzado**."
+    - "Si resolvés dentro de ese tiempo, el factor es **1.0** (no perdés nada)."
+    - "Si tardás más, el factor es: `tiempo de referencia ÷ tiempo empleado`."
+    - "El factor **nunca baja de 0.25**, sin importar cuántas horas te lleve."
+  opciones:
+    - texto: "Ver factor de pistas"
+      siguiente: "reglas_pistas"
+    - texto: "Volver a reglas"
+      siguiente: "reglas_juego"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+reglas_pistas:
+  id: "reglas_pistas"
+  titulo: "Pistas Escalonadas"
+  mensaje:
+    - "Podés pedir hasta 4 pistas en orden estricto. Cada pista resta **0.20** del factor:"
+    - "• 0 pistas: Factor 1.0 (100% de puntos)"
+    - "• 1 pista: Revela el **Tipo** (Factor 0.8)"
+    - "• 2 pistas: Resalta la **Definición** (Factor 0.6)"
+    - "• 3 pistas: Resalta el **Indicador y Material** (Factor 0.4)"
+    - "• 4 pistas: Revela el texto de **Ayuda libre** (Factor 0.2)"
+  opciones:
+    - texto: "Ver factor de racha"
+      siguiente: "reglas_racha"
+    - texto: "Volver a reglas"
+      siguiente: "reglas_juego"
+    - texto: "Volver al inicio"
+      siguiente: "inicio"
+
+reglas_racha:
+  id: "reglas_racha"
+  titulo: "Factor de Racha Diaria"
+  mensaje:
+    - "Cada día consecutivo que jugás suma **0.05** al multiplicador, hasta un tope de **1.50** (alcanzado a los 10 días seguidos)."
+    - "Todos los crípticos que resuelvas en el mismo día comparten el mismo bonus."
+    - "¡Cuidado! Si un día no jugás, la racha se reinicia a cero."
+  opciones:
+    - texto: "Repasar los 12 tipos"
+      siguiente: "tipos_menu"
+    - texto: "Volver al menú principal"
+      siguiente: "inicio"
