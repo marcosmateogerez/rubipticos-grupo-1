@@ -1,0 +1,23 @@
+<% content_for(:title, "500 - Error del servidor | Rubípticos") %>
+
+<div class="container py-5 text-center">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="mb-4">
+        <span class="display-1 fw-bold text-danger">500</span>
+      </div>
+      <div class="mb-4">
+        <i class="bi bi-exclamation-octagon text-body-tertiary" style="font-size: 4rem;"></i>
+      </div>
+      <h2 class="fw-bold mb-3">Ocurrió un error inesperado</h2>
+      <p class="lead text-body-secondary mb-4">
+        Algo no salió como esperábamos en nuestros servidores. El equipo técnico ya fue notificado del inconveniente.
+      </p>
+      <div class="d-flex justify-content-center gap-3">
+        <%= link_to root_path, class: "btn btn-danger btn-lg px-4 d-flex align-items-center gap-2 shadow" do %>
+          <i class="bi bi-house-door-fill"></i> Volver a la página principal
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
