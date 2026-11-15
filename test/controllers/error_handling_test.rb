@@ -28,7 +28,7 @@ class ErrorHandlingTest < ActionDispatch::IntegrationTest
   test "rescata ActiveRecord::RecordNotFound con status 404" do
     get "/test_not_found"
     assert_response :not_found
-    assert_select "h2", text: /Acertijo sin solución por acá/i
+    assert_select "h1", text: /Acertijo sin solución por acá/i
   end
 
   test "rescata ActionController::ParameterMissing redirigiendo con alerta" do

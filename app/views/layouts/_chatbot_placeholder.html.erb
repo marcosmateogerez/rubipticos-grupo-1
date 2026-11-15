@@ -1,27 +1,52 @@
-<div class="p-4 text-center">
-  <div class="my-4">
-    <i class="bi bi-robot text-danger" style="font-size: 3.5rem;"></i>
+<div class="p-4">
+  <div class="text-center my-3">
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-3 mb-2" style="width: 56px; height: 56px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+      <i class="bi bi-journal-text fs-3"></i>
+    </div>
+    <h3 class="fs-5 fw-bold mb-1">Guía de Reglas</h3>
+    <p class="text-body-secondary small mb-3">
+      Cómo descifrar acertijos crípticos paso a paso
+    </p>
   </div>
-  <h4 class="fw-bold mb-3">¿Cómo se juegan los crípticos?</h4>
-  <p class="text-body-secondary mb-4">
-    Un críptico es una frase que esconde una palabra detrás de un doble sentido: una vez por su significado directo (la definición) y otra por un juego de palabras (el mecanismo).
-  </p>
 
-  <div class="card bg-body-tertiary border-0 text-start p-3 mb-4 rounded-3">
-    <h6 class="fw-semibold text-danger mb-2"><i class="bi bi-lightbulb-fill me-1"></i> Partes de un críptico:</h6>
-    <ul class="list-unstyled mb-0 small">
-      <li class="mb-2"><strong>1. Definición:</strong> Sinónimo o descripción directa de la respuesta (al principio o al final).</li>
-      <li class="mb-2"><strong>2. Indicador:</strong> Palabra que te dice qué operación hacer (reordenar, esconder, invertir, etc.).</li>
-      <li class="mb-2"><strong>3. Material:</strong> Letras o palabras sobre las que se opera.</li>
-      <li><strong>4. Enumeración:</strong> Cantidad de letras de la respuesta entre paréntesis, ej: <code>(4)</code>.</li>
+  <div class="p-3 mb-4 rounded-3 clue-box">
+    <h4 class="fs-6 fw-semibold mb-2" style="color: var(--rb-ruby);">
+      <i class="bi bi-layers me-1"></i> Anatomía de un críptico
+    </h4>
+    <p class="text-body-secondary small mb-3">
+      Un críptico es una frase que esconde una palabra mediante dos partes:
+    </p>
+    <ul class="list-unstyled mb-0 small text-body-secondary d-flex flex-column gap-2">
+      <li>
+        <span class="badge badge-subtle-ruby me-1">Definición</span>
+        Sinónimo o descripción directa de la respuesta (al principio o al final).
+      </li>
+      <li>
+        <span class="badge badge-subtle-neutral me-1">Indicador</span>
+        Palabra que indica la operación mecánica a realizar.
+      </li>
+      <li>
+        <span class="badge badge-subtle-neutral me-1">Material</span>
+        Letras o fragmentos sobre los cuales se opera.
+      </li>
+      <li>
+        <span class="badge badge-subtle-neutral me-1">Enumeración</span>
+        Cantidad de letras de la respuesta entre paréntesis, ej: <code>(4)</code>.
+      </li>
     </ul>
   </div>
 
-  <div class="alert alert-info text-start small mb-4">
-    <i class="bi bi-info-circle-fill me-1"></i> El <strong>Asistente Interactivo de Reglas</strong> guiado paso a paso estará disponible en el siguiente módulo de entrega.
+  <div class="p-3 mb-4 rounded-3 border" style="background-color: var(--rb-tag-bg);">
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <i class="bi bi-info-circle text-body-secondary"></i>
+      <span class="small fw-semibold">Asistente interactivo en camino</span>
+    </div>
+    <p class="small text-body-secondary mb-0">
+      El diálogo guiado por nodos para aprender los 12 tipos de crípticos se integrará en el próximo módulo.
+    </p>
   </div>
 
-  <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="offcanvas">
-    Entendido, ¡quiero jugar!
+  <button type="button" class="btn btn-outline-secondary btn-sm w-100 py-2 rounded-3" data-bs-dismiss="offcanvas">
+    Cerrar guía
   </button>
 </div>

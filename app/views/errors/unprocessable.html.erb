@@ -3,19 +3,22 @@
 <div class="container py-5 text-center">
   <div class="row justify-content-center">
     <div class="col-lg-6">
-      <div class="mb-4">
-        <span class="display-1 fw-bold text-warning">422</span>
+      <div class="mb-3">
+        <span class="display-3 fw-bold font-monospace text-body-secondary">422</span>
       </div>
-      <div class="mb-4">
-        <i class="bi bi-shield-x text-body-tertiary" style="font-size: 4rem;"></i>
+      <div class="mb-3">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-3" style="width: 64px; height: 64px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-shield-x fs-3"></i>
+        </div>
       </div>
-      <h2 class="fw-bold mb-3">La solicitud fue rechazada</h2>
-      <p class="lead text-body-secondary mb-4">
+      <h1 class="fs-3 fw-bold mb-2">La solicitud fue rechazada</h1>
+      <p class="text-body-secondary mb-4 small">
         No pudimos procesar tu acción. Puede que la sesión o el token de seguridad hayan expirado, o que los datos enviados no sean válidos.
       </p>
-      <div class="d-flex justify-content-center gap-3">
-        <%= link_to root_path, class: "btn btn-outline-danger btn-lg px-4 d-flex align-items-center gap-2" do %>
-          <i class="bi bi-arrow-left"></i> Volver a intentar
+      <div class="d-flex justify-content-center">
+        <%= link_to root_path, class: "btn btn-outline-secondary px-4 py-2 d-flex align-items-center gap-2" do %>
+          <i class="bi bi-arrow-left"></i>
+          <span>Volver a intentar</span>
         <% end %>
       </div>
     </div>

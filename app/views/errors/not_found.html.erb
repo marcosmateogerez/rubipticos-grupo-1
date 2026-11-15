@@ -3,19 +3,22 @@
 <div class="container py-5 text-center">
   <div class="row justify-content-center">
     <div class="col-lg-6">
-      <div class="mb-4">
-        <span class="display-1 fw-bold text-danger">404</span>
+      <div class="mb-3">
+        <span class="display-3 fw-bold font-monospace" style="color: var(--rb-ruby);">404</span>
       </div>
-      <div class="mb-4">
-        <i class="bi bi-compass text-body-tertiary" style="font-size: 4rem;"></i>
+      <div class="mb-3">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle p-3" style="width: 64px; height: 64px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-compass fs-3"></i>
+        </div>
       </div>
-      <h2 class="fw-bold mb-3">¡Acertijo sin solución por acá!</h2>
-      <p class="lead text-body-secondary mb-4">
+      <h1 class="fs-3 fw-bold mb-2">Acertijo sin solución por acá</h1>
+      <p class="text-body-secondary mb-4 small">
         La página o el críptico que estás buscando no existe, fue movido o cambió de dirección.
       </p>
-      <div class="d-flex justify-content-center gap-3">
-        <%= link_to root_path, class: "btn btn-danger btn-lg px-4 d-flex align-items-center gap-2 shadow" do %>
-          <i class="bi bi-house-door-fill"></i> Volver al inicio
+      <div class="d-flex justify-content-center">
+        <%= link_to root_path, class: "btn btn-ruby px-4 py-2 d-flex align-items-center gap-2" do %>
+          <i class="bi bi-arrow-left"></i>
+          <span>Volver al inicio</span>
         <% end %>
       </div>
     </div>
