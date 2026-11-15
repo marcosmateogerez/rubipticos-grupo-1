@@ -1,3 +1,5 @@
+
+
 # Be sure to restart your server when you modify this file.
 
 # Add new inflection rules using the following format. Inflections
@@ -10,7 +12,10 @@
 #   inflect.uncountable %w( fish sheep )
 # end
 
-# These inflection rules are supported but not enabled by default:
-# ActiveSupport::Inflector.inflections(:en) do |inflect|
-#   inflect.acronym "RESTful"
-# end
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  inflect.irregular "jugador", "jugadores"
+  inflect.irregular "posicion", "posiciones"
+  inflect.irregular "sesion", "sesiones"
+  inflect.irregular "configuracion", "configuraciones"
+  inflect.irregular "sincronizacion", "sincronizaciones"
+end
