@@ -1,0 +1,132 @@
+<div class="container py-4">
+  <!-- Hero Section -->
+  <div class="p-5 mb-5 rounded-4 bg-body-tertiary border shadow-sm">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill bg-danger-subtle text-danger border border-danger-subtle small fw-semibold">
+          <i class="bi bi-fire"></i> Desafío diario de ingenio y palabras
+        </div>
+        <h1 class="display-4 fw-bold lh-1 mb-3 text-body-emphasis">
+          Descubrí el misterio de los <span class="text-danger">crípticos</span>
+        </h1>
+        <p class="lead text-body-secondary mb-4">
+          Una frase, dos caminos: el sentido literal y el juego de palabras. Sumá puntos, mantené tu racha diaria y alcanzá la cima de la tabla de posiciones.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <button type="button" class="btn btn-danger btn-lg px-4 gap-3 d-flex align-items-center shadow" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas">
+            <i class="bi bi-question-circle"></i> ¿Cómo se juega?
+          </button>
+          <%= link_to (defined?(partidas_path) ? partidas_path : "#"), class: "btn btn-outline-danger btn-lg px-4 d-flex align-items-center" do %>
+            <i class="bi bi-controller me-2"></i> Comenzar a jugar
+          <% end %>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <!-- Ejemplo visual interactivo de un críptico -->
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="card-header bg-danger text-white py-3 px-4 d-flex justify-content-between align-items-center">
+            <span class="fw-bold"><i class="bi bi-puzzle me-1"></i> Anatomía de un críptico</span>
+            <span class="badge bg-light text-danger fw-bold">(4 letras)</span>
+          </div>
+          <div class="card-body p-4 bg-body">
+            <p class="fs-5 fst-italic mb-3">
+              «<span class="text-info fw-bold" title="Material">Pato rosado</span>
+              <span class="text-warning fw-bold" title="Indicador">esconde</span>
+              <span class="text-success fw-bold" title="Definición">un animal de las corridas</span> (4)»
+            </p>
+            <hr class="my-3 opacity-25">
+            <div class="small text-body-secondary d-flex flex-column gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle">Definición</span>
+                <span>«un animal de las corridas» = TORO</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Indicador</span>
+                <span>«esconde» (la respuesta está adentro)</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-info-subtle text-info border border-info-subtle">Material</span>
+                <span>pa<strong>TO RO</strong>sado</span>
+              </div>
+            </div>
+            <div class="p-3 bg-body-secondary rounded-3 text-center">
+              <span class="text-uppercase fw-bold letter-spacing-2 text-danger fs-5">Respuesta: TORO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Las 4 Secciones Principales -->
+  <div class="row g-4 py-2">
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3 hover-lift">
+        <div class="card-body">
+          <div class="mb-3 d-inline-flex p-3 rounded-circle bg-danger-subtle text-danger fs-2">
+            <i class="bi bi-controller"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Jugar</h4>
+          <p class="text-body-secondary small mb-3">
+            Elegí tu dificultad (Fácil, Medio o Avanzado) y resolvé crípticos con hasta 5 intentos y pistas escalonadas.
+          </p>
+          <%= link_to (defined?(partidas_path) ? partidas_path : "#"), class: "btn btn-sm btn-outline-danger w-100 rounded-pill" do %>
+            Ir al juego <i class="bi bi-arrow-right"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3 hover-lift">
+        <div class="card-body">
+          <div class="mb-3 d-inline-flex p-3 rounded-circle bg-warning-subtle text-warning fs-2">
+            <i class="bi bi-fire"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Mi Racha</h4>
+          <p class="text-body-secondary small mb-3">
+            Mantené la constancia jugando día a día para sumar un multiplicador de bonificación de hasta 1,5x en tus puntos.
+          </p>
+          <%= link_to (defined?(racha_path) ? racha_path : "#"), class: "btn btn-sm btn-outline-warning w-100 rounded-pill" do %>
+            Ver mi racha <i class="bi bi-arrow-right"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3 hover-lift">
+        <div class="card-body">
+          <div class="mb-3 d-inline-flex p-3 rounded-circle bg-info-subtle text-info fs-2">
+            <i class="bi bi-trophy"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Posiciones</h4>
+          <p class="text-body-secondary small mb-3">
+            Ranking semanal e histórico. Compará tus puntos, tiempo promedio y rachas contra otros jugadores.
+          </p>
+          <%= link_to (defined?(posiciones_path) ? posiciones_path : (defined?(ranking_path) ? ranking_path : "#")), class: "btn btn-sm btn-outline-info w-100 rounded-pill" do %>
+            Ver ranking <i class="bi bi-arrow-right"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3 hover-lift">
+        <div class="card-body">
+          <div class="mb-3 d-inline-flex p-3 rounded-circle bg-success-subtle text-success fs-2">
+            <i class="bi bi-robot"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Cómo se Juega</h4>
+          <p class="text-body-secondary small mb-3">
+            Aprendé paso a paso con nuestro asistente guiado interactivo todos los 12 tipos de juegos de palabras.
+          </p>
+          <button type="button" class="btn btn-sm btn-outline-success w-100 rounded-pill" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas">
+            Abrir asistente <i class="bi bi-chat-dots"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

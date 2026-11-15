@@ -1,0 +1,15 @@
+<% if notice.present? %>
+  <div class="alert alert-success alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+    <div><%= notice %></div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<% if alert.present? %>
+  <div class="alert alert-danger alert-dismissible fade show shadow-sm d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+    <div><%= alert %></div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>

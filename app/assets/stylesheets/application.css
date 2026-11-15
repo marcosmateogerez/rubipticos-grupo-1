@@ -1,10 +1,19 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* Estilos generales de Rubípticos */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.letter-spacing-2 {
+  letter-spacing: 2px;
+}
+
+/* Transición suave entre tema claro y oscuro */
+body, .card, .navbar, .offcanvas, .alert {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+

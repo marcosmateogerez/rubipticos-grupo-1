@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-danger-subtle shadow-sm">
+  <div class="container">
+    <%= link_to root_path, class: "navbar-brand d-flex align-items-center gap-2 fw-bold text-danger-emphasis" do %>
+      <span class="fs-4">💎</span>
+      <span class="fs-4 text-light">Rubí<span class="text-danger">pticos</span></span>
+    <% end %>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to (defined?(partidas_path) ? partidas_path : (defined?(jugar_path) ? jugar_path : root_path)), class: "nav-link px-3 d-flex align-items-center gap-1 active" do %>
+            <i class="bi bi-controller text-danger"></i> Jugar
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= link_to (defined?(racha_path) ? racha_path : "#"), class: "nav-link px-3 d-flex align-items-center gap-1" do %>
+            <i class="bi bi-fire text-warning"></i> Mi racha
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <%= link_to (defined?(posiciones_path) ? posiciones_path : (defined?(ranking_path) ? ranking_path : "#")), class: "nav-link px-3 d-flex align-items-center gap-1" do %>
+            <i class="bi bi-trophy text-info"></i> Tabla de posiciones
+          <% end %>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="btn nav-link px-3 d-flex align-items-center gap-1 text-start" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas" aria-controls="chatbotOffcanvas">
+            <i class="bi bi-question-circle text-success"></i> Cómo se juega
+          </button>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <!-- Selector de tema claro/oscuro con Stimulus -->
+        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 px-3 py-1 rounded-pill"
+                data-controller="dark-mode"
+                data-action="click->dark-mode#toggle"
+                type="button"
+                title="Cambiar tema claro/oscuro">
+          <i class="bi bi-moon-stars-fill" data-dark-mode-target="icon"></i>
+          <span class="d-none d-xl-inline small" data-dark-mode-target="label">Tema</span>
+        </button>
+
+        <!-- Indicador de jugador o botón de nuevo jugador -->
+        <% if defined?(current_player) && current_player.present? %>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-fill text-danger"></i>
+              <span><%= current_player.nombre %></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li>
+                <%= button_to "Empezar como otro jugador", (defined?(reset_player_path) ? reset_player_path : "#"), method: :delete, data: { turbo_confirm: "⚠️ ¡Atención! Si empezás como otro jugador, perderás el acceso a este jugador de forma permanente. ¿Estás seguro?" }, class: "dropdown-item text-danger d-flex align-items-center gap-2" %>
+              </li>
+            </ul>
+          </div>
+        <% else %>
+          <%= link_to (defined?(admin_root_path) ? admin_root_path : "/admin"), class: "btn btn-outline-danger btn-sm d-flex align-items-center gap-1", title: "Panel de administración" do %>
+            <i class="bi bi-shield-lock"></i> Admin
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
