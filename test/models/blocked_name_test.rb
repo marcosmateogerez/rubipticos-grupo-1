@@ -1,17 +1,17 @@
 require "test_helper"
 
 class BlockedNameTest < ActiveSupport::TestCase
-  test "es válido con un nombre presente y único" do
+  test "Es válido con un nombre presente y único" do
     blocked = BlockedName.new(name: "Insulto")
     assert blocked.valid?
   end
 
-  test "normaliza espacios en los extremos al asignar el nombre" do
+  test "Normaliza espacios en los extremos al asignar el nombre" do
     blocked = BlockedName.create!(name: "  Ofensivo  ")
     assert_equal "Ofensivo", blocked.name
   end
 
-  test "no permite nombres vacíos ni duplicados sin distinguir mayúsculas" do
+  test "No permite nombres vacíos ni duplicados sin distinguir mayúsculas" do
     BlockedName.create!(name: "Prohibido")
 
     empty = BlockedName.new(name: "   ")

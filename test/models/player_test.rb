@@ -1,7 +1,7 @@
 require "test_helper"
 
 class PlayerTest < ActiveSupport::TestCase
-  test "crea un jugador válido con token generado automáticamente y alias nombre" do
+  test "Crea un jugador válido con token generado automáticamente y alias nombre" do
     player = Player.create!(name: "Pedrito")
 
     assert player.persisted?
@@ -10,10 +10,10 @@ class PlayerTest < ActiveSupport::TestCase
     assert_not player.blocked?
   end
 
-  test "valida que el nombre tenga entre 3 y 20 caracteres" do
+  test "Valida que el nombre tenga entre 3 y 20 caracteres" do
     too_short = Player.new(name: "Ab")
     assert_not too_short.valid?
-    assert_includes too_short.errors[:name].join(" "), "al menos 3 caracteres"
+    assert_includes too_short.errors[:name].join(" "), "Al menos 3 caracteres"
 
     min_valid = Player.new(name: "Sol")
     assert min_valid.valid?
@@ -23,20 +23,20 @@ class PlayerTest < ActiveSupport::TestCase
 
     too_long = Player.new(name: "A" * 21)
     assert_not too_long.valid?
-    assert_includes too_long.errors[:name].join(" "), "más de 20 caracteres"
+    assert_includes too_long.errors[:name].join(" "), "Más de 20 caracteres"
   end
 
-  test "rechaza nombres con espacios al principio o al final" do
+  test "Rechaza nombres con espacios al principio o al final" do
     leading = Player.new(name: " Pedrito")
     assert_not leading.valid?
-    assert_includes leading.errors[:name], "no puede tener espacios al principio ni al final"
+    assert_includes leading.errors[:name], "No puede tener espacios al principio ni al final"
 
     trailing = Player.new(name: "Pedrito ")
     assert_not trailing.valid?
-    assert_includes trailing.errors[:name], "no puede tener espacios al principio ni al final"
+    assert_includes trailing.errors[:name], "No puede tener espacios al principio ni al final"
   end
 
-  test "valida unicidad del nombre sin distinguir mayúsculas" do
+  test "Valida unicidad del nombre sin distinguir mayúsculas" do
     Player.create!(name: "Pedrito")
 
     duplicate = Player.new(name: "pedrito")
@@ -44,12 +44,12 @@ class PlayerTest < ActiveSupport::TestCase
     assert duplicate.name_taken?
   end
 
-  test "rechaza nombres incluidos en la lista de nombres bloqueados" do
+  test "Rechaza nombres incluidos en la lista de nombres bloqueados" do
     BlockedName.create!(name: "Ofensivo")
 
     player = Player.new(name: "ofensivo")
     assert_not player.valid?
-    assert_includes player.errors[:name].join(" "), "bloqueado"
+    assert_includes player.errors[:name].join(" "), "Bloqueado"
   end
 
   test "block! y unblock! actualizan el estado del jugador y la tabla blocked_names" do
