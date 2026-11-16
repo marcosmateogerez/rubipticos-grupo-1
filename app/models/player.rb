@@ -39,7 +39,7 @@ class Player < ApplicationRecord
   end
 
   def name_taken?
-    errors.added?(:name, :taken)
+    errors.of_kind?(:name, :taken)
   end
 
   def block!
