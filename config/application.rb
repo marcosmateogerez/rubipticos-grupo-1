@@ -22,6 +22,7 @@ module Rubipticos
     # in config/environments, which are processed later.
     #
     config.time_zone = "America/Argentina/Buenos_Aires"
+    config.exceptions_app = self.routes
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

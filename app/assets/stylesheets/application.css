@@ -1,10 +1,180 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap');
+
+:root {
+  --rb-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --rb-font-serif: 'Newsreader', Georgia, serif;
+
+  --rb-ruby: #9f1239;
+  --rb-ruby-hover: #881337;
+  --rb-ruby-subtle: #fff1f2;
+  --rb-ruby-border: #fecdd3;
+  --rb-ruby-text: #881337;
+
+  --rb-card-bg: #ffffff;
+  --rb-card-border: #e2e8f0;
+  --rb-nav-bg: #ffffff;
+  --rb-nav-border: #e2e8f0;
+  --rb-footer-bg: #f8fafc;
+
+  --rb-tag-bg: #f1f5f9;
+  --rb-tag-text: #475569;
+  --rb-tag-border: #e2e8f0;
+}
+
+[data-bs-theme="dark"] {
+  --rb-ruby: #fb7185;
+  --rb-ruby-hover: #f43f5e;
+  --rb-ruby-subtle: rgba(244, 63, 94, 0.12);
+  --rb-ruby-border: rgba(244, 63, 94, 0.25);
+  --rb-ruby-text: #fda4af;
+
+  --rb-card-bg: #111827;
+  --rb-card-border: #1f2937;
+  --rb-nav-bg: #0b0f17;
+  --rb-nav-border: #1f2937;
+  --rb-footer-bg: #0b0f17;
+
+  --rb-tag-bg: #1e293b;
+  --rb-tag-text: #cbd5e1;
+  --rb-tag-border: #334155;
+}
+
+/* Tipografía general */
+body {
+  font-family: var(--rb-font-sans);
+  letter-spacing: -0.01em;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-serif {
+  font-family: var(--rb-font-serif);
+}
+
+/* Marca / Logotipo */
+.brand-title {
+  font-family: var(--rb-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.35rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+
+.brand-dot {
+  color: var(--rb-ruby);
+}
+
+/* Navegación */
+.custom-navbar {
+  background-color: var(--rb-nav-bg) !important;
+  border-bottom: 1px solid var(--rb-nav-border);
+  backdrop-filter: blur(8px);
+}
+
+.custom-nav-link {
+  font-weight: 500;
+  font-size: 0.925rem;
+  color: var(--bs-secondary-color) !important;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.custom-nav-link:hover,
+.custom-nav-link.active {
+  color: var(--bs-body-color) !important;
+  background-color: var(--rb-ruby-subtle);
+}
+
+[data-bs-theme="dark"] .custom-nav-link:hover,
+[data-bs-theme="dark"] .custom-nav-link.active {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Tarjetas y Contenedores */
+.custom-card {
+  background-color: var(--rb-card-bg);
+  border: 1px solid var(--rb-card-border);
+  border-radius: 0.875rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--rb-ruby);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+}
+
+[data-bs-theme="dark"] .custom-card-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Botones con estilo propio armonizado */
+.btn-ruby {
+  background-color: var(--rb-ruby);
+  color: #ffffff !important;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.btn-ruby:hover, .btn-ruby:focus {
+  background-color: var(--rb-ruby-hover);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(159, 18, 57, 0.25);
+}
+
+.btn-outline-ruby {
+  background-color: transparent;
+  color: var(--rb-ruby) !important;
+  border: 1px solid var(--rb-ruby);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.btn-outline-ruby:hover {
+  background-color: var(--rb-ruby-subtle);
+  color: var(--rb-ruby-hover) !important;
+}
+
+/* Badges y etiquetas tonales */
+.badge-subtle-ruby {
+  background-color: var(--rb-ruby-subtle);
+  color: var(--rb-ruby-text);
+  border: 1px solid var(--rb-ruby-border);
+  font-weight: 600;
+  font-size: 0.775rem;
+  letter-spacing: 0.02em;
+}
+
+.badge-subtle-neutral {
+  background-color: var(--rb-tag-bg);
+  color: var(--rb-tag-text);
+  border: 1px solid var(--rb-tag-border);
+  font-weight: 500;
+  font-size: 0.775rem;
+}
+
+/* Tarjeta Clue (Estilo crucigrama editorial) */
+.clue-box {
+  background-color: var(--rb-card-bg);
+  border: 1px solid var(--rb-card-border);
+  border-left: 4px solid var(--rb-ruby);
+  border-radius: 0.75rem;
+}
+
+.clue-text {
+  font-family: var(--rb-font-serif);
+  font-size: 1.45rem;
+  line-height: 1.4;
+  color: var(--bs-body-color);
+}
+
+/* Pie de página */
+.custom-footer {
+  background-color: var(--rb-footer-bg);
+  border-top: 1px solid var(--rb-card-border);
+}

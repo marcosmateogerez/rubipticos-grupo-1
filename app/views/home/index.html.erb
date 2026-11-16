@@ -1,0 +1,136 @@
+<div class="container py-4 py-lg-5">
+  <!-- Hero Section -->
+  <div class="p-4 p-md-5 mb-5 rounded-4 custom-card">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-7">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+          <i class="bi bi-pen"></i>
+          <span>Acertijos de palabras en español</span>
+        </div>
+        <h1 class="display-5 fw-bold lh-sm mb-3 text-body-emphasis">
+          Descubrí el arte de los <span style="color: var(--rb-ruby);">crípticos</span>
+        </h1>
+        <p class="lead text-body-secondary mb-4 fs-6">
+          Una frase, dos caminos: el significado directo y el juego de palabras. Sumá puntos resolviendo acertijos con ingenio, mantené tu racha diaria y avanzá en la tabla de posiciones.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <%= link_to (defined?(partidas_path) ? partidas_path : "#"), class: "btn btn-ruby px-4 py-2 d-flex align-items-center gap-2" do %>
+            <i class="bi bi-play-fill fs-5"></i>
+            <span>Comenzar a jugar</span>
+          <% end %>
+          <button type="button" class="btn btn-outline-secondary px-4 py-2 d-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas">
+            <i class="bi bi-question-circle"></i>
+            <span>¿Cómo se juega?</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <!-- Ejemplo visual refinado de un críptico (Estilo editorial) -->
+        <div class="clue-box p-4 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge-subtle-ruby px-2 py-1 rounded small text-uppercase">Ejemplo guiado</span>
+            <span class="text-body-secondary small font-monospace fw-semibold">(4 letras)</span>
+          </div>
+
+          <p class="clue-text fst-italic mb-3">
+            «Pato rosado <span class="fw-semibold" style="color: var(--rb-ruby);">esconde</span> un animal de las corridas (4)»
+          </p>
+
+          <div class="clue-breakdown pt-3 mb-3 border-top d-flex flex-column gap-2">
+            <div class="d-flex align-items-center gap-3">
+              <span class="badge badge-subtle-ruby text-center py-1" style="width: 86px; flex-shrink: 0;">Definición</span>
+              <span class="small text-body-secondary">
+                «un animal de las corridas» <i class="bi bi-arrow-right mx-1 text-body-tertiary"></i> <strong class="text-body-emphasis">TORO</strong>
+              </span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="badge badge-subtle-neutral text-center py-1" style="width: 86px; flex-shrink: 0;">Indicador</span>
+              <span class="small text-body-secondary">
+                «esconde» <span class="text-body-tertiary">(la palabra está oculta dentro)</span>
+              </span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="badge badge-subtle-neutral text-center py-1" style="width: 86px; flex-shrink: 0;">Material</span>
+              <span class="small text-body-secondary font-monospace">
+                pa<span class="px-1 rounded fw-bold" style="background-color: var(--rb-ruby-subtle); color: var(--rb-ruby-text);">TORO</span>sado
+              </span>
+            </div>
+          </div>
+
+          <div class="p-2 px-3 rounded-2 text-center" style="background-color: var(--rb-tag-bg);">
+            <span class="small text-body-secondary text-uppercase fw-semibold me-2">Respuesta:</span>
+            <span class="fw-bold font-monospace" style="color: var(--rb-ruby); letter-spacing: 0.15em;">TORO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Las 4 Secciones Principales con estética sobria y unificada -->
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-3 p-2" style="width: 44px; height: 44px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-controller fs-5"></i>
+        </div>
+        <h2 class="fs-5 fw-bold mb-2 text-body-emphasis">Jugar</h2>
+        <p class="text-body-secondary small mb-4 flex-grow-1">
+          Elegí dificultad (Fácil, Medio o Avanzado), solicitá pistas escalonadas y resolvé en hasta 5 intentos.
+        </p>
+        <%= link_to (defined?(partidas_path) ? partidas_path : "#"), class: "btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-1" do %>
+          <span>Iniciar partida</span>
+          <i class="bi bi-arrow-right small"></i>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-3 p-2" style="width: 44px; height: 44px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-fire fs-5"></i>
+        </div>
+        <h2 class="fs-5 fw-bold mb-2 text-body-emphasis">Mi Racha</h2>
+        <p class="text-body-secondary small mb-4 flex-grow-1">
+          Mantené tu constancia resolviendo crípticos día tras día para obtener bonificaciones de puntaje de hasta 1,5x.
+        </p>
+        <%= link_to (defined?(racha_path) ? racha_path : "#"), class: "btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-1" do %>
+          <span>Ver racha</span>
+          <i class="bi bi-arrow-right small"></i>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-3 p-2" style="width: 44px; height: 44px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-trophy fs-5"></i>
+        </div>
+        <h2 class="fs-5 fw-bold mb-2 text-body-emphasis">Posiciones</h2>
+        <p class="text-body-secondary small mb-4 flex-grow-1">
+          Consultá las tablas semanales e históricas, comparando puntos, tiempo promedio y rachas con la comunidad.
+        </p>
+        <%= link_to (defined?(posiciones_path) ? posiciones_path : (defined?(ranking_path) ? ranking_path : "#")), class: "btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-1" do %>
+          <span>Ver ranking</span>
+          <i class="bi bi-arrow-right small"></i>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-3 p-2" style="width: 44px; height: 44px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+          <i class="bi bi-question-circle fs-5"></i>
+        </div>
+        <h2 class="fs-5 fw-bold mb-2 text-body-emphasis">Cómo se Juega</h2>
+        <p class="text-body-secondary small mb-4 flex-grow-1">
+          Aprendé las reglas y los 12 tipos de juegos de palabras a través de un asistente paso a paso.
+        </p>
+        <button type="button" class="btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-1" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas">
+          <span>Abrir guía</span>
+          <i class="bi bi-chat-dots small"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
