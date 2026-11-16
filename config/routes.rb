@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   # Backend de administración
   namespace :admin do
     # root "cryptics#index"
+    resources :statistics, only: [:index]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

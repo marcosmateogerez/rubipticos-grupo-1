@@ -1,0 +1,387 @@
+<% content_for :title, "Estadísticas de Juego - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <!-- Encabezado Editorial + Selector de Período -->
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Panel de Analítica</span>
+        </div>
+        <h1 class="display-6 fw-bold lh-sm mb-2 text-body-emphasis">
+          Estadísticas de <span style="color: var(--rb-ruby);">juego</span>
+        </h1>
+        <p class="text-body-secondary mb-0" style="max-width: 600px;">
+          Rendimiento de los jugadores, efectividad por categoría de críptico y evolución de partidas resueltas en la plataforma.
+        </p>
+      </div>
+
+      <!-- Segmented Control de Período -->
+      <div class="d-inline-flex p-1 rounded-3 align-self-start align-self-lg-end"
+           style="background-color: var(--rb-tag-bg); border: 1px solid var(--rb-tag-border);"
+           role="group"
+           aria-label="Filtro de días">
+        <% GameStatistics::ALLOWED_DAYS.each do |period| %>
+          <% active = (@stats.days == period) %>
+          <%= link_to "#{period} días",
+                      admin_statistics_path(days: period),
+                      class: "btn btn-sm px-3 py-1 rounded-2 fw-semibold #{active ? 'btn-ruby shadow-sm' : 'border-0 text-body-secondary'}" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <% unless @data_available %>
+    <div class="custom-card p-3 px-4 mb-4 d-flex align-items-center gap-3" style="border-left: 4px solid var(--rb-ruby);">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-2 flex-shrink-0"
+           style="width: 40px; height: 40px; background-color: var(--rb-ruby-subtle); color: var(--rb-ruby);">
+        <i class="bi bi-database-exclamation fs-5"></i>
+      </div>
+      <div class="small text-body-secondary">
+        <strong class="text-body-emphasis d-block">Esperando migraciones del modelo de juego</strong>
+        Las tablas <code>games</code>, <code>cryptics</code> o <code>players</code> aún no existen en la base de datos. En cuanto se ejecuten las migraciones, los gráficos se alimentarán automáticamente.
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Fila 1: 4 Tarjetas KPI con estética unificada al Home -->
+  <div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Partidas jugadas</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-controller fs-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2"><%= number_with_delimiter(@overview[:total_games]) %></div>
+          <div class="small text-body-secondary">
+            <span class="badge-subtle-ruby px-2 py-0 rounded-pill me-1"><%= @overview[:solved_games] %></span>
+            resueltas en total
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Tasa de resolución</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-check2-circle fs-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2"><%= @overview[:solve_rate] %>%</div>
+          <div class="small text-body-secondary">Efectividad global de aciertos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Tiempo promedio</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-stopwatch fs-5"></i>
+          </div>
+        </div>
+        <div>
+          <% mins = @overview[:avg_solve_seconds] / 60 %>
+          <% secs = @overview[:avg_solve_seconds] % 60 %>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2">
+            <%= mins.positive? ? "#{mins}m #{secs}s" : "#{secs}s" %>
+          </div>
+          <div class="small text-body-secondary">Por críptico resuelto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card custom-card-hover h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Jugadores activos</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-people fs-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2"><%= number_with_delimiter(@overview[:active_players]) %></div>
+          <div class="small text-body-secondary">
+            <strong class="text-body-emphasis"><%= @overview[:active_cryptics] %></strong> crípticos activos
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 2: Protagonista - Tipos de crípticos más jugados (Ancho completo para lectura clara) -->
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+      <div>
+        <h2 class="fs-5 fw-bold text-body-emphasis mb-1">Tipos de crípticos más jugados</h2>
+        <p class="small text-body-secondary mb-0">Comparativa entre partidas iniciadas y resueltas en los últimos <%= @stats.days %> días</p>
+      </div>
+      <span class="badge-subtle-neutral px-3 py-1 rounded-pill align-self-start align-self-sm-center">
+        Últimos <%= @stats.days %> días
+      </span>
+    </div>
+
+    <% if @most_played_kinds[:labels].any? %>
+      <div style="height: 320px;">
+        <% kinds_chart_data = {
+          labels: @most_played_kinds[:labels],
+          datasets: [
+            {
+              label: "Partidas jugadas",
+              data: @most_played_kinds[:total],
+              themeRole: "ruby",
+              borderRadius: 6,
+              barPercentage: 0.7
+            },
+            {
+              label: "Resueltas",
+              data: @most_played_kinds[:solved],
+              themeRole: "emerald",
+              borderRadius: 6,
+              barPercentage: 0.7
+            }
+          ]
+        } %>
+        <canvas data-controller="chart"
+                data-chart-type-value="bar"
+                data-chart-data-value="<%= kinds_chart_data.to_json %>"></canvas>
+      </div>
+    <% else %>
+      <div class="text-center py-5 rounded-3" style="background-color: var(--rb-tag-bg);">
+        <i class="bi bi-bar-chart fs-2 text-body-tertiary d-block mb-2"></i>
+        <p class="text-body-secondary small mb-0">No hay partidas registradas en los últimos <%= @stats.days %> días.</p>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Fila 3: Efectividad por jugador (Gráfico + Tabla detalle) -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-lg-7">
+      <div class="custom-card h-100 p-4">
+        <div class="mb-4">
+          <h2 class="fs-5 fw-bold text-body-emphasis mb-1">Porcentaje de resolución por jugador</h2>
+          <p class="small text-body-secondary mb-0">Top 10 jugadores ordenados por tasa de acierto</p>
+        </div>
+
+        <% if @player_solve_rates.any? %>
+          <div style="height: 320px;">
+            <% players_chart_data = {
+              labels: @player_solve_rates.map { |p| p[:name] },
+              datasets: [
+                {
+                  label: "% de efectividad",
+                  data: @player_solve_rates.map { |p| p[:rate] },
+                  themeRole: "ruby",
+                  borderRadius: 6,
+                  barThickness: 18
+                }
+              ]
+            } %>
+            <% players_chart_options = {
+              indexAxis: "y",
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { max: 100, grid: { display: true } },
+                y: { grid: { display: false } }
+              }
+            } %>
+            <canvas data-controller="chart"
+                    data-chart-type-value="bar"
+                    data-chart-data-value="<%= players_chart_data.to_json %>"
+                    data-chart-options-value="<%= players_chart_options.to_json %>"></canvas>
+          </div>
+        <% else %>
+          <div class="text-center py-5 rounded-3" style="background-color: var(--rb-tag-bg);">
+            <i class="bi bi-trophy fs-2 text-body-tertiary d-block mb-2"></i>
+            <p class="text-body-secondary small mb-0">Aún no hay jugadores con partidas registradas.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="custom-card h-100 p-4 d-flex flex-column">
+        <div class="mb-3">
+          <h2 class="fs-5 fw-bold text-body-emphasis mb-1">Detalle de efectividad</h2>
+          <p class="small text-body-secondary mb-0">Resueltos sobre partidas jugadas</p>
+        </div>
+
+        <div class="table-responsive flex-grow-1">
+          <table class="table align-middle mb-0" style="--bs-table-bg: transparent;">
+            <thead>
+              <tr class="small text-body-secondary text-uppercase" style="border-bottom: 1px solid var(--rb-card-border);">
+                <th class="fw-semibold ps-0">Jugador</th>
+                <th class="fw-semibold text-center">Progreso</th>
+                <th class="fw-semibold text-end pe-0">Tasa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if @player_solve_rates.any? %>
+                <% @player_solve_rates.each do |player| %>
+                  <tr style="border-bottom: 1px solid var(--rb-card-border);">
+                    <td class="ps-0 fw-semibold text-body-emphasis"><%= player[:name] %></td>
+                    <td class="text-center small text-body-secondary font-monospace">
+                      <%= player[:solved] %>/<%= player[:played] %>
+                    </td>
+                    <td class="text-end pe-0">
+                      <span class="badge-subtle-ruby px-2 py-1 rounded-pill">
+                        <%= player[:rate] %>%
+                      </span>
+                    </td>
+                  </tr>
+                <% end %>
+              <% else %>
+                <tr>
+                  <td colspan="3" class="text-center text-body-secondary small py-5 border-0">
+                    Sin datos de jugadores disponibles
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 4: Evolución diaria + Desglose por dificultad -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-lg-8">
+      <div class="custom-card h-100 p-4">
+        <div class="mb-4">
+          <h2 class="fs-5 fw-bold text-body-emphasis mb-1">Evolución diaria de actividad</h2>
+          <p class="small text-body-secondary mb-0">Partidas iniciadas vs. resueltas en los últimos <%= @stats.days %> días</p>
+        </div>
+
+        <div style="height: 290px;">
+          <% daily_chart_data = {
+            labels: @daily_activity[:labels],
+            datasets: [
+              {
+                label: "Iniciadas",
+                data: @daily_activity[:started],
+                themeRole: "ruby",
+                tension: 0.35,
+                fill: true,
+                pointRadius: 3
+              },
+              {
+                label: "Resueltas",
+                data: @daily_activity[:solved],
+                themeRole: "emerald",
+                tension: 0.35,
+                fill: true,
+                pointRadius: 3
+              }
+            ]
+          } %>
+          <canvas data-controller="chart"
+                  data-chart-type-value="line"
+                  data-chart-data-value="<%= daily_chart_data.to_json %>"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="custom-card h-100 p-4">
+        <div class="mb-4">
+          <h2 class="fs-5 fw-bold text-body-emphasis mb-1">Por dificultad</h2>
+          <p class="small text-body-secondary mb-0">Estado de las partidas según nivel</p>
+        </div>
+
+        <% if @difficulty_breakdown[:solved].sum + @difficulty_breakdown[:gave_up].sum + @difficulty_breakdown[:in_progress].sum > 0 %>
+          <div style="height: 290px;">
+            <% diff_chart_data = {
+              labels: @difficulty_breakdown[:labels],
+              datasets: [
+                { label: "Resueltas", data: @difficulty_breakdown[:solved], themeRole: "emerald", borderRadius: 4 },
+                { label: "Rendidas", data: @difficulty_breakdown[:gave_up], themeRole: "ruby", borderRadius: 4 },
+                { label: "En curso", data: @difficulty_breakdown[:in_progress], themeRole: "slate", borderRadius: 4 }
+              ]
+            } %>
+            <% diff_chart_options = { scales: { x: { stacked: true }, y: { stacked: true } } } %>
+            <canvas data-controller="chart"
+                    data-chart-type-value="bar"
+                    data-chart-data-value="<%= diff_chart_data.to_json %>"
+                    data-chart-options-value="<%= diff_chart_options.to_json %>"></canvas>
+          </div>
+        <% else %>
+          <div class="text-center py-5 rounded-3" style="background-color: var(--rb-tag-bg);">
+            <i class="bi bi-layers fs-2 text-body-tertiary d-block mb-2"></i>
+            <p class="text-body-secondary small mb-0">Aún no hay partidas por dificultad.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 5: Uso de pistas en partidas resueltas -->
+  <div class="custom-card p-4 p-md-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5">
+        <span class="badge-subtle-neutral px-2 py-1 rounded-pill text-uppercase mb-2 d-inline-block">Comportamiento de juego</span>
+        <h2 class="fs-4 fw-bold text-body-emphasis mb-2">Uso de pistas escalonadas</h2>
+        <p class="small text-body-secondary mb-4">
+          Distribución de cuántas pistas necesitaron los jugadores antes de acertar la respuesta (0 pistas equivale al 100% del puntaje base por pistas).
+        </p>
+
+        <div class="d-flex flex-column gap-2">
+          <% @hints_distribution[:labels].each_with_index do |label, idx| %>
+            <div class="d-flex justify-content-between align-items-center px-3 py-2 rounded-3" style="background-color: var(--rb-tag-bg);">
+              <span class="small fw-medium text-body-emphasis"><%= label %></span>
+              <span class="font-monospace small fw-bold" style="color: var(--rb-ruby);">
+                <%= @hints_distribution[:counts][idx] %>
+              </span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <% if @hints_distribution[:counts].sum > 0 %>
+          <div style="height: 290px;">
+            <% hints_chart_data = {
+              labels: @hints_distribution[:labels],
+              datasets: [
+                {
+                  data: @hints_distribution[:counts],
+                  borderWidth: 2,
+                  borderColor: "transparent",
+                  backgroundColor: [
+                    "#10b981",
+                    "#0ea5e9",
+                    "#f59e0b",
+                    "#f97316",
+                    "#9f1239"
+                  ]
+                }
+              ]
+            } %>
+            <% hints_chart_options = { cutout: "66%" } %>
+            <canvas data-controller="chart"
+                    data-chart-type-value="doughnut"
+                    data-chart-data-value="<%= hints_chart_data.to_json %>"
+                    data-chart-options-value="<%= hints_chart_options.to_json %>"></canvas>
+          </div>
+        <% else %>
+          <div class="text-center py-5 rounded-3" style="background-color: var(--rb-tag-bg);">
+            <i class="bi bi-lightbulb fs-2 text-body-tertiary d-block mb-2"></i>
+            <p class="text-body-secondary small mb-0">Aún no hay partidas resueltas para analizar el uso de pistas.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
