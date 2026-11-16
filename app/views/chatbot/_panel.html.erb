@@ -1,0 +1,96 @@
+<%= turbo_frame_tag "chatbot-frame" do %>
+  <% @node ||= ChatbotNode.default %>
+
+  <div class="p-3 p-md-4" data-controller="chatbot" data-chatbot-target="container">
+    <!-- Encabezado del nodo actual -->
+    <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-subtle-ruby"><%= @node.titulo %></span>
+      </div>
+      <% if @node.id != "inicio" %>
+        <%= link_to chatbot_node_path(node_id: "inicio"), class: "btn btn-sm btn-link text-body-secondary text-decoration-none p-0 d-flex align-items-center gap-1 small", title: "Volver al inicio" do %>
+          <i class="bi bi-arrow-counterclockwise"></i>
+          <span>Inicio</span>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Burbuja del Asistente -->
+    <div class="d-flex align-items-start gap-3 mb-3">
+      <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+        <i class="bi bi-chat-left-dots fs-6"></i>
+      </div>
+      <div class="flex-grow-1 p-3 rounded-3 custom-card">
+        <% @node.mensaje.each_with_index do |parrafo, index| %>
+          <p class="small text-body <%= 'mb-0' if index == @node.mensaje.size - 1 %> <%= 'mb-2' unless index == @node.mensaje.size - 1 %>">
+            <%= format_chatbot_text(parrafo) %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Ejemplo visual si el nodo lo incluye -->
+    <% if @node.ejemplo.present? %>
+      <div class="clue-box p-3 mb-3 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge badge-subtle-ruby small">Ejemplo ilustrativo</span>
+          <% if @node.ejemplo["respuesta"].present? %>
+            <span class="small font-monospace fw-bold" style="color: var(--rb-ruby);">
+              Respuesta: <%= @node.ejemplo["respuesta"] %>
+            </span>
+          <% end %>
+        </div>
+
+        <p class="clue-text fst-italic fs-6 mb-2">
+          «<%= @node.ejemplo["enunciado"] %>»
+        </p>
+
+        <% if @node.ejemplo["mecanismo"].present? %>
+          <div class="small text-body-secondary pt-2 border-top">
+            <i class="bi bi-arrow-return-right me-1" style="color: var(--rb-ruby);"></i>
+            <%= format_chatbot_text(@node.ejemplo["mecanismo"]) %>
+          </div>
+        <% end %>
+
+        <% if @node.ejemplo["explicacion"].present? && @node.ejemplo["explicacion"].is_a?(Hash) %>
+          <div class="small text-body-secondary pt-2 border-top d-flex flex-column gap-1">
+            <% @node.ejemplo["explicacion"].each do |clave, valor| %>
+              <div>
+                <strong class="text-capitalize text-body-emphasis"><%= clave %>:</strong> <%= format_chatbot_text(valor) %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Opciones de navegación del nodo -->
+    <div class="options-container pt-1">
+      <div class="small text-body-secondary fw-semibold mb-2 d-flex align-items-center gap-1">
+        <i class="bi bi-signpost-2" style="color: var(--rb-ruby);"></i>
+        <span>Elegí cómo continuar:</span>
+      </div>
+
+      <div class="d-flex flex-column gap-2">
+        <% @node.opciones.each do |opcion| %>
+          <%= link_to chatbot_node_path(node_id: opcion["siguiente"]),
+                      class: "btn btn-outline-secondary btn-sm text-start py-2 px-3 d-flex justify-content-between align-items-center rounded-3 custom-card-hover",
+                      data: { action: "click->chatbot#navigate" } do %>
+            <span><%= opcion["texto"] %></span>
+            <i class="bi bi-chevron-right text-body-tertiary small"></i>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Botón permanente de volver al inicio si no estamos en inicio -->
+    <% if @node.id != "inicio" %>
+      <div class="mt-4 pt-3 border-top text-center">
+        <%= link_to chatbot_node_path(node_id: "inicio"), class: "btn btn-sm btn-link text-body-secondary text-decoration-none small", data: { action: "click->chatbot#navigate" } do %>
+          <i class="bi bi-house-door me-1"></i>
+          <span>Volver al menú de inicio del asistente</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
