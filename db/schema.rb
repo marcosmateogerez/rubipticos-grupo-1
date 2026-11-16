@@ -10,7 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_12_014042) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_16_140001) do
+  create_table "blocked_names", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "LOWER(name)", name: "index_blocked_names_on_lower_name", unique: true
+    t.check_constraint "LENGTH(TRIM(name)) >= 1", name: "blocked_names_name_not_empty_check"
+  end
+
+  create_table "players", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "token", null: false
+    t.boolean "blocked", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "LOWER(name)", name: "index_players_on_lower_name", unique: true
+    t.index ["token"], name: "index_players_on_token", unique: true
+    t.check_constraint "LENGTH(name) BETWEEN 3 AND 20 AND name = TRIM(name)", name: "players_name_length_and_trim_check"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
