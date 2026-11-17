@@ -1,0 +1,77 @@
+<% content_for :title, "Mi jugador - Rubípticos" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-7 d-flex flex-column gap-4">
+      <% if current_player.blocked? %>
+        <div class="alert alert-warning d-flex align-items-start gap-2 mb-0" role="alert">
+          <i class="bi bi-shield-exclamation fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
+          <div>
+            <strong class="d-block">Jugador bloqueado por administración</strong>
+            <span>Tu nombre fue bloqueado y no figurás en la tabla de posiciones. Podés empezar como otro jugador más abajo para continuar jugando desde cero.</span>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Cambiar nombre conservando historial -->
+      <section class="custom-card p-4 p-md-5" aria-labelledby="change-name-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+          <div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+              <i class="bi bi-person-check" aria-hidden="true"></i>
+              <span>Jugador actual: <%= current_player.name %></span>
+            </div>
+            <h1 id="change-name-heading" class="h2 fw-bold text-body-emphasis mb-2">
+              Cambiar mi <span style="color: var(--rb-ruby);">nombre</span>
+            </h1>
+            <p class="text-body-secondary mb-0">
+              Podés modificar tu nombre en cualquier momento. Tu historial, tu racha y tus puntos se conservan intactos.
+            </p>
+          </div>
+        </div>
+
+        <% unless current_player.blocked? %>
+          <%= render "form", player: @player, suggested_name: @suggested_name %>
+        <% end %>
+      </section>
+
+      <!-- Empezar como otro jugador -->
+      <section class="custom-card p-4 p-md-5"
+               style="border-color: var(--bs-danger-border-subtle);"
+               aria-labelledby="reset-player-heading">
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-2 flex-shrink-0 bg-danger-subtle text-danger"
+               style="width: 42px; height: 42px;">
+            <i class="bi bi-exclamation-triangle fs-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 id="reset-player-heading" class="h5 fw-bold text-body-emphasis mb-1">
+              Empezar como otro jugador
+            </h2>
+            <p class="text-body-secondary small mb-0">
+              Esta acción borra el acceso desde este navegador al jugador actual (<strong class="text-body-emphasis"><%= current_player.name %></strong>) para crear uno nuevo desde cero.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-3 mb-3 small bg-body-tertiary border">
+          <strong class="d-block text-body-emphasis mb-1">Tené en cuenta antes de continuar:</strong>
+          <ul class="mb-0 ps-3 text-body-secondary">
+            <li>El jugador anterior <strong>no se puede recuperar</strong> una vez desvinculado.</li>
+            <li>Su historial y puntaje quedan guardados en la tabla de posiciones, pero nadie podrá volver a jugar con él.</li>
+          </ul>
+        </div>
+
+        <%= button_to reset_player_path,
+                      method: :delete,
+                      data: {
+                        turbo_confirm: "Atención: si empezás como otro jugador, perderás el acceso a «#{current_player.name}» de forma permanente y empezarás desde cero. Sus datos quedarán en el ranking, pero no podrás volver a usarlo. ¿Querés continuar?"
+                      },
+                      class: "btn btn-outline-danger d-inline-flex align-items-center gap-2" do %>
+          <i class="bi bi-person-plus" aria-hidden="true"></i>
+          <span>Empezar como otro jugador</span>
+        <% end %>
+      </section>
+    </div>
+  </div>
+</div>
