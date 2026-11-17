@@ -13,7 +13,7 @@ class PlayerTest < ActiveSupport::TestCase
   test "Valida que el nombre tenga entre 3 y 20 caracteres" do
     too_short = Player.new(name: "Ab")
     assert_not too_short.valid?
-    assert_includes too_short.errors[:name].join(" ").downcase, "al menos 3 caracteres"
+    assert_includes too_short.errors[:name], "Debe tener al menos 3 caracteres"
 
     min_valid = Player.new(name: "Sol")
     assert min_valid.valid?
@@ -23,7 +23,7 @@ class PlayerTest < ActiveSupport::TestCase
 
     too_long = Player.new(name: "A" * 21)
     assert_not too_long.valid?
-    assert_includes too_long.errors[:name].join(" ").downcase, "más de 20 caracteres"
+    assert_includes too_long.errors[:name], "No puede tener más de 20 caracteres"
   end
 
   test "Rechaza nombres con espacios al principio o al final" do
@@ -49,7 +49,7 @@ class PlayerTest < ActiveSupport::TestCase
 
     player = Player.new(name: "ofensivo")
     assert_not player.valid?
-    assert_includes player.errors[:name].join(" ").downcase, "bloqueado"
+    assert_includes player.errors[:name], "No está disponible porque fue bloqueado por un administrador"
   end
 
   test "block! y unblock! actualizan el estado del jugador y la tabla blocked_names" do
