@@ -1,0 +1,92 @@
+<%= form_with model: player,
+              url: player_path,
+              method: (player.persisted? ? :patch : :post),
+              data: {
+                controller: "name-suggestion",
+                name_suggestion_min_value: Player::NAME_MIN_LENGTH,
+                name_suggestion_max_value: Player::NAME_MAX_LENGTH
+              } do |form| %>
+
+  <% if player.errors[:name].any? %>
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-4" role="alert" aria-live="polite">
+      <i class="bi bi-exclamation-circle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+      <div>
+        <strong class="d-block mb-1">No se pudo guardar el nombre</strong>
+        <ul class="mb-0 ps-3 small">
+          <% player.errors[:name].each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <% if suggested_name.present? %>
+    <div class="p-3 rounded-3 mb-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3"
+         style="background-color: var(--rb-ruby-subtle); border: 1px solid var(--rb-ruby-border);"
+         role="region"
+         aria-label="Sugerencia de nombre disponible">
+      <div class="small">
+        <strong class="d-block text-body-emphasis">Ese nombre ya está tomado</strong>
+        <span class="text-body-secondary">
+          Podés probar con la variante disponible <strong class="text-body-emphasis"><%= suggested_name %></strong>.
+        </span>
+      </div>
+      <button type="button"
+              class="btn btn-sm btn-outline-ruby rounded-pill px-3 flex-shrink-0"
+              data-action="click->name-suggestion#apply"
+              data-name-suggestion-name-param="<%= suggested_name %>">
+        <i class="bi bi-magic me-1" aria-hidden="true"></i>
+        <span>Usar «<%= suggested_name %>»</span>
+      </button>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <div class="d-flex justify-content-between align-items-baseline mb-1">
+      <%= form.label :name, "Nombre de jugador", class: "form-label fw-semibold mb-0" %>
+      <span class="small text-body-secondary font-monospace" data-name-suggestion-target="counter">
+        0 / <%= Player::NAME_MAX_LENGTH %> caracteres
+      </span>
+    </div>
+
+    <% described_by = ["player_name_help"] %>
+    <% described_by << "player_name_error" if player.errors[:name].any? %>
+
+    <%= form.text_field :name,
+                        class: "form-control form-control-lg #{'is-invalid' if player.errors[:name].any?}",
+                        placeholder: "Ej.: Pedrito",
+                        autocomplete: "nickname",
+                        autofocus: !player.persisted? || player.errors.any?,
+                        required: true,
+                        aria: {
+                          describedby: described_by.join(" "),
+                          invalid: player.errors[:name].any?
+                        },
+                        data: {
+                          name_suggestion_target: "input",
+                          action: "input->name-suggestion#updateCounter"
+                        } %>
+
+    <% if player.errors[:name].any? %>
+      <div id="player_name_error" class="invalid-feedback d-block">
+        <%= player.errors[:name].first %>
+      </div>
+    <% end %>
+
+    <div id="player_name_help" class="form-text text-body-secondary mt-2">
+      Reglas: entre <%= Player::NAME_MIN_LENGTH %> y <%= Player::NAME_MAX_LENGTH %> caracteres, sin espacios al principio ni al final, y único sin distinguir mayúsculas.
+    </div>
+
+    <div class="visually-hidden" aria-live="polite" data-name-suggestion-target="status"></div>
+  </div>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+    <%= link_to root_path, class: "btn btn-outline-secondary" do %>
+      <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+      <span>Volver al inicio</span>
+    <% end %>
+
+    <%= form.submit(player.persisted? ? "Guardar nuevo nombre" : "Comenzar a jugar", class: "btn btn-ruby px-4") %>
+  </div>
+<% end %>

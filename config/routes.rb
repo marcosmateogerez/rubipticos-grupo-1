@@ -5,6 +5,10 @@ Rails.application.routes.draw do
   # Sitio público
   root "home#index"
 
+  # Jugador (identidad sin cuenta mediante cookie firmada)
+  resource :player, only: %i[show new create edit update destroy]
+  delete "player/reset", to: "players#destroy", as: :reset_player
+
   # Asistente de reglas (Chatbot guiado)
   resource :chatbot, only: [:show], controller: "chatbot" do
     post :restart
