@@ -14,7 +14,7 @@ class Cryptic < ApplicationRecord
 }, validate: true
 
 validate :enumeration_matches_answer
-
+validate :fragments_in_statement
 private
   def enumeration_matches_answer
     return if enumeration.blank? || answer.blank?
@@ -23,5 +23,14 @@ private
     actual = TextNormalizer.normalize(answer).length
 
     errors.add(:enumeration, "no coincide con el largo de la respuesta") if expected != actual
+  end
+
+  def fragments_in_statement
+    return if statement.blank?
+
+    fragments = definitions + indicators + material
+    missing = fragments.reject { |f| statement.include?(f) }
+
+    errors.add(:statement, "no contiene: #{missing.join(', ')}") if missing.any?
   end
 end
