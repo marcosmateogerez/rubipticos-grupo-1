@@ -1,0 +1,2 @@
+class Cryptic < ApplicationRecord
+end
