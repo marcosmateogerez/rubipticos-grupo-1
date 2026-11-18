@@ -15,6 +15,7 @@ class Cryptic < ApplicationRecord
 
 validate :enumeration_matches_answer
 validate :fragments_in_statement
+validate :tiene_doble_definicion
 private
   def enumeration_matches_answer
     return if enumeration.blank? || answer.blank?
@@ -32,5 +33,11 @@ private
     missing = fragments.reject { |f| statement.include?(f) }
 
     errors.add(:statement, "no contiene: #{missing.join(', ')}") if missing.any?
+  end
+
+  def tiene_doble_definicion
+    return unless doble_definicion?
+
+    errors.add(:definitions, "una doble definición debe tener exactamente 2 definiciones") if definitions.size != 2
   end
 end
