@@ -1,0 +1,64 @@
+<div class="container py-5" style="max-width: 650px;">
+  
+  <div class="custom-card p-4 p-md-5 shadow-sm text-center">
+    
+    <!-- Encabezado de festejo -->
+    <div class="mb-3">
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">
+        🎉 ¡Críptico resuelto!
+      </span>
+    </div>
+    
+    <h1 class="h2 fw-bold text-body-emphasis mb-3">¡Excelente deducción!</h1>
+    <!-- Palabra descubierta -->
+    <div class="p-3 my-3 rounded-3" style="background-color: var(--rb-tag-bg);">
+      <small class="text-body-secondary text-uppercase fw-semibold d-block mb-1">Palabra correcta</small>
+      <span class="fs-3 fw-bold font-monospace" style="color: var(--rb-ruby); letter-spacing: 0.15em;">
+        <%= @cryptic[:respuesta] %>
+      </span>
+    </div>
+    <!-- Explicación de la solución -->
+    <div class="p-3 my-3 text-start rounded-3 border" style="background-color: var(--rb-card-bg);">
+      <strong class="d-block small text-body-secondary mb-1">💡 ¿Cómo se resolvía?</strong>
+      <p class="mb-0 small text-body-emphasis">
+        <%= @cryptic[:explicacion] %>
+      </p>
+    </div>
+    <hr class="my-4">
+    <!-- Resumen de estadísticas de la partida -->
+    <h2 class="fs-6 fw-bold text-body-secondary text-uppercase mb-3">Resumen de la partida</h2>
+    <div class="row g-2 mb-4">
+      <!-- Dificultad -->
+      <div class="col-4">
+        <div class="custom-card p-2 text-center h-100">
+          <small class="text-body-secondary d-block">Dificultad</small>
+          <strong class="text-body-emphasis"><%= @difficulty.capitalize %></strong>
+        </div>
+      </div>
+      <!-- Tiempo -->
+      <div class="col-4">
+        <div class="custom-card p-2 text-center h-100">
+          <small class="text-body-secondary d-block">Tiempo</small>
+          <strong class="text-body-emphasis"><%= @tiempo_transcurrido %> s</strong>
+        </div>
+      </div>
+      <!-- Pistas -->
+      <div class="col-4">
+        <div class="custom-card p-2 text-center h-100">
+          <small class="text-body-secondary d-block">Pistas</small>
+          <strong class="text-body-emphasis"><%= @pistas_usadas %> de 4</strong>
+        </div>
+      </div>
+    </div>
+    <!-- Puntaje total destacado -->
+    <div class="p-3 mb-4 rounded-3 border border-success-subtle bg-success-subtle text-success">
+      <small class="text-uppercase fw-semibold d-block">Puntos ganados</small>
+      <span class="display-6 fw-bold">+<%= @puntaje %></span>
+      <small class="d-block text-success-emphasis">puntos sumados a tu récord</small>
+    </div>
+    <!-- Botón para jugar otra partida -->
+    <div>
+      <%= link_to "¡Jugar otra partida!", partidas_path, class: "btn btn-ruby btn-lg px-5 shadow-sm" %>
+    </div>
+  </div>
+</div>

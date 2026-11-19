@@ -1,0 +1,64 @@
+<div class="container py-5" style="max-width: 600px;">
+  
+  <!-- Tarjeta principal con el estilo del sitio -->
+  <div class="custom-card p-4 p-md-5 shadow-sm">
+    
+    <!-- Encabezado centrado -->
+    <div class="text-center mb-4">
+      <h1 class="h2 fw-bold mb-2 text-body-emphasis">Nueva Partida</h1>
+      <p class="text-body-secondary small">
+        Elegí la dificultad. Al comenzar, se te asignará un críptico al azar y arrancará el cronómetro oficial.
+      </p>
+    </div>
+    <%= form_with url: partidas_path, method: :post, data: { turbo: false } do |f| %>
+      <div class="d-flex flex-column gap-3 mb-4">
+        
+        <!-- Opción Fácil -->
+        <label class="custom-card p-3 d-flex align-items-center justify-content-between" style="cursor: pointer;">
+          <div class="d-flex align-items-center gap-3">
+            <input type="radio" id="facil" name="difficulty" value="facil" checked class="form-check-input mt-0">
+            <div>
+              <strong class="d-block text-body-emphasis">Fácil</strong>
+              <small class="text-body-secondary">Tiempo de referencia: 60 segundos</small>
+            </div>
+          </div>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">
+            Base: 100 pts
+          </span>
+        </label>
+        <!-- Opción Medio -->
+        <label class="custom-card p-3 d-flex align-items-center justify-content-between" style="cursor: pointer;">
+          <div class="d-flex align-items-center gap-3">
+            <input type="radio" id="medio" name="difficulty" value="medio" class="form-check-input mt-0">
+            <div>
+              <strong class="d-block text-body-emphasis">Medio</strong>
+              <small class="text-body-secondary">Tiempo de referencia: 180 segundos</small>
+            </div>
+          </div>
+          <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill">
+            Base: 200 pts
+          </span>
+        </label>
+        <!-- Opción Avanzado -->
+        <label class="custom-card p-3 d-flex align-items-center justify-content-between" style="cursor: pointer;">
+          <div class="d-flex align-items-center gap-3">
+            <input type="radio" id="avanzado" name="difficulty" value="avanzado" class="form-check-input mt-0">
+            <div>
+              <strong class="d-block text-body-emphasis">Avanzado</strong>
+              <small class="text-body-secondary">Tiempo de referencia: 300 segundos</small>
+            </div>
+          </div>
+          <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill">
+            Base: 300 pts
+          </span>
+        </label>
+      </div>
+      <!-- Botón de jugar centrado -->
+      <div class="text-center pt-2">
+        <button type="submit" class="btn btn-ruby btn-lg px-5 shadow-sm">
+          ¡Comenzar partida!
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>
