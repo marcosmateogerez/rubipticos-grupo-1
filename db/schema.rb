@@ -10,13 +10,36 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_16_140001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_18_181930) do
   create_table "blocked_names", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index "LOWER(name)", name: "index_blocked_names_on_lower_name", unique: true
     t.check_constraint "LENGTH(TRIM(name)) >= 1", name: "blocked_names_name_not_empty_check"
+  end
+
+  create_table "cryptics", force: :cascade do |t|
+    t.string "source_id", null: false
+    t.text "statement", null: false
+    t.string "enumeration", null: false
+    t.string "answer", null: false
+    t.json "definitions", default: [], null: false
+    t.json "indicators", default: [], null: false
+    t.json "material", default: [], null: false
+    t.string "kind", null: false
+    t.string "difficulty", null: false
+    t.text "help"
+    t.text "explanation"
+    t.string "author"
+    t.string "origin", default: "catedra", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_id"], name: "index_cryptics_on_source_id", unique: true
+    t.check_constraint "difficulty IN ('facil', 'medio', 'avanzado')", name: "cryptics_difficulty_check"
+    t.check_constraint "kind IN ('anagrama', 'oculta', 'charada', 'contenedor', 'inversion', 'supresion', 'homofono', 'doble_definicion', 'iniciales', 'finales', 'sustitucion', 'simbolos', 'combinada')", name: "cryptics_kind_check"
+    t.check_constraint "origin IN ('catedra', 'propio')", name: "cryptics_origin_check"
   end
 
   create_table "players", force: :cascade do |t|
