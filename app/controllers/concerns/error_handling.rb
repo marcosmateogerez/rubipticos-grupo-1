@@ -2,12 +2,15 @@ module ErrorHandling
   extend ActiveSupport::Concern
 
   included do
-    rescue_from ActiveRecord::RecordNotFound, with: :handle_not_found
-    rescue_from ActionController::ParameterMissing, with: :handle_bad_request
-
+    # Rails busca los rescue_from de abajo hacia arriba:
+    # el genérico va primero para que los específicos tengan prioridad.
     unless Rails.application.config.consider_all_requests_local
       rescue_from StandardError, with: :handle_internal_server_error
     end
+
+    rescue_from ActiveRecord::RecordNotFound, with: :handle_not_found
+    rescue_from ActionController::ParameterMissing, with: :handle_bad_request
+    rescue_from CanCan::AccessDenied, with: :handle_forbidden
   end
 
   private
@@ -18,6 +21,15 @@ module ErrorHandling
       format.html { render "errors/not_found", status: :not_found, layout: error_layout }
       format.json { render json: { error: "Recurso no encontrado" }, status: :not_found }
       format.any  { head :not_found }
+    end
+  end
+
+  def handle_forbidden(exception)
+    Rails.logger.warn("[ErrorHandling] 403 Prohibido: #{exception.message}")
+    respond_to do |format|
+      format.html { render "errors/forbidden", status: :forbidden, layout: error_layout }
+      format.json { render json: { error: "No tenés permisos para acceder a este recurso." }, status: :forbidden }
+      format.any  { head :forbidden }
     end
   end
 

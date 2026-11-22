@@ -72,3 +72,12 @@ Aplicación web desarrollada en Ruby on Rails para jugar a crípticos en españo
 6. **Acceder desde el navegador:**
    * **Sitio público:** `http://localhost:3000`
    * **Panel de administración:** `http://localhost:3000/admin`
+
+## Gemas utilizadas
+
+Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
+
+ Gema | Para qué la usamos | Dónde |
+
+- `cancancan`: utilizada para permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
+
