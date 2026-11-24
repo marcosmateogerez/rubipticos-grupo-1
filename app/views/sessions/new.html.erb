@@ -13,7 +13,7 @@
           <p class="text-body-secondary mb-0">Solo para administradores y editores de puntajes.</p>
         </div>
 
-        <%= form_with url: session_path do |form| %>
+        <%= form_with url: session_path, data: { controller: "form-validation" } do |form| %>
           <div class="mb-3">
             <%= form.label :email_address, "Email", class: "form-label fw-semibold" %>
             <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",

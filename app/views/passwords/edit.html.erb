@@ -6,7 +6,7 @@
       <div class="custom-card p-4 p-md-5">
         <h1 class="h2 fw-bold text-body-emphasis mb-4">Elegí una nueva contraseña</h1>
 
-        <%= form_with url: password_path(params[:token]), method: :put do |form| %>
+        <%= form_with url: password_path(params[:token]), method: :put, data: { controller: "form-validation" } do |form| %>
           <div class="mb-3">
             <%= form.label :password, "Nueva contraseña", class: "form-label fw-semibold" %>
             <%= form.password_field :password, required: true, autocomplete: "new-password",
