@@ -8,8 +8,8 @@ User.find_or_create_by!(email_address: "editor@rubipticos.test") do |user|
   user.role = "score_editor"
 end
 
-CrypticTypeScore::KINDS.each do |kind|
-  CrypticTypeScore.find_or_create_by!(kind: kind) { |score| score.points = 100 }
+Cryptic.kinds.keys.each do |kind|
+CrypticTypeScore.find_or_create_by!(kind: kind) { |score| score.points = 100 }
 end
 
 { "facil" => 1, "medio" => 2, "avanzado" => 3 }.each do |difficulty, value|
