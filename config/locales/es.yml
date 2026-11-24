@@ -1,0 +1,20 @@
+es:
+  activerecord:
+    attributes:
+      user:
+        email_address: "Email"
+        password: "Contraseña"
+        password_confirmation: "Confirmación de contraseña"
+        role: "Rol"
+        active: "Activo"
+
+  sessions:
+    invalid_credentials: "Email o contraseña incorrectos."
+    rate_limited: "Demasiados intentos. Probá de nuevo en unos minutos."
+
+  passwords:
+    instructions_sent: "Si existe un usuario con ese email, le enviamos las instrucciones para restablecer la contraseña."
+    reset_done: "La contraseña se restableció correctamente."
+    mismatch: "Las contraseñas no coinciden."
+    invalid_token: "El link para restablecer la contraseña no es válido o ya venció."
+    rate_limited: "Demasiados intentos. Probá de nuevo en unos minutos."
