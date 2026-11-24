@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_22_015740) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_22_222848) do
   create_table "blocked_names", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -93,6 +93,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_015740) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "sync_runs", force: :cascade do |t|
+    t.integer "user_id"
+    t.string "version"
+    t.string "status", null: false
+    t.integer "created_count", default: 0, null: false
+    t.integer "updated_count", default: 0, null: false
+    t.integer "deactivated_count", default: 0, null: false
+    t.integer "rejected_count", default: 0, null: false
+    t.json "error_details", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sync_runs_on_user_id"
+    t.check_constraint "status IN ('exitosa', 'sin_cambios', 'error')", name: "sync_runs_status_check"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -105,4 +120,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_015740) do
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "sync_runs", "users"
 end

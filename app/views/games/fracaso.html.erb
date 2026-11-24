@@ -1,0 +1,42 @@
+<div class="container py-5" style="max-width: 650px;">
+  
+  <div class="custom-card p-4 p-md-5 shadow-sm text-center">
+    
+    <!-- Encabezado sutil -->
+    <div class="mb-3">
+      <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill">
+        Fin de la partida
+      </span>
+    </div>
+    
+    <!-- Mensaje dinámico (si se rindió o si agotó intentos) -->
+    <h1 class="h2 fw-bold text-body-emphasis mb-3">
+      <%= @mensaje || "Lo siento perdiste, no te quedan más intentos" %>
+    </h1>
+    <!-- Palabra revelada -->
+    <div class="p-3 my-3 rounded-3" style="background-color: var(--rb-tag-bg);">
+      <small class="text-body-secondary text-uppercase fw-semibold d-block mb-1">La respuesta correcta era</small>
+      <span class="fs-3 fw-bold font-monospace text-body-emphasis" style="letter-spacing: 0.15em;">
+        <%= @cryptic[:respuesta] %>
+      </span>
+    </div>
+    <!-- Explicación de la solución -->
+    <div class="p-3 my-3 text-start rounded-3 border" style="background-color: var(--rb-card-bg);">
+      <strong class="d-block small text-body-secondary mb-1">💡 ¿Cómo se resolvía?</strong>
+      <p class="mb-0 small text-body-emphasis">
+        <%= @cryptic[:explicacion] %>
+      </p>
+    </div>
+    <hr class="my-4">
+    <!-- Puntaje: 0 puntos al rendirse o perder (según consigna) -->
+    <div class="p-3 mb-4 rounded-3 border border-secondary-subtle bg-body-tertiary text-body-secondary">
+      <small class="text-uppercase fw-semibold d-block">Puntos obtenidos</small>
+      <span class="display-6 fw-bold text-body-emphasis">0</span>
+      <small class="d-block">puntos en esta partida</small>
+    </div>
+    <!-- Botón para volver a intentar -->
+    <div>
+      <%= link_to "Intentar con otro críptico", partidas_path, class: "btn btn-ruby btn-lg px-5 shadow-sm" %>
+    </div>
+  </div>
+</div>
