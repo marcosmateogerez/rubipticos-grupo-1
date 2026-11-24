@@ -16,6 +16,8 @@ class Cryptic < ApplicationRecord
 validate :enumeration_matches_answer
 validate :fragments_in_statement
 validate :tiene_doble_definicion
+validates_with WordplayValidator
+
 private
   def enumeration_matches_answer
     return if enumeration.blank? || answer.blank?
