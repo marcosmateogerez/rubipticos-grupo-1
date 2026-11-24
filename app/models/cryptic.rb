@@ -1,4 +1,8 @@
 class Cryptic < ApplicationRecord
+  scope :active, -> { where(active: true) }
+  scope :by_difficulty, ->(difficulty) { where(difficulty: difficulty) }
+  scope :by_kind, ->(kind) { where(kind: kind) }
+
   validates :source_id, :statement, :answer, :enumeration, presence: true
   validates :source_id, uniqueness: true
   validates :active, inclusion: { in: [ true, false ] }
