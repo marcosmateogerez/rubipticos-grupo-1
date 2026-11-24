@@ -37,15 +37,38 @@ Aplicación web desarrollada en Ruby on Rails para jugar a crípticos en españo
    ```
 
 3. **Preparar la base de datos y cargar los datos iniciales:**
-   ```bash
-   bin/rails db:setup
-   ```
+
+   * **En sistemas \*nix (Linux / macOS / WSL):**
+     ```bash
+     bin/rails db:setup
+     ```
+   * **En Windows (PowerShell / CMD):**
+     ```powershell
+     ruby bin/rails db:setup
+     ```
 
 4. **Levantar el servidor de desarrollo:**
-   ```bash
-   bin/rails server
-   ```
 
-5. **Acceder desde el navegador:**
+   * **En sistemas \*nix (Linux / macOS / WSL):**
+     ```bash
+     bin/rails server
+     ```
+   * **En Windows (PowerShell / CMD):**
+     ```powershell
+     ruby bin/rails server
+     ```
+
+5. **Ejecutar la suite de tests (opcional):**
+
+   * **En sistemas \*nix (Linux / macOS / WSL):**
+     ```bash
+     bin/rails test
+     ```
+   * **En Windows (PowerShell / CMD):**
+     ```powershell
+     ruby bin/rails test
+     ```
+
+6. **Acceder desde el navegador:**
    * **Sitio público:** `http://localhost:3000`
    * **Panel de administración:** `http://localhost:3000/admin`
