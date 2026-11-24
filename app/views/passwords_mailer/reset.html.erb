@@ -1,8 +1,10 @@
+<p>Recibimos un pedido para restablecer tu contraseña de Rubípticos.</p>
+
 <p>
   Podés elegir una nueva en
   <%= link_to "esta página", edit_password_url(@user.password_reset_token) %>.
 
-   El link vence en  <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
+  El link vence en <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
 </p>
 
 <p>Si no lo pediste, ignorá este mail.</p>

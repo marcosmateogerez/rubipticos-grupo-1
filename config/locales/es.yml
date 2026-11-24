@@ -19,5 +19,5 @@ es:
     invalid_token: "El link para restablecer la contraseña no es válido o ya venció."
     rate_limited: "Demasiados intentos. Probá de nuevo en unos minutos."
   passwords_mailer:
-  reset:
-    subject: "Restablecé tu contraseña de Rubípticos"
+    reset:
+      subject: "Restablecé tu contraseña de Rubípticos"

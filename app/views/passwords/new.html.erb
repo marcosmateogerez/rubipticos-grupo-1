@@ -9,7 +9,7 @@
           <p class="text-body-secondary mb-0">Escribí tu email y te mandamos un link para elegir una nueva.</p>
         </div>
 
-        <%= form_with url: passwords_path,data: { controller: "form-validation" } do |form| %>
+        <%= form_with url: passwords_path, data: { controller: "form-validation" } do |form| %>
           <div class="mb-4">
             <%= form.label :email_address, "Email", class: "form-label fw-semibold" %>
             <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
