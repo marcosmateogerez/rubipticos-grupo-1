@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   delete "player/reset", to: "players#destroy", as: :reset_player
 
   # Asistente de reglas (Chatbot guiado)
-  resource :chatbot, only: [:show], controller: "chatbot" do
+  resource :chatbot, only: [ :show ], controller: "chatbot" do
     post :restart
   end
   get "chatbot/:node_id", to: "chatbot#show", as: :chatbot_node
@@ -23,8 +23,23 @@ Rails.application.routes.draw do
   # Backend de administración
   namespace :admin do
     # root "cryptics#index"
-    resources :statistics, only: [:index]
+    resources :statistics, only: [ :index ]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
+
+  # Mostrar el formulario para elegir dificultad
+  get "/partidas", controller: "games", action: "new", as: :partidas
+
+  # Recibir la dificultad elegida y arrancar la partida
+  post "/partidas", controller: "games", action: "create"
+
+  # Recibir y validar el intento del jugador
+  post "/partidas/intento", controller: "games", action: "validar_intento", as: :partidas_intento
+
+  # Si alguien intenta entrar o recargar /partidas/intento por GET, lo mandamos a /partidas
+  get "/partidas/intento", to: redirect("/partidas")
+
+  # Rendirse y ver la solución
+  post "/partidas/rendirse", controller: "games", action: "rendirse", as: :partidas_rendirse
 end
