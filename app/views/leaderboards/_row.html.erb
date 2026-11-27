@@ -1,4 +1,5 @@
-<tr>
+<tr class="<%= 'leaderboard-row-current' if entry.current_player? %>"
+    <%= tag.attributes(aria: { current: (entry.current_player? ? "true" : nil) }) %>>
   <td class="ps-3 ps-md-4">
     <% if entry.position <= 3 %>
       <span class="podium-pill podium-pill-<%= entry.position %> font-monospace">
@@ -11,7 +12,12 @@
   </td>
 
   <td>
-    <span class="fw-semibold text-body-emphasis"><%= entry.name %></span>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="fw-semibold text-body-emphasis"><%= entry.name %></span>
+      <% if entry.current_player? %>
+        <span class="badge rounded-pill badge-subtle-ruby">Vos</span>
+      <% end %>
+    </div>
   </td>
 
   <td class="text-end font-monospace fw-bold text-body-emphasis">

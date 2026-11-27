@@ -196,6 +196,19 @@ body {
   border-bottom-color: var(--rb-card-border);
 }
 
+.leaderboard-row-current > td {
+  background-color: var(--rb-ruby-subtle) !important;
+}
+
+.leaderboard-row-current > td:first-child {
+  box-shadow: inset 4px 0 0 var(--rb-ruby);
+}
+
+.leaderboard-footer-separator > td {
+  background-color: var(--rb-tag-bg) !important;
+  border-top: 2px dashed var(--rb-card-border);
+}
+
 .podium-pill {
   display: inline-flex;
   align-items: center;

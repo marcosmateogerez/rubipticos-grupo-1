@@ -72,7 +72,7 @@
       <% end %>
     </div>
 
-    <!-- Tabla Principal (Top 20) -->
+    <!-- Tabla Principal (Top 20 + posición del jugador actual al pie si está fuera del Top 20) -->
     <div class="custom-card overflow-hidden shadow-sm">
       <% if @entries.any? %>
         <div class="table-responsive">
@@ -98,8 +98,33 @@
                 <%= render "row", entry: entry %>
               <% end %>
             </tbody>
+
+            <% if @leaderboard.current_player_outside_top? %>
+              <tfoot>
+                <tr class="leaderboard-footer-separator">
+                  <td colspan="8" class="px-3 px-md-4 py-2 small fw-semibold text-body-secondary">
+                    <i class="bi bi-pin-angle-fill me-1" style="color: var(--rb-ruby);" aria-hidden="true"></i>
+                    <span>Tu posición actual fuera del Top <%= @leaderboard.limit %></span>
+                  </td>
+                </tr>
+                <%= render "row", entry: @current_player_entry %>
+              </tfoot>
+            <% end %>
           </table>
         </div>
+
+        <% if player_signed_in? && !current_player.blocked? && @current_player_entry.nil? %>
+          <div class="p-3 px-4 border-top d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 small bg-body-tertiary">
+            <span class="text-body-secondary">
+              Jugando como <strong class="text-body-emphasis"><%= current_player.name %></strong>: todavía no registrás crípticos resueltos en esta vista.
+            </span>
+            <%= link_to(defined?(partidas_path) ? partidas_path : root_path,
+                        data: { turbo_frame: "_top" },
+                        class: "btn btn-outline-ruby btn-sm flex-shrink-0") do %>
+              <span>Resolver un críptico</span>
+            <% end %>
+          </div>
+        <% end %>
       <% else %>
         <div class="p-5 text-center">
           <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"

@@ -66,6 +66,61 @@ class LeaderboardsControllerTest < ActionDispatch::IntegrationTest
     assert_select "td", text: /Competidor_23/, count: 0
   end
 
+  test "Resalta al jugador actual dentro del Top 20 sin duplicarlo al pie" do
+    pedrito = Player.create!(name: "Pedrito")
+    rival = Player.create!(name: "Rival")
+
+    create_solved_game!(player: rival, points: 500, duration_seconds: 60)
+    create_solved_game!(player: pedrito, points: 300, duration_seconds: 75)
+    play_as(pedrito)
+
+    get posiciones_path(tab: "historico")
+
+    assert_response :success
+    assert_select "tbody tr.leaderboard-row-current", count: 1 do
+      assert_select "span", text: "Pedrito"
+      assert_select ".badge", text: "Vos"
+    end
+    assert_select "tfoot", count: 0
+  end
+
+  test "Muestra al jugador actual al pie con su posición real cuando queda fuera del Top 20" do
+    23.times do |index|
+      player = Player.create!(name: format("Competidor_%02d", index + 1))
+      create_solved_game!(player: player, points: 1000 - (index * 10), duration_seconds: 60)
+    end
+
+    jugador_23 = Player.find_by!(name: "Competidor_23")
+    play_as(jugador_23)
+
+    get posiciones_path(tab: "historico")
+
+    assert_response :success
+    assert_select "tbody tr", count: 20
+    assert_select "tbody tr.leaderboard-row-current", count: 0
+    assert_select "tfoot tr.leaderboard-row-current", count: 1 do
+      assert_select "td", text: /#23/
+      assert_select "span", text: "Competidor_23"
+      assert_select ".badge", text: "Vos"
+    end
+  end
+
+  test "No muestra fila al pie si el jugador actual está bloqueado" do
+    visible = Player.create!(name: "Visible")
+    bloqueado = Player.create!(name: "Sancionado")
+
+    create_solved_game!(player: visible, points: 200, duration_seconds: 50)
+    create_solved_game!(player: bloqueado, points: 900, duration_seconds: 30)
+    bloqueado.block!
+    play_as(bloqueado)
+
+    get posiciones_path(tab: "historico")
+
+    assert_response :success
+    assert_select "td", text: /Sancionado/, count: 0
+    assert_select "tfoot", count: 0
+  end
+
   private
 
     def create_cryptic!(difficulty: "facil")
