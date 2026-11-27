@@ -178,3 +178,109 @@ body {
   background-color: var(--rb-footer-bg);
   border-top: 1px solid var(--rb-card-border);
 }
+
+/* Tabla de posiciones */
+.leaderboard-table th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  background-color: var(--rb-tag-bg);
+  border-bottom: 1px solid var(--rb-card-border);
+  white-space: nowrap;
+}
+
+.leaderboard-table td {
+  vertical-align: middle;
+  border-bottom-color: var(--rb-card-border);
+}
+
+.podium-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.podium-pill-1 {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.podium-pill-2 {
+  background-color: rgba(100, 116, 139, 0.16);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+}
+
+.podium-pill-3 {
+  background-color: rgba(180, 83, 9, 0.14);
+  color: #9a3412;
+  border: 1px solid rgba(180, 83, 9, 0.32);
+}
+
+[data-bs-theme="dark"] .podium-pill-1 {
+  color: #fbbf24;
+}
+
+[data-bs-theme="dark"] .podium-pill-2 {
+  color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .podium-pill-3 {
+  color: #fdba74;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.streak-badge-rubi {
+  background-color: var(--rb-ruby-subtle);
+  color: var(--rb-ruby-text);
+  border: 1px solid var(--rb-ruby-border);
+}
+
+.streak-badge-oro {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.streak-badge-plata {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+}
+
+.streak-badge-bronce {
+  background-color: rgba(180, 83, 9, 0.13);
+  color: #9a3412;
+  border: 1px solid rgba(180, 83, 9, 0.3);
+}
+
+[data-bs-theme="dark"] .streak-badge-oro {
+  color: #fbbf24;
+}
+
+[data-bs-theme="dark"] .streak-badge-plata {
+  color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .streak-badge-bronce {
+  color: #fdba74;
+}

@@ -1,0 +1,123 @@
+<% content_for :title, "Tabla de posiciones - Rubípticos" %>
+
+<div class="container py-4 py-lg-5">
+  <!-- Encabezado Editorial -->
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+          <i class="bi bi-trophy" aria-hidden="true"></i>
+          <span>Competencia pública</span>
+        </div>
+        <h1 class="display-6 fw-bold lh-sm mb-2 text-body-emphasis">
+          Tabla de <span style="color: var(--rb-ruby);">posiciones</span>
+        </h1>
+        <p class="text-body-secondary mb-0" style="max-width: 640px;">
+          Compará tu puntaje, velocidad de resolución, precisión sin pistas y constancia diaria con el resto de la comunidad. En caso de empate en puntos, gana el menor tiempo promedio.
+        </p>
+      </div>
+
+      <% unless player_signed_in? %>
+        <div class="p-3 rounded-3 d-flex flex-column align-items-start gap-2 flex-shrink-0"
+             style="background-color: var(--rb-ruby-subtle); border: 1px solid var(--rb-ruby-border);">
+          <span class="small fw-semibold text-body-emphasis">¿Todavía no tenés nombre de jugador?</span>
+          <%= link_to new_player_path(return_to: posiciones_path), class: "btn btn-ruby btn-sm d-inline-flex align-items-center gap-2" do %>
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            <span>Elegir nombre para competir</span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%= turbo_frame_tag "leaderboard_content" do %>
+    <!-- Barra de Pestañas y Filtro por Dificultad -->
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-3 mb-4">
+      <div class="d-inline-flex flex-wrap p-1 rounded-3 custom-card"
+           role="tablist"
+           aria-label="Vistas de la tabla de posiciones">
+        <% LeaderboardQuery::TABS.each do |tab_key| %>
+          <% active = (@leaderboard.tab == tab_key) %>
+          <%= link_to posiciones_path(leaderboard_tab_params(@leaderboard, tab_key)),
+                      role: "tab",
+                      aria: { selected: active },
+                      data: { turbo_frame: "leaderboard_content", turbo_action: "advance" },
+                      class: "btn btn-sm px-3 py-2 rounded-2 fw-semibold d-inline-flex align-items-center gap-2 #{active ? 'btn-ruby shadow-sm' : 'border-0 text-body-secondary'}" do %>
+            <% if tab_key == "semana" %>
+              <i class="bi bi-calendar-week" aria-hidden="true"></i>
+            <% elsif tab_key == "historico" %>
+              <i class="bi bi-award" aria-hidden="true"></i>
+            <% else %>
+              <i class="bi bi-fire" aria-hidden="true"></i>
+            <% end %>
+            <span><%= LeaderboardQuery::TAB_LABELS[tab_key] %></span>
+          <% end %>
+        <% end %>
+      </div>
+
+      <% if @leaderboard.points_tab? %>
+        <div class="d-inline-flex flex-wrap p-1 rounded-3 align-self-start align-self-lg-center"
+             style="background-color: var(--rb-tag-bg); border: 1px solid var(--rb-tag-border);"
+             role="group"
+             aria-label="Filtrar por dificultad">
+          <% LeaderboardQuery::DIFFICULTIES.each do |diff_key| %>
+            <% active_diff = (@leaderboard.difficulty == diff_key) %>
+            <%= link_to LeaderboardQuery::DIFFICULTY_LABELS[diff_key],
+                        posiciones_path(tab: @leaderboard.tab, difficulty: (diff_key == "todas" ? nil : diff_key)),
+                        data: { turbo_frame: "leaderboard_content", turbo_action: "advance" },
+                        aria: { pressed: active_diff },
+                        class: "btn btn-sm px-3 py-1 rounded-2 fw-semibold #{active_diff ? 'btn-ruby shadow-sm' : 'border-0 text-body-secondary'}" %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Tabla Principal (Top 20) -->
+    <div class="custom-card overflow-hidden shadow-sm">
+      <% if @entries.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover leaderboard-table mb-0"
+                 aria-label="Tabla de posiciones - <%= LeaderboardQuery::TAB_LABELS[@leaderboard.tab] %>">
+            <caption class="visually-hidden">
+              Top <%= @leaderboard.limit %> jugadores en la vista <%= LeaderboardQuery::TAB_LABELS[@leaderboard.tab] %>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="ps-3 ps-md-4 py-3">Posición</th>
+                <th scope="col" class="py-3">Nombre</th>
+                <th scope="col" class="py-3 text-end">Puntos</th>
+                <th scope="col" class="py-3 text-center"># Crípticos resueltos</th>
+                <th scope="col" class="py-3 text-end">Tiempo promedio</th>
+                <th scope="col" class="py-3 text-end">% Sin pistas</th>
+                <th scope="col" class="py-3 text-center">Racha actual</th>
+                <th scope="col" class="pe-3 pe-md-4 py-3 text-end">Insignia más alta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @entries.each do |entry| %>
+                <%= render "row", entry: entry %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="p-5 text-center">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+               style="width: 56px; height: 56px; background-color: var(--rb-ruby-subtle); color: var(--rb-ruby);">
+            <i class="bi bi-trophy fs-4" aria-hidden="true"></i>
+          </div>
+          <h2 class="h5 fw-bold text-body-emphasis mb-2">Todavía no hay resultados en esta vista</h2>
+          <p class="text-body-secondary small mb-4 mx-auto" style="max-width: 440px;">
+            Sé la primera persona en resolver un críptico en este período y estrená el primer puesto de la tabla.
+          </p>
+          <%= link_to(defined?(partidas_path) ? partidas_path : root_path,
+                      data: { turbo_frame: "_top" },
+                      class: "btn btn-ruby px-4 d-inline-flex align-items-center gap-2") do %>
+            <i class="bi bi-play-fill" aria-hidden="true"></i>
+            <span>Ir a jugar</span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
