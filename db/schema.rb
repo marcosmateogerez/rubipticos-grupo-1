@@ -19,6 +19,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_222848) do
     t.check_constraint "LENGTH(TRIM(name)) >= 1", name: "blocked_names_name_not_empty_check"
   end
 
+  create_table "cryptic_type_scores", force: :cascade do |t|
+    t.string "kind", null: false
+    t.integer "points", default: 100, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kind"], name: "index_cryptic_type_scores_on_kind", unique: true
+    t.check_constraint "kind IN ('anagrama', 'oculta', 'charada', 'contenedor', 'inversion', 'supresion', 'homofono', 'doble_definicion', 'iniciales', 'finales', 'sustitucion', 'simbolos', 'combinada')", name: "cryptic_type_scores_kind_check"
+    t.check_constraint "points BETWEEN 10 AND 1000", name: "cryptic_type_scores_points_range_check"
+  end
+
   create_table "cryptics", force: :cascade do |t|
     t.string "source_id", null: false
     t.text "statement", null: false
@@ -40,6 +50,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_222848) do
     t.check_constraint "difficulty IN ('facil', 'medio', 'avanzado')", name: "cryptics_difficulty_check"
     t.check_constraint "kind IN ('anagrama', 'oculta', 'charada', 'contenedor', 'inversion', 'supresion', 'homofono', 'doble_definicion', 'iniciales', 'finales', 'sustitucion', 'simbolos', 'combinada')", name: "cryptics_kind_check"
     t.check_constraint "origin IN ('catedra', 'propio')", name: "cryptics_origin_check"
+  end
+
+  create_table "difficulty_multipliers", force: :cascade do |t|
+    t.string "difficulty", null: false
+    t.decimal "multiplier", precision: 3, scale: 2, default: "1.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["difficulty"], name: "index_difficulty_multipliers_on_difficulty", unique: true
+    t.check_constraint "difficulty IN ('facil', 'medio', 'avanzado')", name: "difficulty_multipliers_difficulty_check"
+    t.check_constraint "multiplier > 0 AND multiplier <= 5", name: "difficulty_multipliers_range_check"
+  end
+
+  create_table "game_settings", force: :cascade do |t|
+    t.string "source_url", null: false
+    t.text "welcome_text", default: "", null: false
+    t.string "last_synced_version"
+    t.datetime "leaderboard_reset_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.check_constraint "id = 1", name: "game_settings_single_row_check"
+    t.check_constraint "source_url LIKE 'http://%' OR source_url LIKE 'https://%'", name: "game_settings_source_url_check"
   end
 
   create_table "players", force: :cascade do |t|
@@ -82,7 +113,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_222848) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "role", default: "score_editor", null: false
+    t.boolean "active", default: true, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.check_constraint "role IN ('admin', 'score_editor')", name: "users_role_check"
   end
 
   add_foreign_key "sessions", "users"

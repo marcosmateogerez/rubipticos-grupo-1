@@ -1,6 +1,4 @@
 class Admin::StatisticsController < Admin::BaseController
-  before_action :require_admin_role!
-
   def index
     @stats = GameStatistics.new(days: params[:days])
     @data_available      = @stats.data_available?
