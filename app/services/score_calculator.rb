@@ -2,7 +2,7 @@ class ScoreCalculator
   # Método principal que recibe los 5 parámetros
   def self.calcular(criptico, dificultad, tiempo, pistas_usadas, racha)
     # 1. Base por dificultad
-    base = calcular_base(dificultad, criptico[:tipo])
+    base = calcular_base(dificultad, criptico.kind)
     # 2. Factor de tiempo (con piso de 0.25)
     factor_tiempo = calcular_factor_tiempo(dificultad, tiempo)
     # 3. Factor de pistas (resta 0.20 por cada pista)
