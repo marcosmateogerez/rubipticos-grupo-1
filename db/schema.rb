@@ -52,26 +52,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_003813) do
     t.check_constraint "origin IN ('catedra', 'propio')", name: "cryptics_origin_check"
   end
 
-  create_table "games", force: :cascade do |t|
-    t.integer "player_id", null: false
-    t.integer "cryptic_id", null: false
-    t.datetime "started_at", null: false
-    t.datetime "solved_at"
-    t.datetime "gave_up_at"
-    t.integer "attempts_count", default: 0, null: false
-    t.integer "hints_used", default: 0, null: false
-    t.integer "points", default: 0, null: false
-    t.boolean "daily", default: false, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["cryptic_id"], name: "index_games_on_cryptic_id"
-    t.index ["player_id", "cryptic_id"], name: "index_games_on_player_id_and_cryptic_id", unique: true
-    t.index ["player_id"], name: "index_games_on_player_id"
-    t.check_constraint "attempts_count BETWEEN 0 AND 5", name: "games_attempts_count_check"
-    t.check_constraint "hints_used BETWEEN 0 AND 4", name: "games_hints_used_check"
-    t.check_constraint "points >= 0", name: "games_points_non_negative_check"
-  end  
-    
   create_table "difficulty_multipliers", force: :cascade do |t|
     t.string "difficulty", null: false
     t.decimal "multiplier", precision: 3, scale: 2, default: "1.0", null: false
@@ -91,6 +71,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_003813) do
     t.datetime "updated_at", null: false
     t.check_constraint "id = 1", name: "game_settings_single_row_check"
     t.check_constraint "source_url LIKE 'http://%' OR source_url LIKE 'https://%'", name: "game_settings_source_url_check"
+  end
+
+  create_table "games", force: :cascade do |t|
+    t.integer "player_id", null: false
+    t.integer "cryptic_id", null: false
+    t.datetime "started_at", null: false
+    t.datetime "solved_at"
+    t.datetime "gave_up_at"
+    t.integer "attempts_count", default: 0, null: false
+    t.integer "hints_used", default: 0, null: false
+    t.integer "points", default: 0, null: false
+    t.boolean "daily", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cryptic_id"], name: "index_games_on_cryptic_id"
+    t.index ["player_id", "cryptic_id"], name: "index_games_on_player_id_and_cryptic_id", unique: true
+    t.index ["player_id"], name: "index_games_on_player_id"
+    t.check_constraint "attempts_count BETWEEN 0 AND 5", name: "games_attempts_count_check"
+    t.check_constraint "hints_used BETWEEN 0 AND 4", name: "games_hints_used_check"
+    t.check_constraint "points >= 0", name: "games_points_non_negative_check"
   end
 
   create_table "players", force: :cascade do |t|
