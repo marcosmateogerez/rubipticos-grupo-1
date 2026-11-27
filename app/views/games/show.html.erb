@@ -12,7 +12,7 @@
     </div>
     <!-- Botón Rendirse -->
     <%= form_with url: partidas_rendirse_path, method: :post, data: { turbo: false }, class: "d-inline" do |f| %>
-      <%= f.hidden_field :cryptic_id, value: @cryptic[:id] %>
+      <%= f.hidden_field :game_id, value: @game.id %>
       <button type="submit" id="boton-rendirse" onclick="detenerCronometro()" class="btn btn-outline-danger btn-sm px-3">
         Rendirse
       </button>
@@ -25,16 +25,16 @@
         <span class="text-uppercase small fw-bold text-body-secondary">Críptico</span>
         <!-- Pista 1: Tipo -->
         <span id="pista-tipo" style="display: none;" class="badge badge-subtle-ruby">
-          Tipo: <%= @cryptic[:tipo].upcase %>
+          Tipo: <%= @cryptic.kind.upcase %>
         </span>
       </div>
       <span class="font-monospace fw-bold text-body-secondary">
-        <%= @cryptic[:enumeracion] %>
+        <%= @cryptic.enumeration %>
       </span>
     </div>
     <!-- Enunciado -->
     <p class="clue-text fst-italic mb-1">
-      «<span id="texto-enunciado"><%= @cryptic[:enunciado] %></span>»
+      «<span id="texto-enunciado"><%= @cryptic.statement %></span>»
     </p>
 
 
@@ -53,12 +53,7 @@
     </div>
     <!-- Pista 4: Ayuda -->
     <p id="pista-ayuda" style="display: none; margin-top: 15px; margin-bottom: 0;" class="small text-body-secondary pt-3 border-top">
-      <strong>💡 Ayuda:</strong> <%= @cryptic[:ayuda] %>
-    </p>
-
-    <!-- Pista 4: Ayuda -->
-    <p id="pista-ayuda" style="display: none; margin-top: 15px; margin-bottom: 0;" class="small text-body-secondary pt-3 border-top">
-      <strong>💡 Ayuda:</strong> <%= @cryptic[:ayuda] %>
+      <strong>💡 Ayuda:</strong> <%= @cryptic.help %>
     </p>
   </div>
   <!-- Formulario para arriesgar respuesta -->
@@ -72,9 +67,7 @@
       </div>
     <% end %>
     <%= form_with url: partidas_intento_path, method: :post, data: { turbo: false } do |f| %>
-      <%= f.hidden_field :cryptic_id, value: @cryptic[:id] %>
-      <%= f.hidden_field :intentos_restantes, value: @intentos_restantes %>
-      <%= f.hidden_field :tiempo_inicio, value: @tiempo_inicio %>
+      <%= f.hidden_field :game_id, value: @game.id %>
       <%= f.hidden_field :pistas_usadas, value: (@pistas_usadas || 0), id: "pistas_input" %>      <label for="respuesta" class="form-label fw-semibold small mb-2">Tu respuesta:</label>
       
       <div class="d-flex gap-2 flex-wrap flex-sm-nowrap">
@@ -119,9 +112,9 @@
     clearInterval(reloj);
   }
   // --- PISTAS ---
-  const definiciones = <%= @cryptic[:definiciones].to_json.html_safe %>;
-  const indicadores  = <%= (@cryptic[:indicadores] || []).to_json.html_safe %>;
-  const material     = <%= (@cryptic[:material] || []).to_json.html_safe %>;
+  const definiciones = <%= (@cryptic.definitions || []).to_json.html_safe %>;
+  const indicadores  = <%= (@cryptic.indicators || []).to_json.html_safe %>;
+  const material     = <%= (@cryptic.material || []).to_json.html_safe %>;
   const textosDelBoton = [
     "Solicitar primera pista",
     "Solicitar segunda pista",
