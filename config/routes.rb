@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   resource :player, only: %i[show new create edit update destroy]
   delete "player/reset", to: "players#destroy", as: :reset_player
 
+  # Tabla de posiciones pública
+  get "posiciones", to: "leaderboards#index", as: :posiciones
+
   # Asistente de reglas (Chatbot guiado)
   resource :chatbot, only: [ :show ], controller: "chatbot" do
     post :restart

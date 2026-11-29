@@ -1,23 +1,2 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  player: one
-  cryptic: one
-  started_at: 2026-11-26 21:38:13
-  solved_at: 2026-11-26 21:38:13
-  gave_up_at: 2026-11-26 21:38:13
-  attempts_count: 1
-  hints_used: 1
-  points: 1
-  daily: false
-
-two:
-  player: two
-  cryptic: two
-  started_at: 2026-11-26 21:38:13
-  solved_at: 2026-11-26 21:38:13
-  gave_up_at: 2026-11-26 21:38:13
-  attempts_count: 1
-  hints_used: 1
-  points: 1
-  daily: false
+# Las partidas de prueba se crean explícitamente en cada test con sus asociaciones válidas.

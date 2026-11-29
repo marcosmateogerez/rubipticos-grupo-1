@@ -1,0 +1,62 @@
+<tr class="<%= 'leaderboard-row-current' if entry.current_player? %>"
+    <%= tag.attributes(aria: { current: (entry.current_player? ? "true" : nil) }) %>>
+  <td class="ps-3 ps-md-4">
+    <% if entry.position <= 3 %>
+      <span class="podium-pill podium-pill-<%= entry.position %> font-monospace">
+        <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+        <span>#<%= entry.position %></span>
+      </span>
+    <% else %>
+      <span class="font-monospace fw-semibold text-body-secondary ps-1">#<%= entry.position %></span>
+    <% end %>
+  </td>
+
+  <td>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="fw-semibold text-body-emphasis"><%= entry.name %></span>
+      <% if entry.current_player? %>
+        <span class="badge rounded-pill badge-subtle-ruby">Vos</span>
+      <% end %>
+    </div>
+  </td>
+
+  <td class="text-end font-monospace fw-bold text-body-emphasis">
+    <%= number_with_delimiter(entry.points) %>
+  </td>
+
+  <td class="text-center font-monospace">
+    <%= entry.solved_count %>
+  </td>
+
+  <td class="text-end font-monospace text-body-secondary">
+    <%= entry.formatted_avg_time %>
+  </td>
+
+  <td class="text-end font-monospace">
+    <%= format_leaderboard_percentage(entry.no_hints_percentage) %>
+  </td>
+
+  <td class="text-center">
+    <% if entry.current_streak.positive? %>
+      <span class="d-inline-flex align-items-center gap-1 fw-semibold" style="color: var(--rb-ruby);">
+        <i class="bi bi-fire" aria-hidden="true"></i>
+        <span><%= entry.current_streak %> <%= entry.current_streak == 1 ? "día" : "días" %></span>
+      </span>
+    <% else %>
+      <span class="text-body-secondary small">0 días</span>
+    <% end %>
+  </td>
+
+  <td class="pe-3 pe-md-4 text-end">
+    <% if entry.highest_badge.present? %>
+      <% badge = entry.highest_badge %>
+      <span class="streak-badge <%= streak_badge_css_class(badge) %>"
+            title="Mejor racha histórica: <%= entry.best_streak %> <%= entry.best_streak == 1 ? 'día' : 'días' %>">
+        <i class="bi <%= badge[:icon].presence || 'bi-award-fill' %>" aria-hidden="true"></i>
+        <span><%= badge[:name] %></span>
+      </span>
+    <% else %>
+      <span class="text-body-secondary small">Sin insignia</span>
+    <% end %>
+  </td>
+</tr>
