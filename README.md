@@ -86,7 +86,7 @@ Se crean con `bin/rails db:setup` (o `bin/rails db:seed`).
 
 Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
 
- Gema | Para qué la usamos | Dónde |
-
-- `cancancan`: utilizada para permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
-- `rails-i18n` : utilizada para taducciones de Rails al español: mensajes de validación, fechas y tiempos | `config/application.rb`, `config/locales/es.yml` |
+| Gema | Para qué la usamos | Dónde |
+|---|---|---|
+| `cancancan` | Permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
+| `rails-i18n` | Traducciones de Rails al español: mensajes de validación, fechas y tiempos | `config/application.rb`, `config/locales/es.yml` |
