@@ -12,6 +12,7 @@ class CrypticSynchronizer
 
   def initialize(user: nil)
     @user = user
+    reset_counters
     @created = 0
     @updated = 0
     @rejected = []
@@ -25,13 +26,22 @@ class CrypticSynchronizer
     # Regla 2: misma versión que la última sincronización exitosa → "Sin cambios"
     return register(status: "sin_cambios", version: version) if version == last_successful_version
 
-    # Regla 3: crear o actualizar cada críptico por su id de la fuente
-    data["cripticos"].each { |item| sync_cryptic(item) }
-
-    register(status: "exitosa", version: version)
-  rescue FetchError => e
-    # Regla 1: error de red o JSON inválido → no se tocó nada, se informa el error
+    # Todo o nada: si algo falla al guardar, se deshace la sincronización entera
+    ActiveRecord::Base.transaction do
+      # Reglas 3 y 4: crear/actualizar cada críptico, salteando los inválidos
+      data["cripticos"].each { |item| sync_cryptic(item) }
+      # Regla 5: los que ya no vienen en la fuente se desactivan (nunca se borran)
+      @deactivated = deactivate_missing(data["cripticos"])
+      # Regla 6: registro de la sincronización
+      register(status: "exitosa", version: version)
+    end
+    rescue FetchError => e
+    # Regla 1: error de red o JSON inválido → no se tocó nada
     register(status: "error", error_details: [ { "motivo" => e.message } ])
+    rescue ActiveRecord::ActiveRecordError => e
+    # Falló la base a mitad de camino: la transacción ya deshizo todo
+    reset_counters
+    register(status: "error", error_details: [ { "motivo" => "Error al guardar en la base: #{e.message}" } ])
   end
 
   private
@@ -66,6 +76,18 @@ class CrypticSynchronizer
 
     def last_successful_version
       SyncRun.exitosa.order(:created_at).last&.version
+    end
+
+    def deactivate_missing(items)
+      incoming_ids = items.filter_map { |item| item["id"].to_s if item.is_a?(Hash) }
+      Cryptic.active.where.not(source_id: incoming_ids).update_all(active: false, updated_at: Time.current)
+    end
+
+    def reset_counters
+      @created = 0
+      @updated = 0
+      @deactivated = 0
+      @rejected = []
     end
 
     def sync_cryptic(item)
@@ -111,6 +133,7 @@ class CrypticSynchronizer
         version: version,
         created_count: @created,
         updated_count: @updated,
+        deactivated_count: @deactivated,
         rejected_count: @rejected.size,
         error_details: error_details || @rejected
       )
