@@ -2,6 +2,7 @@ class Cryptic < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :by_difficulty, ->(difficulty) { where(difficulty: difficulty) }
   scope :by_kind, ->(kind) { where(kind: kind) }
+  scope :not_played_by, ->(player) { where.not(id: player.games.select(:cryptic_id)) }
 
   validates :source_id, :statement, :answer, :enumeration, presence: true
   validates :source_id, uniqueness: true
