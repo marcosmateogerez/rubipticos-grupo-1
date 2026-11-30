@@ -66,3 +66,5 @@ group :test do
 end
 
 gem "cancancan", "~> 3.7"
+
+gem "rails-i18n", "~> 8.1"
