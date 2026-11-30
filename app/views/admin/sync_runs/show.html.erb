@@ -38,7 +38,7 @@
         <% @sync_run.error_details.each do |detail| %>
           <li class="list-group-item px-0">
             <% if detail["id"].present? %><strong><%= detail["id"] %>:</strong><% end %>
-            <%= detail["motivo"] %>
+            <%= detail["reason"] %>
           </li>
         <% end %>
       </ul>
