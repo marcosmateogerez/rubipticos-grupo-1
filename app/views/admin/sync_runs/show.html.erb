@@ -1,0 +1,47 @@
+<% content_for :title, "Informe de sincronización - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <%= link_to admin_sync_runs_path, class: "text-decoration-none d-inline-flex align-items-center gap-1 mb-3" do %>
+    <i class="bi bi-arrow-left"></i> Volver al historial
+  <% end %>
+
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+      <h1 class="h3 fw-bold mb-0">Informe de sincronización</h1>
+      <%= render "status_badge", run: @sync_run %>
+    </div>
+    <p class="text-body-secondary mb-0">
+      <%= l(@sync_run.created_at, format: "%d/%m/%Y %H:%M") %> ·
+      <%= @sync_run.user&.email_address || "Sistema (seeds)" %> ·
+      versión <%= @sync_run.version || "-" %>
+    </p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <% { "Creados" => @sync_run.created_count,
+         "Actualizados" => @sync_run.updated_count,
+         "Desactivados" => @sync_run.deactivated_count,
+         "Rechazados" => @sync_run.rejected_count }.each do |label, value| %>
+      <div class="col-6 col-md-3">
+        <div class="custom-card p-3 text-center h-100">
+          <div class="display-6 fw-bold"><%= value %></div>
+          <div class="text-body-secondary small"><%= label %></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @sync_run.error_details.any? %>
+    <div class="custom-card p-4">
+      <h2 class="h5 fw-bold mb-3"><%= @sync_run.error? ? "Error" : "Crípticos rechazados" %></h2>
+      <ul class="list-group list-group-flush">
+        <% @sync_run.error_details.each do |detail| %>
+          <li class="list-group-item px-0">
+            <% if detail["id"].present? %><strong><%= detail["id"] %>:</strong><% end %>
+            <%= detail["motivo"] %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</div>

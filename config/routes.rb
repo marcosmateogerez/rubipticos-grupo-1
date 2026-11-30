@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   namespace :admin do
     # root "cryptics#index"
     resources :statistics, only: [ :index ]
+    resources :sync_runs, only: [ :index, :show, :create ]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

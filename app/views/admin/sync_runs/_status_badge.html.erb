@@ -1,0 +1,2 @@
+<% css = { "exitosa" => "text-bg-success", "sin_cambios" => "text-bg-secondary", "error" => "text-bg-danger" }[run.status] %>
+<span class="badge <%= css %>"><%= run.status_label %></span>
