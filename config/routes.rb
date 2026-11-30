@@ -25,7 +25,7 @@ Rails.application.routes.draw do
 
   # Backend de administración
   namespace :admin do
-    # root "cryptics#index"
+    root "dashboard#show"
     resources :statistics, only: [ :index ]
   end
 

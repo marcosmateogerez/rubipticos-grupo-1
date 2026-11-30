@@ -1,0 +1,19 @@
+module AdminHelper
+  ROLE_NAMES = { "admin" => "Administrador", "score_editor" => "Editor de puntajes" }.freeze
+
+  # Secciones del panel, si la puede usar un rol que no es admin, darle permiso en Ability.
+  def admin_sections
+    [
+      { key: :statistics, label: "Estadísticas", icon: "bi-graph-up-arrow", path: admin_statistics_path }
+    ]
+  end
+
+  # Solo las secciones que el rol del usuario puede usar
+  def visible_admin_sections
+    admin_sections.select { |section| can?(:access, section[:key]) }
+  end
+
+  def role_name(user)
+    ROLE_NAMES.fetch(user.role, user.role)
+  end
+end
