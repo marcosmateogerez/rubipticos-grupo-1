@@ -40,11 +40,22 @@
     <nav class="navbar navbar-expand-lg custom-navbar sticky-top py-2">
       <div class="container">
         <div class="d-flex align-items-center gap-3">
-          <%= link_to (defined?(admin_root_path) ? admin_root_path : admin_statistics_path), class: "brand-title" do %>
+          <%= link_to admin_root_path, class: "brand-title" do %>
             Rubípticos<span class="brand-dot">.</span>
           <% end %>
           <span class="badge-subtle-ruby px-2 py-1 rounded-pill">Admin</span>
         </div>
+
+        <% if authenticated? %>
+          <div class="d-flex align-items-center gap-1 ms-3">
+            <% visible_admin_sections.each do |section| %>
+              <%= link_to section[:path], class: "custom-nav-link text-decoration-none d-inline-flex align-items-center gap-1 #{'active' if current_page?(section[:path])}" do %>
+                <i class="bi <%= section[:icon] %>" aria-hidden="true"></i>
+                <span class="d-none d-md-inline"><%= section[:label] %></span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
 
         <div class="d-flex align-items-center gap-2 ms-auto">
           <%= link_to root_path, class: "custom-nav-link text-decoration-none d-inline-flex align-items-center gap-1" do %>
