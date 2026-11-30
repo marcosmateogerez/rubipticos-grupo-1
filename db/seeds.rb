@@ -34,4 +34,4 @@ run = CrypticSynchronizer.call
 puts "Sincronización de crípticos: #{run.status} (versión #{run.version || '-'})"
 puts "  creados: #{run.created_count}, actualizados: #{run.updated_count}, " \
      "desactivados: #{run.deactivated_count}, rechazados: #{run.rejected_count}"
-run.error_details.each { |e| puts "  - #{e['id'] || 'error'}: #{e['motivo']}" }
+run.error_details.each { |e| puts "  - #{e['id'] || 'error'}: #{e['reason']}" }
