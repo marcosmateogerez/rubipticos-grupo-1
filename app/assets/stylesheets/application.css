@@ -297,3 +297,10 @@ body {
 [data-bs-theme="dark"] .streak-badge-bronce {
   color: #fdba74;
 }
+
+/* Asterisco de campo obligatorio (simple_form): sin subrayado punteado y en color ruby */
+.form-label abbr[title] {
+  text-decoration: none;
+  color: var(--rb-ruby);
+  cursor: help;
+}

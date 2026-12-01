@@ -4,7 +4,8 @@ module AdminHelper
   # Secciones del panel, si la puede usar un rol que no es admin, darle permiso en Ability.
   def admin_sections
     [
-      { key: :statistics, label: "Estadísticas", icon: "bi-graph-up-arrow", path: admin_statistics_path }
+      { key: :statistics, label: "Estadísticas", icon: "bi-graph-up-arrow", path: admin_statistics_path },
+      { key: :scoring, label: "Puntajes", icon: "bi-sliders", path: edit_admin_scoring_path }
     ]
   end
 
