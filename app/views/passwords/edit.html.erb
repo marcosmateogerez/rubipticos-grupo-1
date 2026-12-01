@@ -1,9 +1,29 @@
-<h1>Update your password</h1>
+<% content_for :title, "Nueva contraseña - Rubípticos" %>
 
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<div class="container py-4 py-lg-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="custom-card p-4 p-md-5">
+        <h1 class="h2 fw-bold text-body-emphasis mb-4">Elegí una nueva contraseña</h1>
 
-<%= form_with url: password_path(params[:token]), method: :put do |form| %>
-  <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72 %><br>
-  <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72 %><br>
-  <%= form.submit "Save" %>
-<% end %>
+        <%= form_with url: password_path(params[:token]), method: :put, data: { controller: "form-validation" } do |form| %>
+          <div class="mb-3">
+            <%= form.label :password, "Nueva contraseña", class: "form-label fw-semibold" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password",
+                                    maxlength: 72, class: "form-control form-control-lg" %>
+          </div>
+
+          <div class="mb-4">
+            <%= form.label :password_confirmation, "Repetila", class: "form-label fw-semibold" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password",
+                                    maxlength: 72, class: "form-control form-control-lg" %>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <%= form.submit "Guardar", class: "btn btn-ruby px-4" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
