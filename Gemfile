@@ -66,3 +66,5 @@ group :test do
 end
 
 gem "cancancan", "~> 3.7"
+
+gem "simple_form", "~> 5.4"
