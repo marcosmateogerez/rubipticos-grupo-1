@@ -59,3 +59,11 @@ es:
     facil: "Fácil"
     medio: "Medio"
     avanzado: "Avanzado"
+
+  views:
+    pagination:
+      first: "« Primera"
+      last: "Última »"
+      previous: "‹ Anterior"
+      next: "Siguiente ›"
+      truncate: "…"
