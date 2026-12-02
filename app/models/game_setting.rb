@@ -9,6 +9,6 @@ class GameSetting < ApplicationRecord
   # La única fila de configuración. Si no existe, la crea.
 
   def self.current
-    first_or_create!(id: 1, source_url: DEFAULT_SOURCE_URL)
+    first_or_create!(id: 1, source_url: DEFAULT_SOURCE_URL, welcome_text: DEFAULT_WELCOME_TEXT)
   end
 end
