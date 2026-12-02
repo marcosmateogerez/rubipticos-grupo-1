@@ -84,6 +84,12 @@ Se crean con `bin/rails db:setup` (o `bin/rails db:seed`).
 | Administrador | `admin@rubipticos.test` | `admin1234` |
 | Editor de puntajes | `editor@rubipticos.test` | `editor1234` |
 
+Para crear un administrador real (por ejemplo, el primero en producción):
+
+  bin/rails admin:create EMAIL=admin@ejemplo.com PASSWORD=una-clave-segura
+
+Si falta algún dato o el email ya existe, la tarea no crea nada y muestra el error.
+
 ## Gemas utilizadas
 
 Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
