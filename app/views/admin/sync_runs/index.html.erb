@@ -1,0 +1,58 @@
+<% content_for :title, "Sincronización de crípticos - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+      <div>
+        <h1 class="display-6 fw-bold mb-2">Sincronización de crípticos</h1>
+        <p class="text-body-secondary mb-0">
+          Fuente: <code><%= @source_url %></code>
+        </p>
+      </div>
+      <%= button_to admin_sync_runs_path,
+                    class: "btn btn-ruby d-inline-flex align-items-center gap-2",
+                    data: { turbo_submits_with: "Sincronizando..." } do %>
+        <i class="bi bi-arrow-repeat"></i> Sincronizar ahora
+      <% end %>
+    </div>
+  </div>
+
+  <div class="custom-card p-0 overflow-hidden">
+    <% if @sync_runs.empty? %>
+      <p class="p-4 mb-0 text-body-secondary">Todavía no hay sincronizaciones.</p>
+    <% else %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hecha por</th>
+              <th>Versión</th>
+              <th>Estado</th>
+              <th class="text-end">Creados</th>
+              <th class="text-end">Actualizados</th>
+              <th class="text-end">Desactivados</th>
+              <th class="text-end">Rechazados</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @sync_runs.each do |run| %>
+              <tr>
+                <td><%= l(run.created_at, format: "%d/%m/%Y %H:%M") %></td>
+                <td><%= run.user&.email_address || "Sistema (seeds)" %></td>
+                <td><%= run.version || "-" %></td>
+                <td><%= render "status_badge", run: run %></td>
+                <td class="text-end"><%= run.created_count %></td>
+                <td class="text-end"><%= run.updated_count %></td>
+                <td class="text-end"><%= run.deactivated_count %></td>
+                <td class="text-end"><%= run.rejected_count %></td>
+                <td class="text-end"><%= link_to "Ver informe", admin_sync_run_path(run), class: "btn btn-sm btn-outline-secondary" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+</div>

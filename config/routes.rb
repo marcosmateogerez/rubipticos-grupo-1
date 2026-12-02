@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#show"
     resources :statistics, only: [ :index ]
+    resources :sync_runs, only: [ :index, :show, :create ]
     resource :scoring, only: %i[edit update], controller: "scoring"
   end
 
