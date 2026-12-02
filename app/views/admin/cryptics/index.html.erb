@@ -1,0 +1,95 @@
+<% content_for :title, "Crípticos - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <h1 class="display-6 fw-bold mb-3">Crípticos</h1>
+
+    <%= search_form_for @q, url: admin_cryptics_path, html: { class: "row g-3 align-items-end" } do |f| %>
+      <div class="col-sm-6 col-lg-3">
+        <%= f.label :difficulty_eq, "Dificultad", class: "form-label" %>
+        <%= f.select :difficulty_eq, enum_filter_options(Cryptic.difficulties, "difficulties"),
+                     { include_blank: "Todas" }, class: "form-select" %>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <%= f.label :kind_eq, "Tipo", class: "form-label" %>
+        <%= f.select :kind_eq, enum_filter_options(Cryptic.kinds, "cryptic_kinds"),
+                     { include_blank: "Todos" }, class: "form-select" %>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <%= f.label :active_eq, "Estado", class: "form-label" %>
+        <%= f.select :active_eq, [ [ "Activos", "true" ], [ "Inactivos", "false" ] ],
+                     { include_blank: "Todos" }, class: "form-select" %>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <%= f.label :origin_eq, "Origen", class: "form-label" %>
+        <%= f.select :origin_eq, enum_filter_options(Cryptic.origins, "origins"),
+                     { include_blank: "Todos" }, class: "form-select" %>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <%= f.submit "Filtrar", class: "btn btn-ruby" %>
+        <%= link_to "Limpiar filtros", admin_cryptics_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="custom-card p-0 overflow-hidden">
+    <% if @cryptics.empty? %>
+      <p class="p-4 mb-0 text-body-secondary">No hay crípticos con esos filtros.</p>
+    <% else %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Enunciado</th>
+              <th>Tipo</th>
+              <th>Dificultad</th>
+              <th>Origen</th>
+              <th>Estado</th>
+              <th class="text-end">Jugado</th>
+              <th class="text-end">% resuelto</th>
+              <th class="text-end">Tiempo prom.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @cryptics.each do |cryptic| %>
+              <% stats = @stats[cryptic.id] %>
+              <tr>
+                <td><code><%= cryptic.source_id %></code></td>
+                <td><%= truncate(cryptic.statement, length: 60) %></td>
+                <td><%= t("cryptic_kinds.#{cryptic.kind}") %></td>
+                <td><%= t("difficulties.#{cryptic.difficulty}") %></td>
+                <td><%= t("origins.#{cryptic.origin}") %></td>
+                <td>
+                  <% if cryptic.active? %>
+                    <span class="badge text-bg-success">Activo</span>
+                  <% else %>
+                    <span class="badge text-bg-secondary">Inactivo</span>
+                  <% end %>
+                </td>
+                <td class="text-end"><%= stats ? stats[:played] : 0 %></td>
+                <td class="text-end"><%= stats ? "#{stats[:solve_rate]} %" : "—" %></td>
+                <td class="text-end"><%= solve_time(stats&.dig(:avg_seconds)) %></td>
+                <td class="text-end">
+                  <% if cryptic.active? %>
+                    <%= button_to "Desactivar", deactivate_admin_cryptic_path(cryptic), method: :patch,
+                                  class: "btn btn-sm btn-outline-danger",
+                                  form: { data: { turbo_confirm: "¿Desactivar este críptico?" } } %>
+                  <% else %>
+                    <%= button_to "Activar", activate_admin_cryptic_path(cryptic), method: :patch,
+                                  class: "btn btn-sm btn-outline-success" %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="text-body-secondary small"><%= @cryptics.total_count %> crípticos</span>
+        <%= paginate @cryptics %>
+      </div>
+    <% end %>
+  </div>
+</div>

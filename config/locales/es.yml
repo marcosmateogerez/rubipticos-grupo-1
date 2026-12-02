@@ -39,7 +39,15 @@ es:
     settings:
       update:
         success: "Configuración guardada."
+    cryptics:
+      activate:
+        success: "Críptico activado."
+      deactivate:
+        success: "Críptico desactivado."
 
+  origins:
+    catedra: "Cátedra"
+    propio: "Propio"
   cryptic_kinds:
     anagrama: "Anagrama"
     oculta: "Oculta"
