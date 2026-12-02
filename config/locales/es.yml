@@ -13,6 +13,9 @@ es:
       difficulty_multiplier:
         difficulty: "Dificultad"
         multiplier: "Multiplicador"
+      game_setting:
+        source_url: "URL de la fuente de crípticos"
+        welcome_text: "Texto de bienvenida"
 
   sessions:
     invalid_credentials: "Email o contraseña incorrectos."
@@ -33,6 +36,9 @@ es:
       update:
         success: "Puntajes guardados. Se aplican a las partidas que se resuelvan desde ahora."
         failure: "No se guardó ningún cambio: revisá los valores marcados."
+      settings:
+        update:
+          success: "Configuración guardada."
 
   cryptic_kinds:
     anagrama: "Anagrama"
