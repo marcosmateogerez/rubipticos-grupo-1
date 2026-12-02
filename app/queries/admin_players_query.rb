@@ -61,8 +61,8 @@ class AdminPlayersQuery
       end
 
       if @search.present?
-        sanitized = ActiveRecord::Base.sanitize_sql_like(@search.downcase)
-        scope = scope.where("LOWER(players.name) LIKE ?", "%#{sanitized}%")
+        sanitized = ActiveRecord::Base.sanitize_sql_like(@search.downcase, "\\")
+        scope = scope.where("LOWER(players.name) LIKE ? ESCAPE '\\'", "%#{sanitized}%")
       end
 
       scope
