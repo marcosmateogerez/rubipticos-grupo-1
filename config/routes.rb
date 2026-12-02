@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   resource :player, only: %i[show new create edit update destroy]
   delete "player/reset", to: "players#destroy", as: :reset_player
 
+  # Mi racha e historial del jugador
+  get "racha", to: "streaks#show", as: :racha
+
   # Tabla de posiciones pública
   get "posiciones", to: "leaderboards#index", as: :posiciones
 
