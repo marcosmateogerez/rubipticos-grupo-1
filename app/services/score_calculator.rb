@@ -1,6 +1,6 @@
 class ScoreCalculator
-  # Método principal que recibe los 5 parámetros
-  def self.calcular(criptico, dificultad, tiempo, pistas_usadas, racha)
+  # Método principal que recibe los 5 parámetros + si es críptico del día
+  def self.calcular(criptico, dificultad, tiempo, pistas_usadas, racha, daily: false)
     # 1. Base por dificultad
     base = calcular_base(dificultad, criptico.kind)
     # 2. Factor de tiempo (con piso de 0.25)
@@ -12,7 +12,9 @@ class ScoreCalculator
     # Fórmula total: base * tiempo * pistas * racha
     puntos = (base * factor_tiempo * factor_pistas * factor_racha).round
     # La consigna dice: mínimo 10 puntos al resolver
-    [ puntos, 10 ].max
+    puntos_finales = [ puntos, 10 ].max
+    # Si es el críptico del día, duplica el puntaje
+    daily ? puntos_finales * 2 : puntos_finales
   end
   private
 

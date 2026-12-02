@@ -7,6 +7,11 @@
       <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">
         🎉 ¡Críptico resuelto!
       </span>
+      <% if @game.daily? %>
+        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill ms-1">
+          ⭐ Críptico del día (×2)
+        </span>
+      <% end %>
     </div>
     
     <h1 class="h2 fw-bold text-body-emphasis mb-3">¡Excelente deducción!</h1>
@@ -50,14 +55,36 @@
         </div>
       </div>
     </div>
+    <!-- Rachas del jugador -->
+    <div class="row g-2 mb-4">
+      <!-- Racha actual -->
+      <div class="col-6">
+        <div class="custom-card p-2 text-center h-100">
+          <small class="text-body-secondary d-block">🔥 Racha actual</small>
+          <strong class="text-body-emphasis">
+            <%= @racha %> <%= @racha == 1 ? "día" : "días" %>
+          </strong>
+        </div>
+      </div>
+      <!-- Mejor racha -->
+      <div class="col-6">
+        <div class="custom-card p-2 text-center h-100">
+          <small class="text-body-secondary d-block">🏆 Mejor racha</small>
+          <strong class="text-body-emphasis">
+            <%= @mejor_racha %> <%= @mejor_racha == 1 ? "día" : "días" %>
+          </strong>
+        </div>
+      </div>
+    </div>
     <!-- Puntaje total destacado -->
     <div class="p-3 mb-4 rounded-3 border border-success-subtle bg-success-subtle text-success">
       <small class="text-uppercase fw-semibold d-block">Puntos ganados</small>
       <span class="display-6 fw-bold">+<%= @puntaje %></span>
       <small class="d-block text-success-emphasis">puntos sumados a tu récord</small>
     </div>
-    <!-- Botón para jugar otra partida -->
-    <div>
+    <!-- Botones de acción -->
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+      <%= link_to "Compartir resultado", partidas_compartir_path(game_id: @game.id), class: "btn btn-outline-success btn-lg px-4" %>
       <%= link_to "¡Jugar otra partida!", partidas_path, class: "btn btn-ruby btn-lg px-5 shadow-sm" %>
     </div>
   </div>

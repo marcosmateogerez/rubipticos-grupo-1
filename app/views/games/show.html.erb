@@ -5,6 +5,11 @@
       <span class="badge <%= @difficulty == 'facil' ? 'bg-success-subtle text-success border border-success-subtle' : (@difficulty == 'medio' ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle') %> px-3 py-1 rounded-pill">
         <%= @difficulty.capitalize %>
       </span>
+      <% if @game.daily? %>
+        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill">
+          ⭐ Críptico del día (×2)
+        </span>
+      <% end %>
       <div class="d-flex align-items-center gap-1 text-body-secondary">
         <i class="bi bi-stopwatch"></i>
         <span>Tiempo: <strong id="contador-tiempo" style="color: var(--rb-ruby);">0</strong> s</span>
@@ -122,36 +127,41 @@
     "Solicitar cuarta pista"
   ];
   // Función que dibuja las pistas que corresponden según el número en pistasUsadas
+  const enunciadoOriginal = <%= @cryptic.statement.to_json.html_safe %>;
+  function resaltarFragmentos(texto, fragmentos, color) {
+    fragmentos.forEach(function(frag) {
+      if (!frag) return;
+      texto = texto.split(/(<[^>]+>)/g).map(function(parte) {
+        if (parte.startsWith("<")) return parte;
+        return parte.replaceAll(
+          frag,
+          '<mark style="background-color: ' + color + '; color: #000000; font-weight: bold; padding: 2px 6px; border-radius: 4px;">' + frag + '</mark>'
+        );
+      }).join("");
+    });
+    return texto;
+  }
+  // Función que dibuja las pistas que corresponden según el número en pistasUsadas
   function aplicarPistasVisuales() {
+    let texto = enunciadoOriginal;
     // Pista 1: Tipo
     if (pistasUsadas >= 1) {
       document.getElementById("pista-tipo").style.display = "inline-block";
     }
     // Pista 2: Definición
     if (pistasUsadas >= 2) {
-      // Muestra la barra de referencias y la etiqueta amarilla de Definición
       document.getElementById("referencias-pistas").style.display = "flex";
-      document.getElementById("ref-definicion").style.display = "inline-block";  
-      let texto = document.getElementById("texto-enunciado").innerHTML;
-      definiciones.forEach(function(def) {
-        texto = texto.replaceAll(def, '<mark style="background-color: #facc15; color: #000000; font-weight: bold; padding: 2px 6px; border-radius: 4px;">' + def + '</mark>');
-      });
-      document.getElementById("texto-enunciado").innerHTML = texto;
+      document.getElementById("ref-definicion").style.display = "inline-block";
+      texto = resaltarFragmentos(texto, definiciones, "#facc15");
     }
     // Pista 3: Indicadores y Material
     if (pistasUsadas >= 3) {
-      // Suma las etiquetas de Indicador y Material
       document.getElementById("ref-indicador").style.display = "inline-block";
-      document.getElementById("ref-material").style.display = "inline-block";  
-      let texto = document.getElementById("texto-enunciado").innerHTML;
-      indicadores.forEach(function(ind) {
-        texto = texto.replaceAll(ind, '<mark style="background-color: #38bdf8; color: #000000; font-weight: bold; padding: 2px 6px; border-radius: 4px;">' + ind + '</mark>');
-      });
-      material.forEach(function(mat) {
-        texto = texto.replaceAll(mat, '<mark style="background-color: #86efac; color: #000000; font-weight: bold; padding: 2px 6px; border-radius: 4px;">' + mat + '</mark>');
-      });
-      document.getElementById("texto-enunciado").innerHTML = texto;
+      document.getElementById("ref-material").style.display = "inline-block";
+      texto = resaltarFragmentos(texto, indicadores, "#38bdf8");
+      texto = resaltarFragmentos(texto, material, "#86efac");
     }
+    document.getElementById("texto-enunciado").innerHTML = texto;
     // Pista 4: Ayuda
     if (pistasUsadas >= 4) {
       document.getElementById("pista-ayuda").style.display = "block";
