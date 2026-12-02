@@ -36,9 +36,9 @@ es:
       update:
         success: "Puntajes guardados. Se aplican a las partidas que se resuelvan desde ahora."
         failure: "No se guardó ningún cambio: revisá los valores marcados."
-      settings:
-        update:
-          success: "Configuración guardada."
+    settings:
+      update:
+        success: "Configuración guardada."
 
   cryptic_kinds:
     anagrama: "Anagrama"
