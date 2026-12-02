@@ -304,3 +304,35 @@ body {
   color: var(--rb-ruby);
   cursor: help;
 }
+
+/* Calendario reciente en Mi racha */
+.streak-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .streak-activity-grid {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+  }
+}
+
+.streak-day-cell {
+  background-color: var(--rb-tag-bg);
+  border: 1px solid var(--rb-tag-border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.streak-day-active {
+  background-color: var(--rb-ruby-subtle);
+  border-color: var(--rb-ruby-border);
+  color: var(--rb-ruby-text);
+}
+
+.streak-day-today {
+  box-shadow: 0 0 0 2px var(--rb-ruby);
+}
