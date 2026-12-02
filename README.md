@@ -47,6 +47,8 @@ Aplicación web desarrollada en Ruby on Rails para jugar a crípticos en españo
      ruby bin/rails db:setup
      ```
 
+   > **Requiere conexión a internet:** `db:setup` carga el catálogo de crípticos desde la API de la cátedra (`https://ecorrons.github.io/cryptics-api`). Sin conexión, el resto de los datos se carga igual y el error queda informado; los crípticos se pueden sincronizar después desde **Admin → Sincronización**.
+
 4. **Levantar el servidor de desarrollo:**
 
    * **En sistemas \*nix (Linux / macOS / WSL):**
