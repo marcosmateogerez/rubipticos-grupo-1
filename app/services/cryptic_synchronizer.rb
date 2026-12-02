@@ -13,9 +13,6 @@ class CrypticSynchronizer
   def initialize(user: nil)
     @user = user
     reset_counters
-    @created = 0
-    @updated = 0
-    @rejected = []
   end
 
   # Devuelve el SyncRun con el informe de la sincronización.
@@ -52,26 +49,31 @@ class CrypticSynchronizer
     end
 
     def fetch_catalog
-      uri = URI.parse(catalog_url)
-      response = Net::HTTP.start(uri.host, uri.port,
-                                 use_ssl: uri.scheme == "https",
-                                 open_timeout: TIMEOUT,
-                                 read_timeout: TIMEOUT) do |http|
-        http.get(uri.request_uri)
-      end
+          status, body = perform_request(URI.parse(catalog_url))
+          raise FetchError, "La fuente respondió con el código #{status}" unless (200..299).cover?(status)
 
-      raise FetchError, "La fuente respondió con el código #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+          data = JSON.parse(body)
+          unless data.is_a?(Hash) && data["version"].present? && data["cripticos"].is_a?(Array)
+            raise FetchError, "El JSON no tiene el formato esperado (version y cripticos)"
+          end
 
-      data = JSON.parse(response.body)
-      unless data.is_a?(Hash) && data["version"].present? && data["cripticos"].is_a?(Array)
-        raise FetchError, "El JSON no tiene el formato esperado (version y cripticos)"
-      end
+          data
+        rescue JSON::ParserError
+          raise FetchError, "El JSON de la fuente no es válido"
+        rescue Timeout::Error, SocketError, SystemCallError, OpenSSL::SSL::SSLError, URI::InvalidURIError => e
+          raise FetchError, "No se pudo conectar con la fuente: #{e.message}"
+    end
 
-      data
-    rescue JSON::ParserError
-      raise FetchError, "El JSON de la fuente no es válido"
-    rescue Timeout::Error, SocketError, SystemCallError, OpenSSL::SSL::SSLError, URI::InvalidURIError => e
-      raise FetchError, "No se pudo conectar con la fuente: #{e.message}"
+    # Único punto que habla con la red: devuelve [código HTTP, cuerpo].
+    # Los tests lo reemplazan para simular la API sin conexión.
+    def perform_request(uri)
+        response = Net::HTTP.start(uri.host, uri.port,
+                                  use_ssl: uri.scheme == "https",
+                                  open_timeout: TIMEOUT,
+                                  read_timeout: TIMEOUT) do |http|
+          http.get(uri.request_uri)
+        end
+        [ response.code.to_i, response.body ]
     end
 
     def last_successful_version
