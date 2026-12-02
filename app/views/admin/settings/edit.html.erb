@@ -1,0 +1,27 @@
+<% content_for :title, "Configuración - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+      <i class="bi bi-gear" aria-hidden="true"></i>
+      <span>Configuración</span>
+    </div>
+    <h1 class="h2 fw-bold text-body-emphasis mb-2">Fuente de crípticos y bienvenida</h1>
+    <p class="small text-body-secondary mt-2 mb-0">
+      <span style="color: var(--rb-ruby);">*</span> Campo obligatorio
+    </p>
+  </div>
+
+  <div class="custom-card p-4 p-md-5">
+    <%= simple_form_for @setting, url: admin_settings_path, method: :patch do |f| %>
+      <%= f.input :source_url,
+                  hint: "URL base, sin /v1/cryptics.json. La de la cátedra es #{GameSetting::DEFAULT_SOURCE_URL}" %>
+      <%= f.input :welcome_text, as: :text, input_html: { rows: 4 },
+                  hint: "Se muestra en la página de inicio del sitio." %>
+
+      <div class="d-flex justify-content-end mt-4">
+        <%= f.button :submit, "Guardar cambios", class: "btn-ruby px-4" %>
+      </div>
+    <% end %>
+  </div>
+</div>

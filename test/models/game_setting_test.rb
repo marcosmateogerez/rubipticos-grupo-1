@@ -16,4 +16,9 @@ class GameSettingTest < ActiveSupport::TestCase
       GameSetting.insert!({ id: 2, source_url: "https://otra.com", welcome_text: "" })
     end
   end
+    test "rechaza un texto de bienvenida vacío" do
+    setting = GameSetting.current
+    setting.welcome_text = ""
+    assert_not setting.valid?
+  end
 end
