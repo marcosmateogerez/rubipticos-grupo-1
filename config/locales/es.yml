@@ -7,6 +7,12 @@ es:
         password_confirmation: "Confirmación de contraseña"
         role: "Rol"
         active: "Activo"
+      cryptic_type_score:
+        kind: "Tipo"
+        points: "Puntos"
+      difficulty_multiplier:
+        difficulty: "Dificultad"
+        multiplier: "Multiplicador"
 
   sessions:
     invalid_credentials: "Email o contraseña incorrectos."
@@ -21,3 +27,29 @@ es:
   passwords_mailer:
     reset:
       subject: "Restablecé tu contraseña de Rubípticos"
+
+  admin:
+    scoring:
+      update:
+        success: "Puntajes guardados. Se aplican a las partidas que se resuelvan desde ahora."
+        failure: "No se guardó ningún cambio: revisá los valores marcados."
+
+  cryptic_kinds:
+    anagrama: "Anagrama"
+    oculta: "Oculta"
+    charada: "Charada"
+    contenedor: "Contenedor"
+    inversion: "Inversión"
+    supresion: "Supresión"
+    homofono: "Homófono"
+    doble_definicion: "Doble definición"
+    iniciales: "Iniciales"
+    finales: "Finales"
+    sustitucion: "Sustitución"
+    simbolos: "Símbolos"
+    combinada: "Combinada"
+
+  difficulties:
+    facil: "Fácil"
+    medio: "Medio"
+    avanzado: "Avanzado"

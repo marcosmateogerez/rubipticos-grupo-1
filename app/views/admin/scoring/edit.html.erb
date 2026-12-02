@@ -1,0 +1,52 @@
+<% content_for :title, "Puntajes - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+      <i class="bi bi-sliders" aria-hidden="true"></i>
+      <span>Puntajes</span>
+    </div>
+    <h1 class="h2 fw-bold text-body-emphasis mb-2">Puntos por tipo y multiplicadores</h1>
+    <p class="text-body-secondary mb-0">
+      La base de cada críptico es: puntos del tipo × multiplicador de la dificultad.
+      Los cambios solo afectan a las partidas que se resuelvan después.
+    </p>
+    <p class="small text-body-secondary mt-2 mb-0">
+      <span style="color: var(--rb-ruby);">*</span> Campo obligatorio
+    </p>
+  </div>
+
+  <%= simple_form_for :scoring, url: admin_scoring_path, method: :patch do |f| %>
+    <div class="row g-4">
+      <div class="col-12 col-lg-7">
+        <div class="custom-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3">Puntos por tipo (10 a 1000)</h2>
+          <div class="row g-3">
+            <% @updater.cryptic_type_scores.each do |score| %>
+              <div class="col-12 col-sm-6">
+                <%= simple_fields_for "scoring[cryptic_type_scores][]", score do |sf| %>
+                  <%= sf.input :points, label: t("cryptic_kinds.#{score.kind}") %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="custom-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3">Multiplicador por dificultad (mayor que 0, hasta 5)</h2>
+          <% @updater.difficulty_multipliers.each do |multiplier| %>
+            <%= simple_fields_for "scoring[difficulty_multipliers][]", multiplier do |sf| %>
+              <%= sf.input :multiplier, label: t("difficulties.#{multiplier.difficulty}") %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <%= f.button :submit, "Guardar cambios", class: "btn-ruby px-4" %>
+    </div>
+  <% end %>
+</div>

@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#show"
     resources :statistics, only: [ :index ]
+    resource :scoring, only: %i[edit update], controller: "scoring"
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

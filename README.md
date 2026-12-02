@@ -90,3 +90,4 @@ Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
 |---|---|---|
 | `cancancan` | Permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
 | `rails-i18n` | Traducciones de Rails al español: mensajes de validación, fechas y tiempos | `config/application.rb`, `config/locales/es.yml` |
+| `simple_form` | Formularios del panel con estilo Bootstrap y errores de validación automáticos | Vistas de `app/views/admin/` |
