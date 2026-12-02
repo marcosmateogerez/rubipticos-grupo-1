@@ -1,0 +1,46 @@
+<div class="container py-5" style="max-width: 600px;">
+  <div class="custom-card p-4 p-md-5 shadow-sm">
+    <div class="text-center mb-4">
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill mb-2">
+        💬 WhatsApp
+      </span>
+      <h1 class="h3 fw-bold text-body-emphasis mb-2">Compartir resultado</h1>
+      <p class="text-body-secondary small mb-0">
+        Ingresá el número de teléfono al que querés enviarle tu resultado.
+      </p>
+    </div>
+    <!-- Vista previa del mensaje -->
+    <div class="p-3 mb-4 rounded-3 border" style="background-color: var(--rb-tag-bg);">
+      <small class="text-body-secondary text-uppercase fw-semibold d-block mb-1">Vista previa del mensaje</small>
+      <p class="mb-0 small text-body-emphasis">
+        <%= @mensaje_whatsapp %>
+      </p>
+    </div>
+    <%= form_with url: partidas_compartir_path, method: :post, data: { turbo: false }, html: { target: "_blank" } do %>
+      <%= hidden_field_tag :game_id, @game.id %>
+      <div class="mb-4">
+        <label for="telefono" class="form-label fw-semibold text-body-emphasis">
+          Número de teléfono
+        </label>
+        <input
+          type="tel"
+          id="telefono"
+          name="telefono"
+          class="form-control form-control-lg"
+          placeholder="Ej: 5491112345678"
+          required
+          autofocus
+        >
+        <div class="form-text">
+          Incluí código de país y área sin espacios ni 15 (Argentina: <code>549</code> + área + número).
+        </div>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-success btn-lg shadow-sm">
+          Enviar
+        </button>
+        <%= link_to "Volver a jugar", partidas_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

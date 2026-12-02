@@ -6,15 +6,18 @@ class GamesController < ApplicationController
   end
   def create
     @difficulty = params[:difficulty]
-    @game = GameStarter.iniciar(current_player, @difficulty)
+    if @difficulty == "diario"
+      @game = GameStarter.iniciar_diario(current_player)
+      mensaje_vacio = "Ya completaste el críptico del día de hoy o no hay crípticos disponibles."
+    else
+      @game = GameStarter.iniciar(current_player, @difficulty)
+      mensaje_vacio = "No hay crípticos disponibles para esa dificultad."
+    end
     if @game.nil?
-      redirect_to partidas_path, alert: "No hay crípticos disponibles para esa dificultad."
+      redirect_to partidas_path, alert: mensaje_vacio
       return
     end
-    @cryptic = @game.cryptic
-    @intentos_restantes = @game.intentos_restantes
-    @tiempo_inicio = @game.started_at.to_i
-    @pistas_usadas = @game.hints_used
+    cargar_datos_partida
     render "games/show"
   end
 
@@ -32,20 +35,25 @@ class GamesController < ApplicationController
     if normalizar(respuesta_usuario) == normalizar(@cryptic.answer)
       ahora = Time.current
       @tiempo_transcurrido = (ahora - @game.started_at).to_i
-      @racha = 1 # Por ahora asumimos 1 día de racha para probar
-      @puntaje = ScoreCalculator.calcular(
-        @cryptic,
-        @difficulty,
-        @tiempo_transcurrido,
-        @pistas_usadas,
-        @racha
-      )
-      @game.update!(
-        solved_at: ahora,
-        attempts_count: @game.attempts_count + 1,
-        hints_used: @pistas_usadas,
-        points: @puntaje
-      )
+      ActiveRecord::Base.transaction do
+        @game.update!(
+          solved_at: ahora,
+          attempts_count: @game.attempts_count + 1,
+          hints_used: @pistas_usadas
+        )
+        racha_data = StreakCalculator.calcular(current_player)
+        @racha = racha_data[:actual]
+        @mejor_racha = racha_data[:mejor]
+        @puntaje = ScoreCalculator.calcular(
+          @cryptic,
+          @difficulty,
+          @tiempo_transcurrido,
+          @pistas_usadas,
+          @racha,
+          daily: @game.daily?
+        )
+        @game.update!(points: @puntaje)
+      end
       render "games/exito"
     else
       @game.attempts_count += 1
@@ -75,7 +83,44 @@ class GamesController < ApplicationController
     render "games/fracaso"
   end
 
+  def compartir
+    @game = current_player.games.resueltas.find_by(id: params[:game_id])
+    if @game.nil?
+      redirect_to partidas_path, alert: "No se encontró una partida resuelta para compartir."
+      return
+    end
+    @cryptic = @game.cryptic
+    @mensaje_whatsapp = mensaje_para_whatsapp(@game)
+  end
+  def enviar_whatsapp
+    @game = current_player.games.resueltas.find_by(id: params[:game_id])
+    if @game.nil?
+      redirect_to partidas_path, alert: "No se encontró una partida resuelta para compartir."
+      return
+    end
+    telefono = params[:telefono].to_s.gsub(/\D/, "")
+    if telefono.blank?
+      @cryptic = @game.cryptic
+      @mensaje_whatsapp = mensaje_para_whatsapp(@game)
+      flash.now[:alert] = "Ingresá un número de teléfono válido (con código de país, ej: 5491112345678)."
+      render "games/compartir", status: :unprocessable_entity
+      return
+    end
+    texto = ERB::Util.url_encode(mensaje_para_whatsapp(@game))
+    redirect_to "https://wa.me/#{telefono}?text=#{texto}", allow_other_host: true
+  end
+
   private
+  def mensaje_para_whatsapp(game)
+    "Resolviste el críptico: «#{game.cryptic.statement}» — Puntaje obtenido: #{game.points} pts"
+  end
+  def cargar_datos_partida
+    @cryptic = @game.cryptic
+    @difficulty = @cryptic.difficulty
+    @intentos_restantes = @game.intentos_restantes
+    @tiempo_inicio = @game.started_at.to_i
+    @pistas_usadas = @game.hints_used
+  end
   def normalizar(texto)
     texto.to_s.strip.downcase.tr("áéíóú", "aeiou")
   end
