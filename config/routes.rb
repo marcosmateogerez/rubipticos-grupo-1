@@ -33,6 +33,15 @@ Rails.application.routes.draw do
     resources :sync_runs, only: [ :index, :show, :create ]
     resource :scoring, only: %i[edit update], controller: "scoring"
     resource :settings, only: %i[edit update]
+    resources :players, only: [ :index ] do
+      member do
+        patch :block
+        patch :unblock
+      end
+      collection do
+        post :reset_leaderboard
+      end
+    end
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
