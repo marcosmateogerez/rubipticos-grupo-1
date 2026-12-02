@@ -25,9 +25,10 @@ Rails.application.routes.draw do
 
   # Backend de administración
   namespace :admin do
-    # root "cryptics#index"
+    root "dashboard#show"
     resources :statistics, only: [ :index ]
     resources :sync_runs, only: [ :index, :show, :create ]
+    resource :scoring, only: %i[edit update], controller: "scoring"
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

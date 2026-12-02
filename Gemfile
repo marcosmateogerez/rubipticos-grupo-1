@@ -67,4 +67,5 @@ end
 
 gem "cancancan", "~> 3.7"
 
+gem "simple_form", "~> 5.4"
 gem "rails-i18n", "~> 8.1"

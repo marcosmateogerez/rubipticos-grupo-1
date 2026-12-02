@@ -47,6 +47,8 @@ Aplicación web desarrollada en Ruby on Rails para jugar a crípticos en españo
      ruby bin/rails db:setup
      ```
 
+   > **Requiere conexión a internet:** `db:setup` carga el catálogo de crípticos desde la API de la cátedra (`https://ecorrons.github.io/cryptics-api`). Sin conexión, el resto de los datos se carga igual y el error queda informado; los crípticos se pueden sincronizar después desde **Admin → Sincronización**.
+
 4. **Levantar el servidor de desarrollo:**
 
    * **En sistemas \*nix (Linux / macOS / WSL):**
@@ -90,3 +92,4 @@ Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
 |---|---|---|
 | `cancancan` | Permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
 | `rails-i18n` | Traducciones de Rails al español: mensajes de validación, fechas y tiempos | `config/application.rb`, `config/locales/es.yml` |
+| `simple_form` | Formularios del panel con estilo Bootstrap y errores de validación automáticos | Vistas de `app/views/admin/` |

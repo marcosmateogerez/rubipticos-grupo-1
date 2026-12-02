@@ -7,6 +7,7 @@ class Cryptic < ApplicationRecord
   validates :source_id, :statement, :answer, :enumeration, presence: true
   validates :source_id, uniqueness: true
   validates :active, inclusion: { in: [ true, false ] }
+  validates :deactivated_by_sync, inclusion: { in: [ true, false ] }
 
   enum :difficulty, { facil: "facil", medio: "medio", avanzado: "avanzado" }, validate: true
   enum :origin, { catedra: "catedra", propio: "propio" }, validate: true

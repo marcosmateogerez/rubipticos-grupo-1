@@ -13,9 +13,6 @@ class CrypticSynchronizer
   def initialize(user: nil)
     @user = user
     reset_counters
-    @created = 0
-    @updated = 0
-    @rejected = []
   end
 
   # Devuelve el SyncRun con el informe de la sincronización.
@@ -37,11 +34,11 @@ class CrypticSynchronizer
     end
     rescue FetchError => e
     # Regla 1: error de red o JSON inválido → no se tocó nada
-    register(status: "error", error_details: [ { "motivo" => e.message } ])
+    register(status: "error", error_details: [ { "reason" => e.message } ])
     rescue ActiveRecord::ActiveRecordError => e
     # Falló la base a mitad de camino: la transacción ya deshizo todo
     reset_counters
-    register(status: "error", error_details: [ { "motivo" => "Error al guardar en la base: #{e.message}" } ])
+    register(status: "error", error_details: [ { "reason" => "Error al guardar en la base: #{e.message}" } ])
   end
 
   private
@@ -52,26 +49,31 @@ class CrypticSynchronizer
     end
 
     def fetch_catalog
-      uri = URI.parse(catalog_url)
-      response = Net::HTTP.start(uri.host, uri.port,
-                                 use_ssl: uri.scheme == "https",
-                                 open_timeout: TIMEOUT,
-                                 read_timeout: TIMEOUT) do |http|
-        http.get(uri.request_uri)
-      end
+          status, body = perform_request(URI.parse(catalog_url))
+          raise FetchError, "La fuente respondió con el código #{status}" unless (200..299).cover?(status)
 
-      raise FetchError, "La fuente respondió con el código #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+          data = JSON.parse(body)
+          unless data.is_a?(Hash) && data["version"].present? && data["cripticos"].is_a?(Array)
+            raise FetchError, "El JSON no tiene el formato esperado (version y cripticos)"
+          end
 
-      data = JSON.parse(response.body)
-      unless data.is_a?(Hash) && data["version"].present? && data["cripticos"].is_a?(Array)
-        raise FetchError, "El JSON no tiene el formato esperado (version y cripticos)"
-      end
+          data
+        rescue JSON::ParserError
+          raise FetchError, "El JSON de la fuente no es válido"
+        rescue Timeout::Error, SocketError, SystemCallError, OpenSSL::SSL::SSLError, URI::InvalidURIError => e
+          raise FetchError, "No se pudo conectar con la fuente: #{e.message}"
+    end
 
-      data
-    rescue JSON::ParserError
-      raise FetchError, "El JSON de la fuente no es válido"
-    rescue Timeout::Error, SocketError, SystemCallError, OpenSSL::SSL::SSLError, URI::InvalidURIError => e
-      raise FetchError, "No se pudo conectar con la fuente: #{e.message}"
+    # Único punto que habla con la red: devuelve [código HTTP, cuerpo].
+    # Los tests lo reemplazan para simular la API sin conexión.
+    def perform_request(uri)
+        response = Net::HTTP.start(uri.host, uri.port,
+                                  use_ssl: uri.scheme == "https",
+                                  open_timeout: TIMEOUT,
+                                  read_timeout: TIMEOUT) do |http|
+          http.get(uri.request_uri)
+        end
+        [ response.code.to_i, response.body ]
     end
 
     def last_successful_version
@@ -80,7 +82,8 @@ class CrypticSynchronizer
 
     def deactivate_missing(items)
       incoming_ids = items.filter_map { |item| item["id"].to_s if item.is_a?(Hash) }
-      Cryptic.active.where.not(source_id: incoming_ids).update_all(active: false, updated_at: Time.current)
+      Cryptic.active.where.not(source_id: incoming_ids)
+         .update_all(active: false, deactivated_by_sync: true, updated_at: Time.current)
     end
 
     def reset_counters
@@ -88,23 +91,38 @@ class CrypticSynchronizer
       @updated = 0
       @deactivated = 0
       @rejected = []
+      @seen_ids = Set.new
     end
 
     def sync_cryptic(item)
       unless item.is_a?(Hash)
-        @rejected << { "id" => nil, "motivo" => "El elemento no es un críptico válido" }
+        @rejected << { "id" => nil, "reason" => "El elemento no es un críptico válido" }
         return
       end
 
-      cryptic = Cryptic.find_or_initialize_by(source_id: item["id"].to_s)
+      source_id = item["id"].to_s
+
+      # Un id repetido en la misma fuente es un error: se rechaza el segundo
+      if source_id.present? && @seen_ids.include?(source_id)
+        @rejected << { "id" => item["id"], "reason" => "Id repetido en la fuente" }
+        return
+      end
+      @seen_ids << source_id
+
+      cryptic = Cryptic.find_or_initialize_by(source_id: source_id)
       cryptic.assign_attributes(attributes_from(item))
-      return unless cryptic.changed? # existe y no cambió nada → no se toca
+
+      # Si lo había desactivado la sincronización y volvió a la fuente, se reactiva.
+      # Si lo desactivó un admin a mano (deactivated_by_sync = false), no se toca.
+      cryptic.assign_attributes(active: true, deactivated_by_sync: false) if cryptic.deactivated_by_sync?
+
+      return unless cryptic.changed?
 
       new_record = cryptic.new_record?
       if cryptic.save
         new_record ? @created += 1 : @updated += 1
       else
-        @rejected << { "id" => item["id"], "motivo" => cryptic.errors.full_messages.join(", ") }
+        @rejected << { "id" => item["id"], "reason" => cryptic.errors.full_messages.join(", ") }
       end
     end
 

@@ -9,6 +9,7 @@ class Ability
     if user.admin?
       can :manage, :all
     elsif user.score_editor?
+      can :access, :dashboard
       can :access, :scoring
     end
   end
