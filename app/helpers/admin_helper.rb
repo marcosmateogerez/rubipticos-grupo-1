@@ -6,7 +6,8 @@ module AdminHelper
     [
       { key: :statistics, label: "Estadísticas", icon: "bi-graph-up-arrow", path: admin_statistics_path },
       { key: :scoring, label: "Puntajes", icon: "bi-sliders", path: edit_admin_scoring_path },
-      { key: :settings, label: "Configuración", icon: "bi-gear", path: edit_admin_settings_path }
+      { key: :settings, label: "Configuración", icon: "bi-gear", path: edit_admin_settings_path },
+      { key: :sync_runs, label: "Sincronización", icon: "bi-arrow-repeat", path: admin_sync_runs_path }
     ]
   end
 
