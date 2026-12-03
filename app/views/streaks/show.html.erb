@@ -1,0 +1,312 @@
+<% content_for :title, "Mi racha - Rubípticos" %>
+
+<div class="container py-4 py-lg-5">
+  <% if current_player.blocked? %>
+    <div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+      <i class="bi bi-shield-exclamation fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
+      <div>
+        <strong class="d-block">Jugador bloqueado por administración</strong>
+        <span>Tu nombre fue bloqueado y no figurás en la tabla de posiciones pública, aunque podés consultar tu historial o empezar como otro jugador desde tu perfil.</span>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Encabezado Editorial -->
+  <div class="custom-card p-4 p-md-5 mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill badge-subtle-ruby">
+          <i class="bi bi-fire" aria-hidden="true"></i>
+          <span>Progreso de <%= current_player.name %></span>
+        </div>
+        <h1 class="display-6 fw-bold lh-sm mb-2 text-body-emphasis">
+          Mi <span style="color: var(--rb-ruby);">racha</span> e historial
+        </h1>
+        <p class="text-body-secondary mb-0" style="max-width: 640px;">
+          Cada día consecutivo con al menos un críptico resuelto suma <strong>+0,05x</strong> a tu multiplicador de puntaje (hasta <strong>1,50x</strong> a los 10 días). Acumulás <strong><%= number_with_delimiter(@summary.total_points) %> puntos</strong> en <strong><%= @summary.total_solved %></strong> <%= @summary.total_solved == 1 ? "críptico resuelto" : "crípticos resueltos" %>.
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+        <%= link_to(defined?(partidas_path) ? partidas_path : root_path,
+                    class: "btn btn-ruby px-4 d-inline-flex align-items-center gap-2") do %>
+          <i class="bi bi-play-fill fs-5" aria-hidden="true"></i>
+          <span>Jugar ahora</span>
+        <% end %>
+        <%= link_to(defined?(posiciones_path) ? posiciones_path : root_path,
+                    class: "btn btn-outline-secondary d-inline-flex align-items-center gap-2") do %>
+          <i class="bi bi-trophy" aria-hidden="true"></i>
+          <span>Ver ranking</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Tarjetas KPI Principales -->
+  <div class="row g-4 mb-4">
+    <!-- KPI 1: Racha actual -->
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Racha actual</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-ruby-subtle); color: var(--rb-ruby);">
+            <i class="bi bi-fire fs-5" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2">
+            <%= @summary.current_streak %> <span class="fs-6 fw-semibold text-body-secondary"><%= @summary.current_streak == 1 ? "día" : "días" %></span>
+          </div>
+          <div class="small">
+            <% if @summary.solved_today? %>
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Asegurada hoy</span>
+            <% elsif @summary.current_streak.positive? %>
+              <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle">Pendiente hoy</span>
+            <% else %>
+              <span class="text-body-secondary">Resolvé hoy para iniciar racha</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 2: Factor multiplicador actual -->
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Factor multiplicador</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-lightning-charge-fill fs-5" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold lh-1 mb-2 font-monospace" style="color: var(--rb-ruby);">
+            <%= @summary.formatted_multiplier %>
+          </div>
+          <div class="small text-body-secondary">
+            <% if @summary.current_streak >= 10 %>
+              Bonificación máxima activa (+50%)
+            <% else %>
+              +0,05x por día hasta 1,50x (10 días)
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 3: Mejor racha histórica -->
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Mejor racha</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-calendar2-check fs-5" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div>
+          <div class="fs-2 fw-bold text-body-emphasis lh-1 mb-2">
+            <%= @summary.best_streak %> <span class="fs-6 fw-semibold text-body-secondary"><%= @summary.best_streak == 1 ? "día" : "días" %></span>
+          </div>
+          <div class="small text-body-secondary">
+            Récord personal de días seguidos
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI 4: Insignia alcanzada -->
+    <div class="col-sm-6 col-xl-3">
+      <div class="custom-card h-100 p-4 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <span class="small text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 0.04em;">Insignia más alta</span>
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3"
+               style="width: 38px; height: 38px; background-color: var(--rb-tag-bg); color: var(--rb-ruby);">
+            <i class="bi bi-award-fill fs-5" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div>
+          <div class="mb-2">
+            <% if @summary.highest_badge.present? %>
+              <% badge = @summary.highest_badge %>
+              <span class="streak-badge <%= streak_badge_css_class(badge) %> fs-6">
+                <i class="bi <%= badge[:icon].presence || 'bi-award-fill' %>" aria-hidden="true"></i>
+                <span><%= badge[:name] %></span>
+              </span>
+            <% else %>
+              <span class="fs-5 fw-bold text-body-secondary">Sin insignia</span>
+            <% end %>
+          </div>
+          <div class="small text-body-secondary">
+            <% if @summary.next_badge.present? %>
+              Próxima: <strong><%= @summary.next_badge[:name] %></strong> (<%= @summary.next_badge[:min_days] %> <%= @summary.next_badge[:min_days] == 1 ? "día" : "días" %>)
+            <% else %>
+              Máxima insignia alcanzada
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actividad de los últimos 14 días -->
+  <section class="custom-card p-4 mb-4" aria-labelledby="recent-activity-heading">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+      <div>
+        <h2 id="recent-activity-heading" class="h5 fw-bold text-body-emphasis mb-1">
+          Actividad de los últimos <%= @summary.recent_days.size %> días
+        </h2>
+        <p class="small text-body-secondary mb-0">
+          Días calendario en hora de Argentina con al menos un críptico resuelto.
+        </p>
+      </div>
+      <div class="d-flex align-items-center gap-3 small text-body-secondary">
+        <span class="d-inline-flex align-items-center gap-1">
+          <i class="bi bi-fire" style="color: var(--rb-ruby);" aria-hidden="true"></i>
+          <span>Día activo</span>
+        </span>
+        <span class="d-inline-flex align-items-center gap-1">
+          <i class="bi bi-dash-circle" aria-hidden="true"></i>
+          <span>Sin aciertos</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="streak-activity-grid" role="list" aria-label="Actividad diaria de las últimas dos semanas">
+      <% @summary.recent_days.each do |day| %>
+        <div role="listitem"
+             class="streak-day-cell <%= 'streak-day-active' if day.active? %> <%= 'streak-day-today' if day.today? %>"
+             aria-label="<%= day.date.strftime('%d/%m') %>: <%= day.active? ? "#{day.solved_count} resueltos, #{day.points} puntos" : 'Sin crípticos resueltos' %>"
+             title="<%= day.date.strftime('%d/%m/%Y') %> — <%= day.active? ? "#{day.solved_count} #{day.solved_count == 1 ? 'resuelto' : 'resueltos'} (#{day.points} pts)" : 'Sin crípticos resueltos' %>">
+          <div class="small fw-semibold" style="font-size: 0.7rem;">
+            <%= day.today? ? "Hoy" : spanish_day_abbr(day.date) %>
+          </div>
+          <div class="my-1">
+            <% if day.active? %>
+              <i class="bi bi-fire fs-5" aria-hidden="true"></i>
+            <% else %>
+              <i class="bi bi-dash text-body-tertiary fs-5" aria-hidden="true"></i>
+            <% end %>
+          </div>
+          <div class="font-monospace text-body-secondary" style="font-size: 0.7rem;">
+            <%= day.date.strftime("%d/%m") %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Historial de partidas del jugador -->
+  <section class="custom-card overflow-hidden shadow-sm" aria-labelledby="games-history-heading">
+    <div class="p-4 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+      <div>
+        <h2 id="games-history-heading" class="h5 fw-bold text-body-emphasis mb-1">
+          Historial de partidas
+        </h2>
+        <p class="small text-body-secondary mb-0">
+          Registro completo de tus partidas iniciadas, resueltas y rendidas.
+        </p>
+      </div>
+      <span class="badge rounded-pill badge-subtle-neutral">
+        <%= @summary.games_history.size %> <%= @summary.games_history.size == 1 ? "partida" : "partidas" %>
+      </span>
+    </div>
+
+    <% if @summary.games_history.any? %>
+      <div class="table-responsive">
+        <table class="table table-hover leaderboard-table mb-0" aria-label="Historial de partidas de <%= current_player.name %>">
+          <caption class="visually-hidden">
+            Listado cronológico de partidas jugadas por <%= current_player.name %>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="ps-3 ps-md-4 py-3">Fecha</th>
+              <th scope="col" class="py-3">Dificultad</th>
+              <th scope="col" class="py-3">Tipo</th>
+              <th scope="col" class="py-3 text-center">Estado</th>
+              <th scope="col" class="py-3 text-end">Tiempo</th>
+              <th scope="col" class="py-3 text-center">Pistas usadas</th>
+              <th scope="col" class="pe-3 pe-md-4 py-3 text-end">Puntos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @summary.games_history.each do |game| %>
+              <% status_label, status_class = streak_game_status_badge(game) %>
+              <% event_time = (game.solved_at || game.gave_up_at || game.started_at)&.in_time_zone %>
+              <tr>
+                <td class="ps-3 ps-md-4 font-monospace small text-body-secondary">
+                  <%= event_time&.strftime("%d/%m/%Y %H:%M") %>
+                </td>
+
+                <td>
+                  <div class="d-inline-flex align-items-center gap-1 flex-wrap">
+                    <span class="badge rounded-pill <%= streak_difficulty_badge_class(game.cryptic&.difficulty) %>">
+                      <%= streak_difficulty_label(game.cryptic&.difficulty) %>
+                    </span>
+                    <% if game.daily? %>
+                      <span class="badge rounded-pill badge-subtle-ruby" title="Críptico del día (doble puntaje)">Del día</span>
+                    <% end %>
+                  </div>
+                </td>
+
+                <td class="<%= 'text-body-secondary fst-italic' if game.en_curso? && game.hints_used.zero? %>">
+                  <%= streak_game_kind_label(game) %>
+                </td>
+
+                <td class="text-center">
+                  <span class="badge rounded-pill <%= status_class %>"><%= status_label %></span>
+                </td>
+
+                <td class="text-end font-monospace text-body-secondary">
+                  <%= streak_game_duration_label(game) %>
+                </td>
+
+                <td class="text-center font-monospace">
+                  <%= game.hints_used %> / <%= Game::MAX_HINTS %>
+                </td>
+
+                <td class="pe-3 pe-md-4 text-end font-monospace fw-bold">
+                  <% if game.resuelta? %>
+                    <div class="d-inline-flex align-items-center gap-2">
+                      <span style="color: var(--rb-ruby);">+<%= number_with_delimiter(game.points) %></span>
+                      <% if defined?(partidas_compartir_path) %>
+                        <%= link_to partidas_compartir_path(game_id: game.id),
+                                    class: "text-success text-decoration-none",
+                                    title: "Compartir resultado por WhatsApp",
+                                    aria: { label: "Compartir resultado por WhatsApp" } do %>
+                          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                        <% end %>
+                      <% end %>
+                    </div>
+                  <% elsif game.en_curso? %>
+                    <span class="text-body-secondary">—</span>
+                  <% else %>
+                    <span class="text-body-secondary">0</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="p-5 text-center">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+             style="width: 56px; height: 56px; background-color: var(--rb-ruby-subtle); color: var(--rb-ruby);">
+          <i class="bi bi-controller fs-4" aria-hidden="true"></i>
+        </div>
+        <h3 class="h5 fw-bold text-body-emphasis mb-2">Todavía no jugaste ninguna partida</h3>
+        <p class="text-body-secondary small mb-4 mx-auto" style="max-width: 440px;">
+          Elegí una dificultad y resolvé tu primer críptico para encender tu racha diaria y empezar a sumar bonificaciones.
+        </p>
+        <%= link_to(defined?(partidas_path) ? partidas_path : root_path,
+                    class: "btn btn-ruby px-4 d-inline-flex align-items-center gap-2") do %>
+          <i class="bi bi-play-fill" aria-hidden="true"></i>
+          <span>Empezar primera partida</span>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+</div>
