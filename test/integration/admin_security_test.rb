@@ -41,6 +41,8 @@ class AdminSecurityTest < ActionDispatch::IntegrationTest
     (ADMIN_ROUTES - EDITOR_ROUTES).each do |verb, path|
       process verb, path
       assert_response :forbidden, "#{verb.upcase} #{path} dejó pasar al editor"
+      assert_includes response.body, "Tu usuario no tiene permisos",
+                      "#{verb.upcase} #{path} no mostró la página 403 propia"
     end
   end
 
@@ -74,6 +76,16 @@ class AdminSecurityTest < ActionDispatch::IntegrationTest
     assert_equal "Tu usuario está desactivado.", flash[:alert]
 
     get "/admin/users"
+    assert_redirected_to new_session_path
+  end
+   test "un usuario desactivado no puede entrar desde el formulario de login" do
+    post session_path, params: { email_address: users(:inactive).email_address, password: "password" }
+
+    follow_redirect!
+    assert_redirected_to new_session_path
+    assert_equal "Tu usuario está desactivado.", flash[:alert]
+
+    get "/admin"
     assert_redirected_to new_session_path
   end
 end
