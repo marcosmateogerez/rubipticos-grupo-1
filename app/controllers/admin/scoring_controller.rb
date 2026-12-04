@@ -4,9 +4,10 @@ class Admin::ScoringController < Admin::BaseController
   end
 
   def update
+    values = scoring_params.to_h
     @updater = ScoringUpdater.new(
-      points: scoring_params.fetch(:cryptic_type_scores, {}).to_h,
-      multipliers: scoring_params.fetch(:difficulty_multipliers, {}).to_h
+      points: values.fetch(:cryptic_type_scores, {}),
+      multipliers: values.fetch(:difficulty_multipliers, {})
     )
 
     if @updater.call

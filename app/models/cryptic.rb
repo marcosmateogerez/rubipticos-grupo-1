@@ -4,6 +4,8 @@ class Cryptic < ApplicationRecord
   scope :by_kind, ->(kind) { where(kind: kind) }
   scope :not_played_by, ->(player) { where.not(id: player.games.select(:cryptic_id)) }
 
+  has_many :games, dependent: :restrict_with_error
+
   validates :source_id, :statement, :answer, :enumeration, presence: true
   validates :source_id, uniqueness: true
   validates :active, inclusion: { in: [ true, false ] }
@@ -23,6 +25,25 @@ validate :enumeration_matches_answer
 validate :fragments_in_statement
 validate :tiene_doble_definicion
 validates_with WordplayValidator
+
+  # Activar o desactivar a mano desde el panel. deactivated_by_sync queda en false
+  # para que el sincronizador no lo reactive solo en la próxima sincronización.
+  def activate!
+    update!(active: true, deactivated_by_sync: false)
+  end
+
+  def deactivate!
+    update!(active: false, deactivated_by_sync: false)
+  end
+
+  # ransack: únicamente estos atributos se pueden usar como filtro desde la URL
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[active difficulty kind origin]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    []
+  end
 
 private
   def enumeration_matches_answer
