@@ -39,6 +39,7 @@ Rails.application.routes.draw do
     resources :sync_runs, only: [ :index, :show, :create ]
     resource :scoring, only: %i[edit update], controller: "scoring"
     resource :settings, only: %i[edit update]
+    resources :users, only: %i[index new create edit update]
     resources :players, only: [ :index ] do
       member do
         patch :block

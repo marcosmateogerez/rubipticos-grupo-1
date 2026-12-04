@@ -39,6 +39,11 @@ es:
     settings:
       update:
         success: "Configuración guardada."
+    users:
+      create:
+        success: "Usuario creado."
+      update:
+        success: "Usuario actualizado."
     cryptics:
       activate:
         success: "Críptico activado."

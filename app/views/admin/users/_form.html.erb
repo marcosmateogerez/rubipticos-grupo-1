@@ -1,0 +1,26 @@
+<%= simple_form_for [ :admin, user ] do |f| %>
+  <% if user.errors[:base].any? %>
+    <div class="alert alert-danger"><%= user.errors[:base].to_sentence %></div>
+  <% end %>
+
+  <%= f.input :email_address %>
+  <%= f.input :password, required: user.new_record?,
+              hint: user.new_record? ? "Mínimo #{User::PASSWORD_MIN_LENGTH} caracteres." : "Dejala vacía para no cambiarla." %>
+  <%= f.input :password_confirmation, required: user.new_record? %>
+
+  <% if user == Current.user %>
+    <p class="text-body-secondary small">No podés cambiar tu propio rol ni desactivarte.</p>
+  <% else %>
+    <%= f.input :role, collection: role_options, include_blank: false %>
+    <%= f.input :active %>
+  <% end %>
+
+  <p class="small text-body-secondary">
+    <span style="color: var(--rb-ruby);">*</span> Campo obligatorio
+  </p>
+
+  <div class="d-flex justify-content-between mt-4">
+    <%= link_to "Volver", admin_users_path, class: "btn btn-outline-ruby" %>
+    <%= f.button :submit, "Guardar", class: "btn-ruby px-4" %>
+  </div>
+<% end %>

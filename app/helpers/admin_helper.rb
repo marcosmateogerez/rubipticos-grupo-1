@@ -9,7 +9,8 @@ module AdminHelper
       { key: :cryptics, label: "Crípticos", icon: "bi-puzzle", path: admin_cryptics_path },
       { key: :scoring, label: "Puntajes", icon: "bi-sliders", path: edit_admin_scoring_path },
       { key: :settings, label: "Configuración", icon: "bi-gear", path: edit_admin_settings_path },
-      { key: :sync_runs, label: "Sincronización", icon: "bi-arrow-repeat", path: admin_sync_runs_path }
+      { key: :sync_runs, label: "Sincronización", icon: "bi-arrow-repeat", path: admin_sync_runs_path },
+      { key: :users, label: "Usuarios", icon: "bi-people", path: admin_users_path }
     ]
   end
 
@@ -20,5 +21,10 @@ module AdminHelper
 
   def role_name(user)
     ROLE_NAMES.fetch(user.role, user.role)
+  end
+
+  # Opciones para el select de rol: [["Administrador", "admin"], ...]
+  def role_options
+    ROLE_NAMES.map { |value, label| [ label, value ] }
   end
 end

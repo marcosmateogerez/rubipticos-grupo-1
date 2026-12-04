@@ -1,0 +1,51 @@
+<% content_for :title, "Usuarios - Administración" %>
+
+<div class="container py-4 py-lg-5">
+  <div class="custom-card p-4 p-md-5 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <h1 class="display-6 fw-bold mb-1">Usuarios del panel</h1>
+      <p class="text-body-secondary mb-0">Administradores y editores de puntajes.</p>
+    </div>
+    <%= link_to new_admin_user_path, class: "btn btn-ruby d-inline-flex align-items-center gap-2" do %>
+      <i class="bi bi-person-plus"></i> Nuevo usuario
+    <% end %>
+  </div>
+
+  <div class="custom-card p-0 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td>
+                <%= user.email_address %>
+                <% if user == Current.user %>
+                  <span class="badge text-bg-light ms-1">vos</span>
+                <% end %>
+              </td>
+              <td><%= role_name(user) %></td>
+              <td>
+                <% if user.active? %>
+                  <span class="badge text-bg-success">Activo</span>
+                <% else %>
+                  <span class="badge text-bg-secondary">Inactivo</span>
+                <% end %>
+              </td>
+              <td class="text-end">
+                <%= link_to "Editar", edit_admin_user_path(user), class: "btn btn-sm btn-outline-ruby" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
