@@ -39,7 +39,15 @@ es:
     settings:
       update:
         success: "Configuración guardada."
+    cryptics:
+      activate:
+        success: "Críptico activado."
+      deactivate:
+        success: "Críptico desactivado."
 
+  origins:
+    catedra: "Cátedra"
+    propio: "Propio"
   cryptic_kinds:
     anagrama: "Anagrama"
     oculta: "Oculta"
@@ -59,3 +67,11 @@ es:
     facil: "Fácil"
     medio: "Medio"
     avanzado: "Avanzado"
+
+  views:
+    pagination:
+      first: "« Primera"
+      last: "Última »"
+      previous: "‹ Anterior"
+      next: "Siguiente ›"
+      truncate: "…"

@@ -6,6 +6,7 @@ module AdminHelper
     [
       { key: :players, label: "Jugadores", icon: "bi-people", path: admin_players_path },
       { key: :statistics, label: "Estadísticas", icon: "bi-graph-up-arrow", path: admin_statistics_path },
+      { key: :cryptics, label: "Crípticos", icon: "bi-puzzle", path: admin_cryptics_path },
       { key: :scoring, label: "Puntajes", icon: "bi-sliders", path: edit_admin_scoring_path },
       { key: :settings, label: "Configuración", icon: "bi-gear", path: edit_admin_settings_path },
       { key: :sync_runs, label: "Sincronización", icon: "bi-arrow-repeat", path: admin_sync_runs_path }
