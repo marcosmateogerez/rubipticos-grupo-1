@@ -18,18 +18,20 @@ class ScoreCalculator
   end
   private
 
+  # Puntos de cada tipo de críptico, configurados en el panel (Puntajes)
   def self.puntos_por_tipo(tipo)
-    100
+    CrypticTypeScore.points_for(tipo)
   end
 
-  def self.calcular_base(dificultad, tipo)
-    case dificultad
-    when "facil" then 1 * puntos_por_tipo(tipo)
-    when "medio" then 2 * puntos_por_tipo(tipo)
-    when "avanzado" then 3 * puntos_por_tipo(tipo)
-    else 100
-    end
+  def self.multiplicador(dificultad)
+    DifficultyMultiplier.value_for(dificultad)
   end
+
+  # Base = puntos del tipo × multiplicador de la dificultad
+  def self.calcular_base(dificultad, tipo)
+    puntos_por_tipo(tipo) * multiplicador(dificultad)
+  end
+
   def self.calcular_factor_tiempo(dificultad, tiempo)
     referencia = case dificultad
     when "facil" then 60.0
