@@ -14,6 +14,13 @@ class AdminSecurityTest < ActionDispatch::IntegrationTest
     [ :patch, "/admin/scoring" ],
     [ :get,   "/admin/settings/edit" ],
     [ :patch, "/admin/settings" ],
+    [ :get,   "/admin/cryptics" ],
+    [ :patch, "/admin/cryptics/1/activate" ],
+    [ :patch, "/admin/cryptics/1/deactivate" ],
+    [ :get,   "/admin/players" ],
+    [ :patch, "/admin/players/1/block" ],
+    [ :patch, "/admin/players/1/unblock" ],
+    [ :post,  "/admin/players/reset_leaderboard" ],
     [ :get,   "/admin/users" ],
     [ :get,   "/admin/users/new" ],
     [ :post,  "/admin/users" ],
@@ -59,8 +66,8 @@ class AdminSecurityTest < ActionDispatch::IntegrationTest
   test "el admin entra a todas las pantallas del panel" do
     sign_in_as users(:admin)
 
-    [ "/admin", "/admin/statistics", "/admin/sync_runs", "/admin/scoring/edit",
-      "/admin/settings/edit", "/admin/users", "/admin/users/new" ].each do |path|
+    [ "/admin", "/admin/statistics", "/admin/cryptics", "/admin/sync_runs", "/admin/scoring/edit",
+      "/admin/settings/edit", "/admin/users", "/admin/users/new", "/admin/players" ].each do |path|
       get path
       assert_response :success, "GET #{path} no dejó pasar al admin"
     end
