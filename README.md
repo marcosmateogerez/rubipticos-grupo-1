@@ -84,6 +84,12 @@ Se crean con `bin/rails db:setup` (o `bin/rails db:seed`).
 | Administrador | `admin@rubipticos.test` | `admin1234` |
 | Editor de puntajes | `editor@rubipticos.test` | `editor1234` |
 
+Para crear un administrador real (por ejemplo, el primero en producción):
+
+  bin/rails admin:create EMAIL=admin@ejemplo.com PASSWORD=una-clave-segura
+
+Si falta algún dato o el email ya existe, la tarea no crea nada y muestra el error.
+
 ## Gemas utilizadas
 
 Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
@@ -93,3 +99,5 @@ Además de las que trae Rails 8 por defecto, sumamos gemas vistas en la Clase 4.
 | `cancancan` | Permisos por rol en el backend (admin / editor de puntajes) | `app/models/ability.rb`, `Admin::BaseController` |
 | `rails-i18n` | Traducciones de Rails al español: mensajes de validación, fechas y tiempos | `config/application.rb`, `config/locales/es.yml` |
 | `simple_form` | Formularios del panel con estilo Bootstrap y errores de validación automáticos | Vistas de `app/views/admin/` |
+| `ransack` | Filtros del listado de crípticos del panel (tipo, dificultad, estado, origen) | `Admin::CrypticsController`, `Cryptic.ransackable_attributes` |
+| `kaminari` | Paginación del listado de crípticos del panel | `Admin::CrypticsController`, `app/views/kaminari/` |
