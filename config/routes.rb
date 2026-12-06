@@ -76,4 +76,7 @@ Rails.application.routes.draw do
 
   # Procesar el teléfono ingresado y abrir WhatsApp con el mensaje
   post "/partidas/compartir", controller: "games", action: "enviar_whatsapp"
+
+  # Pedir la siguiente pista (se registra en el servidor)
+  post "/partidas/pista", controller: "games", action: "pista", as: :partidas_pista
 end

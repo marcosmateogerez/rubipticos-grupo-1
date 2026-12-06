@@ -30,9 +30,9 @@ class GamesController < ApplicationController
     @cryptic = @game.cryptic
     @difficulty = @cryptic.difficulty
     @tiempo_inicio = @game.started_at.to_i
-    @pistas_usadas = params[:pistas_usadas].to_i.clamp(0, Game::MAX_HINTS)
+    @pistas_usadas = @game.hints_used
     respuesta_usuario = params[:answer]
-    if normalizar(respuesta_usuario) == normalizar(@cryptic.answer)
+    if TextNormalizer.normalize(respuesta_usuario) == TextNormalizer.normalize(@cryptic.answer)
       ahora = Time.current
       @tiempo_transcurrido = (ahora - @game.started_at).to_i
       ActiveRecord::Base.transaction do
@@ -57,7 +57,6 @@ class GamesController < ApplicationController
       render "games/exito"
     else
       @game.attempts_count += 1
-      @game.hints_used = @pistas_usadas
       @intentos_restantes = @game.intentos_restantes
       if @intentos_restantes <= 0
         @game.gave_up_at = Time.current
@@ -81,6 +80,15 @@ class GamesController < ApplicationController
     @game.update!(gave_up_at: Time.current, points: 0) if @game.en_curso?
     @mensaje = "Te has rendido"
     render "games/fracaso"
+  end
+
+  def pista
+    @game = current_player.games.find(params[:game_id])
+    if @game.en_curso? && @game.hints_used < Game::MAX_HINTS
+      @game.update!(hints_used: @game.hints_used + 1)
+    end
+    cargar_datos_partida
+    render "games/show"
   end
 
   def compartir
@@ -120,9 +128,6 @@ class GamesController < ApplicationController
     @intentos_restantes = @game.intentos_restantes
     @tiempo_inicio = @game.started_at.to_i
     @pistas_usadas = @game.hints_used
-  end
-  def normalizar(texto)
-    texto.to_s.strip.downcase.tr("áéíóú", "aeiou")
   end
   def require_player
     return if current_player.present?

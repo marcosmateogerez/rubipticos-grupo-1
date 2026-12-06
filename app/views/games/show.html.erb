@@ -29,9 +29,11 @@
       <div class="d-flex align-items-center gap-2">
         <span class="text-uppercase small fw-bold text-body-secondary">Críptico</span>
         <!-- Pista 1: Tipo -->
-        <span id="pista-tipo" style="display: none;" class="badge badge-subtle-ruby">
-          Tipo: <%= @cryptic.kind.upcase %>
-        </span>
+        <% if @pistas_usadas >= 1 %>
+          <span id="pista-tipo" class="badge badge-subtle-ruby">
+            Tipo: <%= @cryptic.kind.upcase %>
+          </span>
+        <% end %>
       </div>
       <span class="font-monospace fw-bold text-body-secondary">
         <%= @cryptic.enumeration %>
@@ -43,23 +45,30 @@
     </p>
 
 
-    <!-- Referencias de colores de las pistas -->
-    <div id="referencias-pistas" style="display: none; margin-top: 12px;" class="pt-2 border-top d-flex align-items-center gap-2 flex-wrap">
-      <small class="text-body-secondary me-1">Referencias:</small>
-      <span id="ref-definicion" style="display: none; background-color: #facc15; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
-        Definición
-      </span>
-      <span id="ref-indicador" style="display: none; background-color: #38bdf8; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
-        Indicador
-      </span>
-      <span id="ref-material" style="display: none; background-color: #86efac; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
-        Material
-      </span>
-    </div>
-    <!-- Pista 4: Ayuda -->
-    <p id="pista-ayuda" style="display: none; margin-top: 15px; margin-bottom: 0;" class="small text-body-secondary pt-3 border-top">
-      <strong>💡 Ayuda:</strong> <%= @cryptic.help %>
-    </p>
+    <% if @pistas_usadas >= 2 %>
+      <!-- Referencias de colores de las pistas -->
+      <div id="referencias-pistas" style="margin-top: 12px;" class="pt-2 border-top d-flex align-items-center gap-2 flex-wrap">
+        <small class="text-body-secondary me-1">Referencias:</small>
+        <span id="ref-definicion" style="background-color: #facc15; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
+          Definición
+        </span>
+        <% if @pistas_usadas >= 3 %>
+          <span id="ref-indicador" style="background-color: #38bdf8; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
+            Indicador
+          </span>
+          <span id="ref-material" style="background-color: #86efac; color: #000000; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.775rem;">
+            Material
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if @pistas_usadas >= 4 %>
+      <!-- Pista 4: Ayuda -->
+      <p id="pista-ayuda" style="margin-top: 15px; margin-bottom: 0;" class="small text-body-secondary pt-3 border-top">
+        <strong>💡 Ayuda:</strong> <%= @cryptic.help %>
+      </p>
+    <% end %>
   </div>
   <!-- Formulario para arriesgar respuesta -->
   <div class="custom-card p-4 shadow-sm mb-4">
@@ -73,7 +82,7 @@
     <% end %>
     <%= form_with url: partidas_intento_path, method: :post, data: { turbo: false } do |f| %>
       <%= f.hidden_field :game_id, value: @game.id %>
-      <%= f.hidden_field :pistas_usadas, value: (@pistas_usadas || 0), id: "pistas_input" %>      <label for="respuesta" class="form-label fw-semibold small mb-2">Tu respuesta:</label>
+      <label for="respuesta" class="form-label fw-semibold small mb-2">Tu respuesta:</label>
       
       <div class="d-flex gap-2 flex-wrap flex-sm-nowrap">
         <input type="text" id="respuesta" name="answer" placeholder="Escribí tu palabra..." class="form-control form-control-lg" oninput="controlarBotonIntento(this)" autocomplete="off">
@@ -89,21 +98,37 @@
       </div>
     <% end %>
   </div>
+  <%
+    textos_boton = [
+      "Solicitar primera pista",
+      "Solicitar segunda pista",
+      "Solicitar tercera pista",
+      "Solicitar cuarta pista"
+    ]
+    restantes = Game::MAX_HINTS - @pistas_usadas
+  %>
   <!-- Sección de Pistas -->
   <div class="custom-card p-3 shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div>
-      <h3 class="fs-6 fw-bold mb-0">Pistas escalonadas</h3>
-      <small id="texto-restantes" class="text-body-secondary">Pistas restantes: 4</small>
+      <small id="texto-restantes" class="text-body-secondary">Pistas restantes: <%= restantes %></small>
     </div>
-    <button type="button" id="boton-pista" onclick="pedirSiguientePista()" class="btn btn-outline-secondary btn-sm px-3">
-      Solicitar primera pista
-    </button>
+    <% if restantes > 0 %>
+      <%= form_with url: partidas_pista_path, method: :post, data: { turbo: false }, class: "d-inline" do |f| %>
+        <%= f.hidden_field :game_id, value: @game.id %>
+        <button type="submit" id="boton-pista" onclick="detenerCronometro()" class="btn btn-outline-secondary btn-sm px-3">
+          <%= textos_boton[@pistas_usadas] %>
+        </button>
+      <% end %>
+    <% else %>
+      <button type="button" id="boton-pista" disabled class="btn btn-outline-secondary btn-sm px-3">
+        No quedan más pistas
+      </button>
+    <% end %>
   </div>
 </div>
-<!-- Lógica interactiva en JavaScript (Exactamente la misma) -->
 <script>
-  // Arranca con las pistas que ya tenía (0 al inicio, o 1, 2... si venimos de un intento fallido)
-  let pistasUsadas = <%= @pistas_usadas || 0 %>;
+  const pistasUsadas = <%= @pistas_usadas || 0 %>;
+
   // --- CRONÓMETRO ---
   const tiempoInicio = <%= @tiempo_inicio || "Math.floor(Date.now() / 1000)" %>;
   function actualizarReloj() {
@@ -116,18 +141,13 @@
   function detenerCronometro() {
     clearInterval(reloj);
   }
-  // --- PISTAS ---
-  const definiciones = <%= (@cryptic.definitions || []).to_json.html_safe %>;
-  const indicadores  = <%= (@cryptic.indicators || []).to_json.html_safe %>;
-  const material     = <%= (@cryptic.material || []).to_json.html_safe %>;
-  const textosDelBoton = [
-    "Solicitar primera pista",
-    "Solicitar segunda pista",
-    "Solicitar tercera pista",
-    "Solicitar cuarta pista"
-  ];
-  // Función que dibuja las pistas que corresponden según el número en pistasUsadas
+
+  // --- RESALTADO DE PISTAS (solo recibe las ya desbloqueadas en el servidor) ---
   const enunciadoOriginal = <%= @cryptic.statement.to_json.html_safe %>;
+  const definiciones = <%= (@pistas_usadas >= 2 ? (@cryptic.definitions || []) : []).to_json.html_safe %>;
+  const indicadores  = <%= (@pistas_usadas >= 3 ? (@cryptic.indicators || []) : []).to_json.html_safe %>;
+  const material     = <%= (@pistas_usadas >= 3 ? (@cryptic.material || []) : []).to_json.html_safe %>;
+
   function resaltarFragmentos(texto, fragmentos, color) {
     fragmentos.forEach(function(frag) {
       if (!frag) return;
@@ -141,51 +161,16 @@
     });
     return texto;
   }
-  // Función que dibuja las pistas que corresponden según el número en pistasUsadas
-  function aplicarPistasVisuales() {
-    let texto = enunciadoOriginal;
-    // Pista 1: Tipo
-    if (pistasUsadas >= 1) {
-      document.getElementById("pista-tipo").style.display = "inline-block";
-    }
-    // Pista 2: Definición
-    if (pistasUsadas >= 2) {
-      document.getElementById("referencias-pistas").style.display = "flex";
-      document.getElementById("ref-definicion").style.display = "inline-block";
-      texto = resaltarFragmentos(texto, definiciones, "#facc15");
-    }
-    // Pista 3: Indicadores y Material
+
+  if (pistasUsadas >= 2) {
+    let texto = resaltarFragmentos(enunciadoOriginal, definiciones, "#facc15");
     if (pistasUsadas >= 3) {
-      document.getElementById("ref-indicador").style.display = "inline-block";
-      document.getElementById("ref-material").style.display = "inline-block";
       texto = resaltarFragmentos(texto, indicadores, "#38bdf8");
       texto = resaltarFragmentos(texto, material, "#86efac");
     }
     document.getElementById("texto-enunciado").innerHTML = texto;
-    // Pista 4: Ayuda
-    if (pistasUsadas >= 4) {
-      document.getElementById("pista-ayuda").style.display = "block";
-    }
-    // Actualizar contador y botón
-    let restantes = 4 - pistasUsadas;
-    document.getElementById("texto-restantes").innerText = "Pistas restantes: " + restantes;
-    if (pistasUsadas < 4) {
-      document.getElementById("boton-pista").innerText = textosDelBoton[pistasUsadas];
-    } else {
-      document.getElementById("boton-pista").innerText = "No quedan más pistas";
-      document.getElementById("boton-pista").disabled = true;
-    }
   }
-  // ¡CLAVE! Si ya veníamos con pistas pedidas, las mostramos apenas carga la pantalla
-  if (pistasUsadas > 0) {
-    aplicarPistasVisuales();
-  }
-  // Al hacer clic en el botón de pista
-  function pedirSiguientePista() {
-    pistasUsadas++;
-    document.getElementById("pistas_input").value = pistasUsadas;
-    aplicarPistasVisuales();
-  }
+
   // --- CONTROL DEL BOTÓN DE INTENTO ---
   function controlarBotonIntento(input) {
     const boton = document.getElementById("boton-intento");
