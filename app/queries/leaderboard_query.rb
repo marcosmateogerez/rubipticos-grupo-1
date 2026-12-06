@@ -17,8 +17,7 @@ class LeaderboardQuery
 
   TOP_LIMIT = 20
 
-  # Umbrales por defecto (1, 2, 4 y 10+ días).
-  # Pueden sobreescribirse pasando `badge_tiers:` o delegando en `StreakCalculator.badge_for`.
+  # Umbrales por defecto (1, 2, 4 y 10+ días). Pueden sobreescribirse pasando `badge_tiers:`.
   DEFAULT_BADGE_TIERS = [
     { key: "rubi",   name: "Rubí",   min_days: 10, multiplier: 1.50, icon: "bi-gem" },
     { key: "oro",    name: "Oro",    min_days: 4,  multiplier: 1.20, icon: "bi-trophy-fill" },
@@ -58,10 +57,6 @@ class LeaderboardQuery
   def self.badge_for(streak_days, tiers: nil)
     days = streak_days.to_i
     return nil if days < 1
-
-    if tiers.nil? && defined?(StreakCalculator) && StreakCalculator.respond_to?(:badge_for)
-      return StreakCalculator.badge_for(days)
-    end
 
     ordered_tiers = Array(tiers.presence || DEFAULT_BADGE_TIERS).sort_by { |tier| -tier[:min_days].to_i }
     ordered_tiers.find { |tier| days >= tier[:min_days].to_i }
@@ -153,14 +148,18 @@ class LeaderboardQuery
       rows = fetch_aggregated_rows
       return [] if rows.empty?
 
-      streaks_by_player = fetch_streaks_for(rows.map { |row| row.player_id.to_i })
+      streaks_by_player = StreakCalculator.calcular_para_jugadores(
+        rows.map { |row| row.player_id.to_i },
+        since: leaderboard_reset_at,
+        reference_date: @reference_time.to_date
+      )
 
       unranked = rows.map do |row|
         pid = row.player_id.to_i
         solved = row.solved_count.to_i
         no_hints = row.no_hints_count.to_i
         avg_secs = row.avg_seconds.to_f
-        streak_data = streaks_by_player.fetch(pid, { current: 0, best: 0 })
+        streak_data = streaks_by_player.fetch(pid, { actual: 0, mejor: 0 })
 
         {
           player_id: pid,
@@ -171,9 +170,9 @@ class LeaderboardQuery
           formatted_avg_time: self.class.format_duration(avg_secs),
           no_hints_count: no_hints,
           no_hints_percentage: solved.positive? ? ((no_hints.to_f / solved) * 100.0).round(1) : 0.0,
-          current_streak: streak_data[:current],
-          best_streak: streak_data[:best],
-          highest_badge: self.class.badge_for(streak_data[:best], tiers: @badge_tiers),
+          current_streak: streak_data[:actual],
+          best_streak: streak_data[:mejor],
+          highest_badge: self.class.badge_for(streak_data[:mejor], tiers: @badge_tiers),
           current_player: pid == @current_player_id
         }
       end
@@ -226,61 +225,5 @@ class LeaderboardQuery
           ]
         end
       end
-    end
-
-    def fetch_streaks_for(player_ids)
-      return {} if player_ids.empty?
-
-      if leaderboard_reset_at.nil? && defined?(StreakCalculator) && StreakCalculator.respond_to?(:stats_for_players)
-        return StreakCalculator.stats_for_players(player_ids, reference_date: @reference_time.to_date)
-      end
-
-      scope = Game.resueltas.where(player_id: player_ids)
-      scope = scope.where("solved_at >= ?", leaderboard_reset_at) if leaderboard_reset_at.present?
-
-      dates_by_player = Hash.new { |hash, key| hash[key] = [] }
-      scope.pluck(:player_id, :solved_at).each do |player_id, solved_at|
-        dates_by_player[player_id.to_i] << solved_at.in_time_zone.to_date
-      end
-
-      today = @reference_time.to_date
-      dates_by_player.transform_values do |dates|
-        calculate_streaks_from_dates(dates, today)
-      end
-    end
-
-    def calculate_streaks_from_dates(dates, today)
-      valid_dates = dates.select { |date| date <= today }.uniq.sort
-      return { current: 0, best: 0 } if valid_dates.empty?
-
-      best = 1
-      running = 1
-      valid_dates.each_cons(2) do |prev_date, next_date|
-        if next_date == prev_date + 1
-          running += 1
-          best = running if running > best
-        else
-          running = 1
-        end
-      end
-
-      current =
-        if valid_dates.last >= today - 1
-          count_backward_streak(valid_dates)
-        else
-          0
-        end
-
-      { current: current, best: best }
-    end
-
-    def count_backward_streak(sorted_dates)
-      streak = 1
-      index = sorted_dates.length - 1
-      while index.positive? && sorted_dates[index] - 1 == sorted_dates[index - 1]
-        streak += 1
-        index -= 1
-      end
-      streak
     end
 end

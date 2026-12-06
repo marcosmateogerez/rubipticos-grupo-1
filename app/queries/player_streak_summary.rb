@@ -67,10 +67,9 @@ class PlayerStreakSummary
       @total_points = solved_games.sum(&:points)
 
       solved_by_date = solved_games.group_by { |game| game.solved_at.in_time_zone(@zone).to_date }
-      last_solved_date = solved_by_date.keys.max
 
       @solved_today = solved_by_date.key?(today)
-      @current_streak, @best_streak = resolve_streaks(last_solved_date, today)
+      @current_streak, @best_streak = resolve_streaks(today)
       @recent_days = build_recent_days(solved_by_date, today)
     end
 
@@ -85,15 +84,11 @@ class PlayerStreakSummary
       %w[players games cryptics].all? { |table| conn.table_exists?(table) }
     end
 
-    def resolve_streaks(last_solved_date, today)
-      return [ 0, 0 ] if @player.nil? || last_solved_date.nil?
+    def resolve_streaks(today)
+      return [ 0, 0 ] if @player.nil? || !data_available?
 
-      streak_data = StreakCalculator.calcular(@player)
-      best = streak_data[:mejor].to_i
-      # Si pasó al menos un día completo sin resolver crípticos (no jugó ni ayer ni hoy), la racha activa cae a 0.
-      current = last_solved_date >= today - 1 ? streak_data[:actual].to_i : 0
-
-      [ current, best ]
+      streak_data = StreakCalculator.calcular(@player, reference_date: today)
+      [ streak_data[:actual], streak_data[:mejor] ]
     end
 
     def build_recent_days(solved_by_date, today)
