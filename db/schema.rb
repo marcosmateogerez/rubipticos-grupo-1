@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_204143) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_225849) do
   create_table "blocked_names", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -77,7 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_204143) do
   create_table "games", force: :cascade do |t|
     t.integer "player_id", null: false
     t.integer "cryptic_id", null: false
-    t.datetime "started_at", null: false
+    t.datetime "started_at"
     t.datetime "solved_at"
     t.datetime "gave_up_at"
     t.integer "attempts_count", default: 0, null: false
