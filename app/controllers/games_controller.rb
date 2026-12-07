@@ -31,57 +31,30 @@ class GamesController < ApplicationController
     render "games/show"
   end
 
-  def validar_intento
+    def validar_intento
     @game = current_player.games.find(params[:game_id])
     unless @game.en_curso? && @game.started?
       redirect_to partidas_path, alert: "Esa partida ya finalizó."
       return
     end
-    @cryptic = @game.cryptic
-    @difficulty = @cryptic.difficulty
-    @tiempo_inicio = @game.started_at.to_i
-    @pistas_usadas = @game.hints_used
-    respuesta_usuario = params[:answer]
-    if TextNormalizer.normalize(respuesta_usuario) == TextNormalizer.normalize(@cryptic.answer)
-      ahora = Time.current
-      @tiempo_transcurrido = (ahora - @game.started_at).to_i
-      ActiveRecord::Base.transaction do
-        @game.update!(
-          solved_at: ahora,
-          attempts_count: @game.attempts_count + 1,
-          hints_used: @pistas_usadas
-        )
-        racha_data = StreakCalculator.calcular(current_player)
-        @racha = racha_data[:actual]
-        @mejor_racha = racha_data[:mejor]
-        @puntaje = ScoreCalculator.calcular(
-          @cryptic,
-          @difficulty,
-          @tiempo_transcurrido,
-          @pistas_usadas,
-          @racha,
-          daily: @game.daily?
-        )
-        @game.update!(points: @puntaje)
-      end
-      render "games/exito"
-    else
-      @game.attempts_count += 1
-      @intentos_restantes = @game.intentos_restantes
-      if @intentos_restantes <= 0
-        @game.gave_up_at = Time.current
-        @game.save!
-        @mensaje = "Lo siento perdiste, no te quedan más intentos"
-        render "games/fracaso"
-      else
-        @game.save!
-        @error_mensaje = "Respuesta incorrecta. ¡Probá de nuevo!"
-        render "games/show"
-      end
-    end
-  end
 
-  def calcular_puntaje
+    result = AnswerChecker.call(@game, params[:answer])
+    cargar_datos_partida
+
+    case result.status
+    when :solved
+      @tiempo_transcurrido = result.elapsed_seconds
+      @racha = result.streak
+      @mejor_racha = result.best_streak
+      @puntaje = result.points
+      render "games/exito"
+    when :out_of_attempts
+      @mensaje = "Lo siento perdiste, no te quedan más intentos"
+      render "games/fracaso"
+    else
+      @error_mensaje = "Respuesta incorrecta. ¡Probá de nuevo!"
+      render "games/show"
+    end
   end
 
   def rendirse
