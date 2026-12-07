@@ -1,9 +1,5 @@
 # frozen_string_literal: true
 
-# Servicio que calcula la racha (streak) de partidas resueltas por un jugador.
-# Centraliza tanto el cálculo individual como el cálculo en lote para rankings
-# y administración, aplicando la zona horaria local de Argentina y reiniciando
-# la racha actual a 0 cuando transcurre al menos un día calendario sin jugar.
 class StreakCalculator
   ARGENTINA_TIME_ZONE = "America/Argentina/Buenos_Aires"
 
