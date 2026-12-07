@@ -1,5 +1,5 @@
 class GameStatistics
-  ALLOWED_DAYS = [7, 15, 30, 90].freeze
+  ALLOWED_DAYS = [ 7, 15, 30, 90 ].freeze
 
   KIND_LABELS = {
     "anagrama"         => "Anagrama",

@@ -79,4 +79,7 @@ Rails.application.routes.draw do
 
   # Pedir la siguiente pista (se registra en el servidor)
   post "/partidas/pista", controller: "games", action: "pista", as: :partidas_pista
+
+  # Tocar "Jugar": recién ahí arranca el cronómetro
+  post "/partidas/jugar", controller: "games", action: "play", as: :partidas_jugar
 end

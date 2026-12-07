@@ -16,4 +16,3 @@ class StreaksController < ApplicationController
                   alert: "Elegí un nombre de jugador para ver tu racha e historial."
     end
 end
-

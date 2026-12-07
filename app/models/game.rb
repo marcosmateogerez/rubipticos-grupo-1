@@ -9,7 +9,6 @@ class Game < ApplicationRecord
   scope :resueltas, -> { where.not(solved_at: nil) }
   scope :rendidas, -> { where.not(gave_up_at: nil) }
   # 3. Validaciones
-  validates :started_at, presence: true
   validates :cryptic_id, uniqueness: { scope: :player_id, message: "ya fue jugado por este jugador" }
   validates :attempts_count, numericality: { only_integer: true, in: 0..MAX_ATTEMPTS }
   validates :hints_used, numericality: { only_integer: true, in: 0..MAX_HINTS }
@@ -19,6 +18,11 @@ class Game < ApplicationRecord
   def en_curso?
     solved_at.nil? && gave_up_at.nil?
   end
+
+  def started?
+    started_at.present?
+  end
+
   def resuelta?
     solved_at.present?
   end

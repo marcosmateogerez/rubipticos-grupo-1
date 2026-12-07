@@ -1,0 +1,23 @@
+<div class="container py-5" style="max-width: 600px;">
+  <div class="custom-card p-4 p-md-5 shadow-sm">
+    <%= turbo_frame_tag "nueva_partida" do %>
+      <div class="text-center border-top pt-4 mt-4">
+        <h2 class="h4 fw-bold mb-2 text-body-emphasis">
+          <%= @game.started? ? "Tenés una partida en curso" : "Tu críptico está listo" %>
+        </h2>
+        <p class="text-body-secondary mb-4">
+          Dificultad: <strong><%= t("difficulties.#{@game.cryptic.difficulty}") %></strong>.
+          <%= @game.started? ? "El reloj sigue corriendo desde que la empezaste." : "El cronómetro arranca cuando toques Jugar." %>
+        </p>
+        <% if @game.daily? %>
+          <p class="mb-3"><span class="badge badge-subtle-ruby">⭐ Críptico del día (×2)</span></p>
+        <% end %>
+
+        <%= form_with url: partidas_jugar_path, method: :post, data: { turbo: false } do |f| %>
+          <%= f.hidden_field :game_id, value: @game.id %>
+          <%= f.submit(@game.started? ? "Continuar partida" : "Jugar", class: "btn btn-ruby btn-lg px-5") %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -15,8 +15,7 @@ class GameStarter
     return nil if cryptic.nil?
     # 4. Creamos y devolvemos la nueva partida
     player.games.create!(
-      cryptic: cryptic,
-      started_at: Time.current
+      cryptic: cryptic
     )
   end
     def self.criptico_del_dia
@@ -39,7 +38,6 @@ class GameStarter
     # 3. Creamos la partida marcada como diaria (daily: true)
     player.games.create!(
       cryptic: cryptic,
-      started_at: Time.current,
       daily: true
     )
   end
