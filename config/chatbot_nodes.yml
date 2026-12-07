@@ -53,12 +53,12 @@ ejemplo_paso_a_paso:
   mensaje:
     - "Analicemos este ejemplo original:"
   ejemplo:
-    enunciado: "Roca revuelta da una hermosa flor (4)"
-    respuesta: "ROSA"
+    enunciado: "Arco roto da una piedra (4)"
+    respuesta: "ROCA"
     explicacion:
-      definicion: "«hermosa flor» (al final) = ROSA"
-      indicador: "«revuelta» (indica un anagrama)"
-      material: "«Roca» (4 letras: R-O-C-A... reordenadas dan ROSA... ¡esperá!, si cambiamos la C por S sería sustitución. Usemos un anagrama perfecto: SACO -> COSA)."
+      definicion: "«una piedra» (al final) = ROCA"
+      indicador: "«roto» (indica un anagrama: hay que reordenar letras)"
+      material: "«Arco»: sus letras A-R-C-O reordenadas forman R-O-C-A. Es una piedra y tiene 4 letras: las dos lecturas coinciden."
   opciones:
     - texto: "Ver los 12 tipos de crípticos"
       siguiente: "tipos_menu"
@@ -105,9 +105,9 @@ tipo_anagrama:
     - "Consiste en **reordenar todas las letras** del material para formar la palabra buscada."
     - "Indicadores típicos: *loco, revuelto, desordenado, mezclado, roto, confuso*."
   ejemplo:
-    enunciado: "Saco revuelto es una cosa (4)"
-    respuesta: "COSA"
-    mecanismo: "Anagrama de S-A-C-O da C-O-S-A («objeto o elemento»)."
+    enunciado: "Tapa mezclada da la pierna de un animal (4)"
+    respuesta: "PATA"
+    mecanismo: "«mezclada» indica anagrama: las letras de TAPA reordenadas dan PATA."
   opciones:
     - texto: "Siguiente: Oculta"
       siguiente: "tipo_oculta"
@@ -123,9 +123,9 @@ tipo_oculta:
     - "La respuesta se encuentra **escrita de corrido** dentro de dos o más palabras consecutivas del enunciado."
     - "Indicadores típicos: *esconde, oculta, guarda, encierra, en parte de*."
   ejemplo:
-    enunciado: "Ese tren guarda un medio de transporte (4)"
-    respuesta: "TREN"
-    mecanismo: "En «ese tren» está la palabra de corrido, o en «plaTA GOrda» esconde un felino: T-A-G-O."
+    enunciado: "Una casa positiva esconde un anfibio (4)"
+    respuesta: "SAPO"
+    mecanismo: "Leyendo de corrido «ca**SA PO**sitiva» aparece SAPO."
   opciones:
     - texto: "Siguiente: Charada"
       siguiente: "tipo_charada"
@@ -141,9 +141,9 @@ tipo_charada:
     - "Se pegan dos o más palabras o fragmentos, uno inmediatamente detrás del otro, como piezas de rompecabezas."
     - "Indicadores típicos: *con, y, junto a, sobre, seguido de* (a veces ninguno)."
   ejemplo:
-    enunciado: "Par junto a aguja da una fruta dulce (4)"
-    respuesta: "PERA"
-    mecanismo: "PE (de par o pie) + RA, o bien AUTO + PISTA = AUTOPISTA."
+    enunciado: "Sol y dado dan un militar (7)"
+    respuesta: "SOLDADO"
+    mecanismo: "Se pegan las piezas una detrás de otra: SOL + DADO = SOLDADO."
   opciones:
     - texto: "Siguiente: Contenedor"
       siguiente: "tipo_contenedor"
@@ -159,9 +159,9 @@ tipo_contenedor:
     - "Una palabra o grupo de letras se introduce **dentro** de otra palabra para formar la respuesta."
     - "Indicadores típicos: *dentro de, metido en, rodea, abraza, traga, cobija*."
   ejemplo:
-    enunciado: "Pino abraza al sol: un sendero (5)"
-    respuesta: "PASOS"
-    mecanismo: "Una palabra entra en el corazón de otra."
+    enunciado: "Sur metido en la cota da la orilla del mar (5)"
+    respuesta: "COSTA"
+    mecanismo: "Sur vale S. Se mete la S dentro de COTA (altura): CO + S + TA = COSTA."
   opciones:
     - texto: "Siguiente: Inversión"
       siguiente: "tipo_inversion"
@@ -177,9 +177,9 @@ tipo_inversion:
     - "Las letras del material deben leerse **en sentido contrario** (de derecha a izquierda)."
     - "Indicadores típicos: *al revés, de vuelta, que vuelve, para atrás, en retorno*."
   ejemplo:
-    enunciado: "Aroma de vuelta para un color (4)"
-    respuesta: "MORA"
-    mecanismo: "«Aroma» leído al revés da AMORA... o «LOBO» al revés es «OBOL»."
+    enunciado: "Odio de vuelta: el sentido de la audición (4)"
+    respuesta: "OÍDO"
+    mecanismo: "«de vuelta» indica leer al revés: O-D-I-O leído de atrás para adelante es O-I-D-O."
   opciones:
     - texto: "Siguiente: Supresión"
       siguiente: "tipo_supresion"
@@ -195,9 +195,9 @@ tipo_supresion:
     - "Se quita una letra o fragmento del inicio, del medio o del final del material."
     - "Indicadores típicos: *sin cabeza (pierde la 1ª), sin cola (pierde la última), sin corazón (pierde el centro)*."
   ejemplo:
-    enunciado: "Plata sin cabeza da una extensión amplia (4)"
-    respuesta: "LATA"
-    mecanismo: "PLATA quitándole la primera letra (P) queda LATA."
+    enunciado: "Brisa sin cabeza: carcajada (4)"
+    respuesta: "RISA"
+    mecanismo: "«sin cabeza» quita la primera letra: BRISA sin la B queda RISA."
   opciones:
     - texto: "Siguiente: Homófono"
       siguiente: "tipo_homofono"
@@ -231,9 +231,9 @@ tipo_doble_definicion:
     - "En este tipo **no hay indicador ni material**. La frase consiste simplemente en dos significados diferentes de la misma palabra."
     - "La habilidad reside en hallar un término polisémico que encaje con ambas descripciones."
   ejemplo:
-    enunciado: "Banco de arena o metal precioso brillante (3)"
-    respuesta: "ORO"
-    mecanismo: "Dos acepciones o sentidos independientes."
+    enunciado: "Herramienta para las uñas o capital del Perú (4)"
+    respuesta: "LIMA"
+    mecanismo: "La misma palabra tiene dos significados: la lima de uñas y Lima, la capital del Perú."
   opciones:
     - texto: "Siguiente: Iniciales y finales"
       siguiente: "tipo_iniciales_finales"
@@ -249,9 +249,9 @@ tipo_iniciales_finales:
     - "Se toman las primeras o últimas letras de una secuencia de palabras para construir la solución (acrónimo o telegráfico)."
     - "Indicadores típicos: *al principio, cabezas de, inicios de, colas de, finales de*."
   ejemplo:
-    enunciado: "Cabezas de tres osos pardos forman un número (3)"
-    respuesta: "TOP"
-    mecanismo: "T(res) O(sos) P(ardos)."
+    enunciado: "Al principio, sopa aceitosa lleva un condimento (3)"
+    respuesta: "SAL"
+    mecanismo: "Primeras letras de S(opa) A(ceitosa) L(leva) = SAL. Con «colas de» o «finales de» se toman las últimas letras."
   opciones:
     - texto: "Siguiente: Sustitución"
       siguiente: "tipo_sustitucion"
@@ -267,9 +267,9 @@ tipo_sustitucion:
     - "Se reemplaza una letra o fragmento por otro dentro de una palabra base."
     - "Indicadores típicos: *con otra cabeza, con otro final, cambia X por Y*."
   ejemplo:
-    enunciado: "Gato con otra cabeza se vuelve un ave (4)"
-    respuesta: "PATO"
-    mecanismo: "GATO cambiando la 'G' inicial por 'P' da PATO."
+    enunciado: "Boca con otra cabeza da un animal marino (4)"
+    respuesta: "FOCA"
+    mecanismo: "«con otra cabeza» cambia la primera letra: BOCA cambiando la B por F da FOCA."
   opciones:
     - texto: "Siguiente: Símbolos"
       siguiente: "tipo_simbolos"
@@ -284,9 +284,9 @@ tipo_simbolos:
   mensaje:
     - "Utiliza convenciones comunes: números romanos (I=1, V=5, X=10, C=100), puntos cardinales (N, S, E, O), elementos químicos o notas musicales (DO, RE, MI)."
   ejemplo:
-    enunciado: "Cincuenta con oro dan un felino (4)"
-    respuesta: "LEÓN"
-    mecanismo: "L (50 en romano) + EÓN."
+    enunciado: "Nota musical con el oeste: sin compañía (4)"
+    respuesta: "SOLO"
+    mecanismo: "SOL es una nota musical y el oeste vale O: SOL + O = SOLO."
   opciones:
     - texto: "Siguiente: Combinada"
       siguiente: "tipo_combinada"
@@ -301,6 +301,10 @@ tipo_combinada:
   mensaje:
     - "Unión de dos o más mecanismos en un mismo enunciado (por ejemplo: un anagrama insertado dentro de una charada)."
     - "Requiere resolver primero una de las operaciones y luego aplicarla sobre la restante."
+  ejemplo:
+    enunciado: "Mano sin cola con uno da un fruto seco (4)"
+    respuesta: "MANÍ"
+    mecanismo: "Dos operaciones: MANO sin la última letra queda MAN (supresión), y uno en romano es I (símbolos). MAN + I = MANÍ."
   opciones:
     - texto: "Ver cómo funciona el puntaje y las pistas"
       siguiente: "reglas_juego"
