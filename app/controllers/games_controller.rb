@@ -31,7 +31,7 @@ class GamesController < ApplicationController
     render "games/show"
   end
 
-    def validar_intento
+  def validar_intento
     @game = current_player.games.find(params[:game_id])
     unless @game.en_curso? && @game.started?
       redirect_to partidas_path, alert: "Esa partida ya finalizó."

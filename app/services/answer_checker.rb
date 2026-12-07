@@ -10,7 +10,6 @@ class AnswerChecker
     @answer = answer
   end
 
-
   def call
     correct? ? solve! : register_wrong_attempt!
   end

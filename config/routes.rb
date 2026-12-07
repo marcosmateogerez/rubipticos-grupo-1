@@ -59,9 +59,6 @@ Rails.application.routes.draw do
   # Recibir la dificultad elegida y arrancar la partida
   post "/partidas", controller: "games", action: "create"
 
-  # Arrancar el críptico del día (doble puntaje)
-  post "/partidas/diario", controller: "games", action: "diario", as: :partidas_diario
-
   # Recibir y validar el intento del jugador
   post "/partidas/intento", controller: "games", action: "validar_intento", as: :partidas_intento
 
