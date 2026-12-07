@@ -14,7 +14,7 @@ class ChatbotControllerTest < ActionDispatch::IntegrationTest
     get chatbot_node_path(node_id: "tipo_anagrama")
     assert_response :success
     assert_select ".badge-subtle-ruby", text: /Anagrama/i
-    assert_select ".clue-box", text: /Saco revuelto/i
+    assert_select ".clue-box", text: /Tapa mezclada/i
     assert_equal "tipo_anagrama", session[:chatbot_node]
   end
 
