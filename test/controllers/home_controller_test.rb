@@ -18,4 +18,13 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "button[data-controller='dark-mode']"
   end
+
+    test "muestra el texto de bienvenida que configura el admin" do
+    GameSetting.current.update!(welcome_text: "Hola, bienvenidos al torneo de crípticos")
+
+    get root_url
+
+    assert_response :success
+    assert_includes response.body, "Hola, bienvenidos al torneo de crípticos"
+  end
 end
