@@ -47,4 +47,3 @@ module StreaksHelper
     LeaderboardQuery.format_duration(game.tiempo_transcurrido)
   end
 end
-
