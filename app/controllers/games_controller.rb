@@ -14,16 +14,26 @@ class GamesController < ApplicationController
       mensaje_vacio = "No hay crípticos disponibles para esa dificultad."
     end
     if @game.nil?
-      redirect_to partidas_path, alert: mensaje_vacio
+      @mensaje_vacio = mensaje_vacio
+      render "games/new", status: :unprocessable_content
       return
     end
+    render "games/ready"
+  end
+  def play
+    @game = current_player.games.find(params[:game_id])
+    unless @game.en_curso?
+      redirect_to partidas_path, alert: "Esa partida ya finalizó."
+      return
+    end
+    @game.update!(started_at: Time.current) unless @game.started?
     cargar_datos_partida
     render "games/show"
   end
 
   def validar_intento
     @game = current_player.games.find(params[:game_id])
-    unless @game.en_curso?
+    unless @game.en_curso? && @game.started?
       redirect_to partidas_path, alert: "Esa partida ya finalizó."
       return
     end
@@ -84,9 +94,11 @@ class GamesController < ApplicationController
 
   def pista
     @game = current_player.games.find(params[:game_id])
-    if @game.en_curso? && @game.hints_used < Game::MAX_HINTS
-      @game.update!(hints_used: @game.hints_used + 1)
+    unless @game.en_curso? && @game.started?
+      redirect_to partidas_path, alert: "Esa partida no está en juego."
+      return
     end
+    @game.update!(hints_used: @game.hints_used + 1) if @game.hints_used < Game::MAX_HINTS
     cargar_datos_partida
     render "games/show"
   end

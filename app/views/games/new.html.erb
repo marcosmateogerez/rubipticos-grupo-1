@@ -1,18 +1,18 @@
 <div class="container py-5" style="max-width: 600px;">
-  
+
   <!-- Tarjeta principal con el estilo del sitio -->
   <div class="custom-card p-4 p-md-5 shadow-sm">
-    
+
     <!-- Encabezado centrado -->
     <div class="text-center mb-4">
       <h1 class="h2 fw-bold mb-2 text-body-emphasis">Nueva Partida</h1>
       <p class="text-body-secondary small">
-        Elegí la dificultad. Al comenzar, se te asignará un críptico al azar y arrancará el cronómetro oficial.
+        Elegí la dificultad. Al comenzar, se te asignará un críptico al azar. El cronómetro arranca cuando toques "Jugar".
       </p>
     </div>
-    <%= form_with url: partidas_path, method: :post, data: { turbo: false } do |f| %>
-      <div class="d-flex flex-column gap-3 mb-4">
-        
+      <%= form_with url: partidas_path, method: :post, data: { turbo_frame: "nueva_partida" } do |f| %>
+        <div class="d-flex flex-column gap-3 mb-4">
+
         <!-- Opción Fácil -->
         <label class="custom-card p-3 d-flex align-items-center justify-content-between" style="cursor: pointer;">
           <div class="d-flex align-items-center gap-3">
@@ -69,9 +69,14 @@
       <!-- Botón de jugar centrado -->
       <div class="text-center pt-2">
         <button type="submit" class="btn btn-ruby btn-lg px-5 shadow-sm">
-          ¡Comenzar partida!
+          Seleccionar dificultad
         </button>
       </div>
+    <% end %>
+    <%= turbo_frame_tag "nueva_partida" do %>
+      <% if @mensaje_vacio %>
+        <div class="alert alert-warning mt-4"><%= @mensaje_vacio %></div>
+      <% end %>
     <% end %>
   </div>
 </div>
